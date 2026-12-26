@@ -975,6 +975,12 @@ header nav.container {
   font-size: clamp(2rem, 5vw, 2.7rem);
 }
 
+.about-content > .about-subheading {
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
+  font-size: clamp(1.35rem, 3vw, 1.65rem);
+}
+
 .about-content > p {
   margin-bottom: 1.2rem;
   color: var(--text-secondary);
