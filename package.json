@@ -10,7 +10,8 @@
     "format": "prettier --write '**/*.{html,css,js,md,mjs,json}'",
     "format:check": "prettier --check '**/*.{html,css,js,md,mjs,json}'",
     "test:models": "node scripts/test-models.mjs",
-    "test": "npm run validate && npm run test:models && npm run lint:css"
+    "test:ui": "node scripts/test-simulator-loader.mjs",
+    "test": "npm run validate && npm run test:models && npm run test:ui && npm run lint:css"
   },
   "repository": {
     "type": "git",

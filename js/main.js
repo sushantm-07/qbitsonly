@@ -126,37 +126,104 @@ function setupCodeCopyButtons() {
 
 function setupSimulatorLoader() {
   const button = document.querySelector("[data-load-simulator]");
-  const frame = document.querySelector("[data-simulator-frame]");
+  const initialFrame = document.querySelector("[data-simulator-frame]");
+  const container = document.querySelector("[data-simulator-container]");
   const placeholder = document.querySelector("[data-simulator-placeholder]");
   const status = document.querySelector("[data-simulator-status]");
+  const trustedSimulatorUrl = "https://algassert.com/quirk.html";
+  const loadTimeoutMs = 15000;
+  let attempt = 0;
+  let timeoutId = null;
+  let frame = initialFrame;
 
-  if (!button || !(frame instanceof HTMLIFrameElement) || !placeholder) {
+  if (
+    !button ||
+    !(frame instanceof HTMLIFrameElement) ||
+    !container ||
+    !placeholder
+  ) {
     return;
   }
 
-  button.addEventListener("click", () => {
-    const trustedSimulatorUrl = "https://algassert.com/quirk";
-
-    button.disabled = true;
-    button.textContent = "Loading simulator…";
-    frame.setAttribute("aria-busy", "true");
-
-    frame.addEventListener(
-      "load",
-      () => {
-        frame.removeAttribute("aria-busy");
-        placeholder.hidden = true;
-        frame.hidden = false;
-        frame.focus();
-      },
-      { once: true },
-    );
-
+  const setStatus = (message) => {
     if (status) {
-      status.textContent = "Connecting directly to algassert.com…";
+      status.textContent = message;
+    }
+  };
+
+  button.addEventListener("click", () => {
+    if (
+      container.dataset.state === "loading" ||
+      container.dataset.state === "ready"
+    ) {
+      return;
     }
 
-    frame.src = trustedSimulatorUrl;
+    attempt += 1;
+    const currentAttempt = attempt;
+    const attemptFrame = frame;
+
+    button.setAttribute("aria-disabled", "true");
+    button.textContent = "Loading simulator…";
+    // The iframe has no URL until the learner opts in. Once consent is given,
+    // it must be renderable before navigation to avoid a hidden/lazy deadlock.
+    container.dataset.state = "loading";
+    container.setAttribute("aria-busy", "true");
+    attemptFrame.loading = "eager";
+    attemptFrame.hidden = false;
+    attemptFrame.setAttribute("aria-hidden", "true");
+    attemptFrame.setAttribute("tabindex", "-1");
+
+    const cleanup = () => {
+      if (timeoutId !== null) {
+        window.clearTimeout(timeoutId);
+        timeoutId = null;
+      }
+      attemptFrame.removeEventListener("load", handleLoad);
+    };
+
+    const showFailure = () => {
+      if (currentAttempt !== attempt || attemptFrame !== frame) {
+        return;
+      }
+      cleanup();
+      const replacement = attemptFrame.cloneNode(false);
+      replacement.removeAttribute("src");
+      replacement.hidden = true;
+      attemptFrame.replaceWith(replacement);
+      frame = replacement;
+      container.dataset.state = "failed";
+      container.removeAttribute("aria-busy");
+      button.removeAttribute("aria-disabled");
+      button.textContent = "Try loading again";
+      setStatus(
+        "The embedded simulator did not load. Try again or open Quirk in a new tab.",
+      );
+    };
+
+    function handleLoad() {
+      if (currentAttempt !== attempt || attemptFrame !== frame) {
+        return;
+      }
+      cleanup();
+      container.dataset.state = "ready";
+      container.removeAttribute("aria-busy");
+      attemptFrame.removeAttribute("aria-hidden");
+      attemptFrame.setAttribute("tabindex", "0");
+      button.textContent = "Simulator frame opened";
+      setStatus(
+        "The simulator frame opened. If Quirk stays on its loading screen or is blank, use Open Quirk in a new tab.",
+      );
+    }
+
+    attemptFrame.addEventListener("load", handleLoad);
+    timeoutId = window.setTimeout(showFailure, loadTimeoutMs);
+
+    setStatus(
+      "Connecting directly to algassert.com… You can use the new-tab option if the embed is blocked.",
+    );
+
+    attemptFrame.src = trustedSimulatorUrl;
   });
 }
 

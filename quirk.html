@@ -64,25 +64,43 @@
           in the embed, open the official site in a separate tab.
         </aside>
 
-        <section class="simulator-frame" aria-label="Quirk simulator area">
+        <section
+          class="simulator-frame"
+          aria-label="Quirk simulator area"
+          data-simulator-container
+          data-state="idle"
+        >
           <div class="simulator-placeholder" data-simulator-placeholder>
             <div>
-              <h2>Load the external simulator?</h2>
-              <p>
-                This will connect your browser directly to algassert.com.
-                QbitsOnly does not send a learner profile or circuit data to the
-                provider before you choose to load it.
-              </p>
-              <button
-                class="btn btn-primary btn-large"
-                type="button"
-                data-load-simulator
-              >
-                Load Quirk simulator
-              </button>
+              <div data-simulator-consent-copy>
+                <h2>Load the external simulator?</h2>
+                <p>
+                  This will connect your browser directly to algassert.com.
+                  QbitsOnly does not send a learner profile or circuit data to
+                  the provider before you choose to load it.
+                </p>
+              </div>
+              <div class="simulator-actions">
+                <button
+                  class="btn btn-primary btn-large"
+                  type="button"
+                  data-load-simulator
+                >
+                  Load Quirk simulator
+                </button>
+                <a
+                  class="btn btn-secondary btn-large"
+                  href="https://algassert.com/quirk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Open Quirk in a new tab</a
+                >
+              </div>
               <p
+                id="simulator-status"
                 class="simulator-status"
                 data-simulator-status
+                role="status"
                 aria-live="polite"
               >
                 Not connected.
@@ -93,11 +111,13 @@
             hidden
             data-simulator-frame
             title="Quirk interactive quantum circuit simulator"
-            loading="lazy"
+            loading="eager"
             referrerpolicy="no-referrer"
             sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads"
             allow="clipboard-write"
-            tabindex="0"
+            aria-hidden="true"
+            aria-describedby="simulator-status"
+            tabindex="-1"
           ></iframe>
         </section>
 

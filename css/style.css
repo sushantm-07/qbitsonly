@@ -1348,6 +1348,28 @@ main.lesson-content > .container {
   text-align: center;
 }
 
+.simulator-frame[data-state="loading"] .simulator-placeholder {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  min-height: 0;
+  border-radius: inherit;
+  background: var(--bg-card);
+}
+
+.simulator-frame[data-state="loading"] [data-load-simulator] {
+  cursor: wait;
+}
+
+.simulator-frame[data-state="ready"] .simulator-placeholder {
+  min-height: 0;
+  padding: 0.25rem 0.25rem 1rem;
+}
+
+.simulator-frame[data-state="ready"] [data-simulator-consent-copy] {
+  display: none;
+}
+
 .simulator-placeholder > div {
   max-width: 590px;
 }
@@ -1359,6 +1381,13 @@ main.lesson-content > .container {
 .simulator-placeholder p {
   margin-bottom: 1.25rem;
   color: var(--text-secondary);
+}
+
+.simulator-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
 .simulator-status {
@@ -1764,6 +1793,7 @@ footer {
   .hero-cta .btn,
   .button-row .btn,
   .cta-buttons .btn,
+  .simulator-actions .btn,
   .lab-callout .btn,
   .cta-box .btn {
     width: 100%;

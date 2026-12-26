@@ -123,8 +123,14 @@ for (const file of htmlFiles) {
     const tag = match[0];
     if (!/\btitle=["'][^"']+["']/i.test(tag))
       report(file, "iframe missing a title");
-    if (!/\bloading=["']lazy["']/i.test(tag))
-      report(file, 'iframe should use loading="lazy"');
+    if (!/\bloading=["'](?:lazy|eager)["']/i.test(tag))
+      report(file, "iframe should declare a loading policy");
+    if (
+      /\bhidden(?:\s|>|=)/i.test(tag) &&
+      /\bloading=["']lazy["']/i.test(tag)
+    ) {
+      report(file, "hidden lazy iframe can deadlock before its load event");
+    }
     if (!/\breferrerpolicy=["'][^"']+["']/i.test(tag))
       report(file, "iframe missing referrerpolicy");
     if (/\bsrc=["']https?:/i.test(tag) && !/\bsandbox(?:\s|=|>)/i.test(tag)) {
