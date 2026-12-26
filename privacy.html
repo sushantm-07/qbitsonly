@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="How QbitsOnly handles optional analytics, local privacy choices, third-party embeds, and hosting data."
+    />
+    <meta name="theme-color" content="#090d22" />
+    <link rel="canonical" href="https://qbitsonly.com/privacy.html" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Privacy Notice | QbitsOnly</title>
+  </head>
+  <body data-analytics-id="G-7J31XJJQLF">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <div class="container">
+        <a class="logo" href="index.html" aria-label="QbitsOnly home"
+          ><span class="qubit-icon" aria-hidden="true"></span
+          ><span>QbitsOnly</span></a
+        >
+        <button
+          class="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a><a href="index.html#lessons">Lessons</a
+          ><a href="quirk.html">Playground</a><a href="myths.html">Myths</a
+          ><a href="privacy.html" aria-current="page">Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container">
+          <p class="eyebrow">Privacy notice</p>
+          <h1 id="page-title">Learning should not require surveillance.</h1>
+          <p>
+            QbitsOnly is a static educational site with no account system or
+            advertising. This page explains the limited data that hosting,
+            optional analytics, and an external simulator can process.
+          </p>
+        </div>
+      </section>
+
+      <article class="policy-content">
+        <p><strong>Last updated:</strong> 26 December 2026</p>
+
+        <h2>What QbitsOnly collects directly</h2>
+        <p>
+          QbitsOnly has no application backend, user accounts, payment flow,
+          comment form, or private learner profile. The site does not ask you to
+          submit a name, email address, password, or quantum-computing work.
+        </p>
+
+        <h2>Hosting on GitHub Pages</h2>
+        <p>
+          The site is delivered through GitHub Pages. Like most web hosts,
+          GitHub may process request information such as your IP address,
+          requested URL, browser details, and timestamps for security,
+          reliability, and service operation. That processing is governed by
+          <a
+            href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub’s privacy statement</a
+          >.
+        </p>
+
+        <h2>Optional Google Analytics</h2>
+        <p>
+          Google Analytics is used only after you select
+          <strong>Allow analytics</strong> in the privacy prompt. If you keep
+          analytics off, QbitsOnly does not load the Google Analytics script
+          from its pages that use the shared privacy control.
+        </p>
+        <p>
+          If enabled, analytics can process information such as page paths,
+          referring pages, approximate location, device and browser
+          characteristics, and interaction or visit identifiers. Google may
+          receive your IP address as part of the network request. QbitsOnly
+          requests IP anonymization, but Google remains the processor of the
+          analytics service.
+        </p>
+        <p>
+          Your choice is stored in your browser’s local storage under
+          <code>qbitsonly-analytics-choice</code>. It contains only
+          <code>accepted</code> or <code>declined</code>. You can change the
+          choice below; turning analytics off stops it from loading on future
+          page loads.
+        </p>
+        <p>
+          <button
+            class="btn btn-secondary"
+            type="button"
+            data-open-privacy-choices
+          >
+            Review privacy choices
+          </button>
+        </p>
+        <p>
+          For more information, read
+          <a
+            href="https://policies.google.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Google’s privacy policy</a
+          >. Analytics retention and deletion are controlled through the site
+          owner’s Google Analytics configuration and Google’s service rules.
+        </p>
+
+        <h2>External quantum simulator</h2>
+        <p>
+          The Playground embeds the Quirk simulator from
+          <code>algassert.com</code>. It does not connect until you press the
+          button to load it. When you do, your browser contacts that provider,
+          which can receive network and device information such as your IP
+          address. The embed sends no referrer, is placed in a restricted
+          sandbox, and receives only the clipboard permission needed for
+          compatible circuit sharing.
+        </p>
+        <p>
+          You can avoid the third-party connection and still read every
+          QbitsOnly lesson. You may also visit the
+          <a
+            href="https://algassert.com/quirk"
+            target="_blank"
+            rel="noopener noreferrer"
+            >official Quirk site</a
+          >
+          directly, subject to its own policies.
+        </p>
+
+        <h2>External links</h2>
+        <p>
+          Links to IBM, NIST, GitHub, LinkedIn, and other resources leave
+          QbitsOnly. Those services receive data when you choose to visit them.
+          External links open with protections that prevent the new page from
+          controlling the QbitsOnly tab.
+        </p>
+
+        <h2>Cookies and local storage</h2>
+        <p>
+          QbitsOnly stores the analytics choice under
+          <code>qbitsonly-analytics-choice</code>. Phase 3 can also store
+          completed-module identifiers under
+          <code>qbitsonly-phase3-progress-v1</code> and fixed capstone checklist
+          identifiers under <code>qbitsonly-phase3-capstone-v1</code>. These
+          values contain progress labels only; the capstone limitations text
+          remains in the page and is not stored by QbitsOnly.
+        </p>
+        <p>
+          If you enable analytics, Google Analytics may use browser storage or
+          cookies according to its configuration and policies. The external
+          simulator may use storage inside its sandbox when supported by the
+          browser.
+        </p>
+
+        <h2>Manage or clear your data</h2>
+        <ul>
+          <li>
+            Use the <strong>Privacy choices</strong> control in the footer to
+            allow or decline future analytics loading.
+          </li>
+          <li>
+            Clear storage for <code>qbitsonly.com</code> in your browser to
+            remove the saved choice and Phase 3 progress.
+          </li>
+          <li>
+            Use browser tracking protection, content blocking, or private
+            browsing if you want additional controls.
+          </li>
+          <li>
+            Avoid loading the external simulator if you do not want to connect
+            to its provider.
+          </li>
+        </ul>
+
+        <h2>Questions and changes</h2>
+        <p>
+          Privacy questions can be raised in the project’s
+          <a
+            href="https://github.com/decode007/qbitsonly/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            >public GitHub issue tracker</a
+          >. Do not include sensitive personal information in a public issue.
+          Material changes to this notice will update the date at the top of
+          this page.
+        </p>
+      </article>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <p>&copy; 2026 QbitsOnly · Open source and free to use</p>
+          <div class="footer-links">
+            <a href="index.html">Home</a><a href="myths.html">Myth vs Reality</a
+            ><button
+              class="privacy-choice-button"
+              type="button"
+              data-open-privacy-choices
+            >
+              Privacy choices
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,479 +1,426 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phase 3: Coming Soon | QbitsOnly</title>
-    <meta name="description" content="Advanced quantum computing topics coming soon - Error Correction, VQE, QAOA, Quantum Machine Learning, and more.">
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .coming-soon-hero {
-            min-height: 80vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, rgba(0, 217, 255, 0.05), rgba(138, 43, 226, 0.05));
-        }
-
-        .coming-soon-content {
-            text-align: center;
-            z-index: 2;
-            max-width: 900px;
-            padding: 40px 20px;
-        }
-
-        .phase-badge-large {
-            display: inline-block;
-            padding: 12px 32px;
-            background: linear-gradient(135deg, var(--primary), var(--accent-purple));
-            border-radius: 50px;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 32px;
-            animation: pulse-glow 3s ease-in-out infinite;
-        }
-
-        @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 20px rgba(0, 217, 255, 0.3); }
-            50% { box-shadow: 0 0 40px rgba(0, 217, 255, 0.6), 0 0 60px rgba(138, 43, 226, 0.4); }
-        }
-
-        .coming-soon-title {
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            margin-bottom: 24px;
-            background: linear-gradient(135deg, var(--primary), var(--accent-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradient-shift 5s ease infinite;
-        }
-
-        @keyframes gradient-shift {
-            0%, 100% { filter: hue-rotate(0deg); }
-            50% { filter: hue-rotate(20deg); }
-        }
-
-        .coming-soon-subtitle {
-            font-size: 1.5rem;
-            color: var(--text-muted);
-            margin-bottom: 48px;
-            line-height: 1.6;
-        }
-
-        .topics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            margin: 64px 0;
-        }
-
-        .topic-card {
-            background: var(--bg-card);
-            border: 2px solid rgba(0, 217, 255, 0.2);
-            border-radius: 16px;
-            padding: 32px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .topic-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(0, 217, 255, 0.05), rgba(138, 43, 226, 0.05));
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .topic-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--primary);
-            box-shadow: 0 12px 40px rgba(0, 217, 255, 0.2);
-        }
-
-        .topic-card:hover::before {
-            opacity: 1;
-        }
-
-        .topic-icon {
-            font-size: 3rem;
-            margin-bottom: 16px;
-            display: block;
-            position: relative;
-            z-index: 1;
-        }
-
-        .topic-card h3 {
-            color: var(--primary);
-            margin-bottom: 12px;
-            font-size: 1.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .topic-card p {
-            color: var(--text-muted);
-            line-height: 1.8;
-            position: relative;
-            z-index: 1;
-        }
-
-        .topic-badge {
-            display: inline-block;
-            padding: 4px 12px;
-            background: rgba(0, 217, 255, 0.1);
-            border: 1px solid rgba(0, 217, 255, 0.3);
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--primary);
-            margin-top: 12px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .timeline {
-            background: var(--bg-card);
-            border-radius: 16px;
-            padding: 48px;
-            margin: 64px 0;
-            border: 2px solid rgba(138, 43, 226, 0.2);
-        }
-
-        .timeline h2 {
-            text-align: center;
-            margin-bottom: 32px;
-            color: var(--accent-purple);
-        }
-
-        .timeline-item {
-            display: flex;
-            gap: 24px;
-            margin-bottom: 32px;
-            align-items: center;
-        }
-
-        .timeline-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--primary), var(--accent-purple));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            flex-shrink: 0;
-        }
-
-        .timeline-content h3 {
-            margin-bottom: 8px;
-            color: var(--text-bright);
-        }
-
-        .timeline-content p {
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        .cta-section {
-            text-align: center;
-            padding: 64px 20px;
-        }
-
-        .cta-section h2 {
-            margin-bottom: 24px;
-            font-size: 2rem;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 32px;
-        }
-
-        .btn-large {
-            padding: 16px 48px;
-            font-size: 1.125rem;
-            font-weight: 600;
-            border-radius: 8px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-
-        .btn-primary-large {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: var(--bg-primary);
-        }
-
-        .btn-primary-large:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.4);
-        }
-
-        .btn-secondary-large {
-            background: transparent;
-            color: var(--primary);
-            border: 2px solid var(--primary);
-        }
-
-        .btn-secondary-large:hover {
-            background: rgba(0, 217, 255, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .floating-particles {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: var(--primary);
-            border-radius: 50%;
-            opacity: 0.3;
-            animation: float 20s infinite ease-in-out;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) translateX(0); }
-            25% { transform: translateY(-100px) translateX(50px); }
-            50% { transform: translateY(-200px) translateX(-30px); }
-            75% { transform: translateY(-100px) translateX(-80px); }
-        }
-
-        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
-        .particle:nth-child(2) { left: 30%; animation-delay: 2s; }
-        .particle:nth-child(3) { left: 50%; animation-delay: 4s; }
-        .particle:nth-child(4) { left: 70%; animation-delay: 6s; }
-        .particle:nth-child(5) { left: 90%; animation-delay: 8s; }
-    </style>
-</head>
-<body>
-    <header>
-        <nav class="container">
-            <a href="../index.html" style="text-decoration: none; color: inherit;">
-                <h1 class="logo">QbitsOnly</h1>
-            </a>
-            <ul class="nav-links">
-                <li><a href="../index.html#lessons">Roadmap</a></li>
-                <li><a href="../glossary.html">Glossary</a></li>
-                <li><a href="../getting-started.html">Get Started</a></li>
-                <li><a href="../quantum-nature.html">Nature</a></li>
-            </ul>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn how noise, error correction, fault tolerance, VQE, QAOA, quantum machine learning and software engineering connect beyond ideal quantum circuits."
+    />
+    <title>Phase 3 — Beyond the Ideal Circuit | QbitsOnly</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/phase3.css" />
+    <script src="js/main.js" defer></script>
+    <script src="js/phase3-labs.js" defer></script>
+  </head>
+  <body class="p3-page">
+    <a class="p3-skip-link" href="#main-content">Skip to learning content</a>
+    <header class="p3-header">
+      <div class="container p3-header-row">
+        <a class="p3-brand" href="index.html" aria-label="QbitsOnly home">
+          <span class="p3-brand-mark" aria-hidden="true">|ψ⟩</span>
+          <span>QbitsOnly</span>
+        </a>
+        <button
+          class="p3-nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="phase3-site-nav"
+        >
+          Menu
+        </button>
+        <nav
+          class="p3-site-nav"
+          id="phase3-site-nav"
+          data-phase3-nav
+          aria-label="Primary navigation"
+        >
+          <a href="index.html">Home</a>
+          <a href="index.html#lessons">Learning path</a>
+          <a href="quirk.html">Playground</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="phase3-coming-soon.html" aria-current="page">Phase 3</a>
         </nav>
+      </div>
     </header>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="coming-soon-hero">
-            <div class="floating-particles">
-                <div class="particle"></div>
-                <div class="particle"></div>
-                <div class="particle"></div>
-                <div class="particle"></div>
-                <div class="particle"></div>
-            </div>
-            <div class="coming-soon-content">
-                <div class="phase-badge-large">Phase 3</div>
-                <h1 class="coming-soon-title">Coming Soon</h1>
-                <p class="coming-soon-subtitle">
-                    Advanced quantum computing topics for building real-world applications
-                </p>
-                <p style="color: var(--text-muted); font-size: 1.125rem;">
-                    Master Phase 0-2 first, then return here to take your quantum skills to production level
-                </p>
-            </div>
-        </section>
-
-        <!-- Topics Grid -->
-        <section class="container" style="padding: 64px 20px;">
-            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 24px;">What's Coming in Phase 3</h2>
-            <p style="text-align: center; color: var(--text-muted); max-width: 700px; margin: 0 auto 48px; font-size: 1.125rem;">
-                Production-ready quantum computing: from theory to real applications
+    <main class="p3-main" id="main-content">
+      <section class="p3-hero">
+        <div class="container p3-hero-grid">
+          <div>
+            <p class="p3-kicker">Advanced track · simulator friendly</p>
+            <h1>
+              Phase 3 — Beyond the Ideal Circuit: Noise, Error Correction and
+              Real Applications
+            </h1>
+            <p class="p3-lede">
+              Move from perfect textbook circuits to the constraints that shape
+              quantum computing in practice. You will measure noisy outcomes,
+              decode a small error-correcting code, inspect honest classical
+              baselines and test hybrid algorithms without pretending a browser
+              simulation is quantum hardware.
             </p>
-
-            <div class="topics-grid">
-                <!-- Quantum Error Correction -->
-                <div class="topic-card">
-                    <span class="topic-icon">🛡️</span>
-                    <h3>Quantum Error Correction</h3>
-                    <p>Why we need 1000 physical qubits per logical qubit. Surface codes, error syndromes, and fault-tolerant computing.</p>
-                    <span class="topic-badge">Critical for Real Hardware</span>
-                </div>
-
-                <!-- VQE -->
-                <div class="topic-card">
-                    <span class="topic-icon">⚗️</span>
-                    <h3>Variational Quantum Eigensolver (VQE)</h3>
-                    <p>Find ground states of molecules. Drug discovery, materials science, and quantum chemistry applications.</p>
-                    <span class="topic-badge">Near-Term Application</span>
-                </div>
-
-                <!-- QAOA -->
-                <div class="topic-card">
-                    <span class="topic-icon">📊</span>
-                    <h3>Quantum Approximate Optimization (QAOA)</h3>
-                    <p>Solve combinatorial optimization problems. Supply chain, logistics, portfolio optimization.</p>
-                    <span class="topic-badge">Industry Ready</span>
-                </div>
-
-                <!-- Quantum Machine Learning -->
-                <div class="topic-card">
-                    <span class="topic-icon">🤖</span>
-                    <h3>Quantum Machine Learning</h3>
-                    <p>Quantum neural networks, feature maps, kernel methods. Where quantum meets AI.</p>
-                    <span class="topic-badge">Cutting Edge</span>
-                </div>
-
-                <!-- Noise & Decoherence -->
-                <div class="topic-card">
-                    <span class="topic-icon">📉</span>
-                    <h3>Noise & Decoherence</h3>
-                    <p>Real hardware constraints. Gate fidelity, T1/T2 times, mitigation techniques, calibration.</p>
-                    <span class="topic-badge">Hardware Reality</span>
-                </div>
-
-                <!-- Quantum Software Engineering -->
-                <div class="topic-card">
-                    <span class="topic-icon">⚙️</span>
-                    <h3>Quantum Software Engineering</h3>
-                    <p>Building production quantum applications. Testing, debugging, optimization, deployment.</p>
-                    <span class="topic-badge">Best Practices</span>
-                </div>
+            <div class="p3-hero-actions">
+              <a class="p3-button" href="phase3/module-3-0.html"
+                >Start with real hardware constraints</a
+              >
+              <a
+                class="p3-button p3-button-secondary"
+                href="phase3/capstone.html"
+                >View the capstone</a
+              >
             </div>
-        </section>
-
-        <!-- Timeline -->
-        <section class="container">
-            <div class="timeline">
-                <h2>🗺️ Your Journey to Phase 3</h2>
-                
-                <div class="timeline-item">
-                    <div class="timeline-icon">✅</div>
-                    <div class="timeline-content">
-                        <h3>Phase 0: Mental Model Reset</h3>
-                        <p>Destroy classical assumptions. Understand wave-particle duality, measurement, and why qubits aren't faster bits.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-icon">✅</div>
-                    <div class="timeline-content">
-                        <h3>Phase 1: Qubits & Gates</h3>
-                        <p>Master the Bloch sphere, quantum gates as rotations, and entanglement. Build your first circuits.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-icon">✅</div>
-                    <div class="timeline-content">
-                        <h3>Phase 2: Quantum Algorithms</h3>
-                        <p>Implement Deutsch-Jozsa, Grover's search, and Shor's factoring. Understand when quantum helps vs classical.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-icon">⏳</div>
-                    <div class="timeline-content">
-                        <h3>Phase 3: Production-Ready (Coming Soon)</h3>
-                        <p>Error correction, variational algorithms, quantum ML, and building real applications on noisy hardware.</p>
-                    </div>
-                </div>
+          </div>
+          <aside
+            class="p3-progress-card"
+            aria-labelledby="track-progress-title"
+          >
+            <h2 id="track-progress-title">Your Phase 3 progress</h2>
+            <p data-role="progress-count">0 of 9 complete</p>
+            <div
+              class="p3-progress-track"
+              role="progressbar"
+              aria-label="Phase 3 completion"
+              aria-valuemin="0"
+              aria-valuemax="9"
+            >
+              <div class="p3-progress-fill" data-role="progress-fill"></div>
             </div>
-        </section>
-
-        <!-- What You Need to Know -->
-        <section class="container" style="padding: 64px 20px;">
-            <div style="max-width: 800px; margin: 0 auto;">
-                <h2 style="text-align: center; margin-bottom: 32px;">📋 Prerequisites for Phase 3</h2>
-                
-                <div style="background: var(--bg-card); padding: 32px; border-radius: 12px; border-left: 4px solid var(--accent-purple);">
-                    <h3 style="color: var(--accent-purple); margin-bottom: 16px;">Before Starting Phase 3, You Should Be Able To:</h3>
-                    <ul style="color: var(--text-muted); line-height: 2; margin-left: 24px;">
-                        <li>✅ Visualize any qubit state on the Bloch sphere</li>
-                        <li>✅ Implement quantum circuits in Qiskit from scratch</li>
-                        <li>✅ Explain why measurement destroys superposition</li>
-                        <li>✅ Build entangled states using CNOT gates</li>
-                        <li>✅ Implement Grover's search with a custom oracle</li>
-                        <li>✅ Understand when quantum beats classical (and when it doesn't)</li>
-                        <li>✅ Run circuits on IBM Quantum hardware</li>
-                        <li>✅ Debug quantum circuits using statevector simulators</li>
-                    </ul>
-                </div>
-
-                <div style="background: rgba(0, 217, 255, 0.05); padding: 24px; border-radius: 12px; margin-top: 24px; border: 2px solid rgba(0, 217, 255, 0.2);">
-                    <p style="color: var(--text-muted); line-height: 1.8; text-align: center; margin: 0;">
-                        <strong style="color: var(--primary);">💡 Pro Tip:</strong> Don't rush! Most people take 2-3 months to truly master Phase 0-2. 
-                        Build projects, break circuits, and understand deeply before moving to Phase 3.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Section -->
-        <section class="cta-section">
-            <h2>Ready to Master the Fundamentals?</h2>
-            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1.125rem;">
-                Phase 3 will be here when you're ready. Start with Phase 0 and build a rock-solid foundation.
+            <p class="p3-control-hint">
+              Completion is stored only in this browser. No account or cloud
+              service is used.
             </p>
-            <div class="cta-buttons">
-                <a href="../index.html#lessons" class="btn-large btn-primary-large">
-                    Start Phase 0
-                </a>
-                <a href="../getting-started.html" class="btn-large btn-secondary-large">
-                    Setup Guide
-                </a>
-            </div>
-        </section>
+          </aside>
+        </div>
+      </section>
 
-        <!-- Stay Updated -->
-        <section class="container" style="padding: 64px 20px;">
-            <div style="max-width: 700px; margin: 0 auto; text-align: center;">
-                <h2 style="margin-bottom: 16px;">🔔 Want to Know When Phase 3 Launches?</h2>
-                <p style="color: var(--text-muted); margin-bottom: 32px; font-size: 1.125rem;">
-                    Follow the GitHub repository for updates. Phase 3 content will be added when there's significant demand from learners who've completed Phase 0-2.
-                </p>
-                <a href="https://github.com/decode007/qbitsonly" target="_blank" rel="noopener" 
-                   style="display: inline-block; padding: 14px 32px; background: rgba(255,255,255,0.1); 
-                   color: var(--primary); border: 2px solid var(--primary); border-radius: 8px; 
-                   text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
-                    ⭐ Star on GitHub
-                </a>
-            </div>
-        </section>
+      <section class="p3-section" aria-labelledby="how-title">
+        <div class="container">
+          <div class="p3-section-heading">
+            <p class="p3-kicker">How each module works</p>
+            <h2 id="how-title">Predict → Experiment → Explain → Challenge</h2>
+            <p>
+              Read the question before touching the controls. Make a prediction,
+              run the small model, connect the result to the mathematics, then
+              test the limit of the model. Every lab labels its simplifications.
+            </p>
+          </div>
+          <ol class="p3-cycle">
+            <li data-step="Predict">
+              <strong>Commit to an outcome.</strong><br />Say what should change
+              and what should stay invariant.
+            </li>
+            <li data-step="Experiment">
+              <strong>Change one variable.</strong><br />Use finite shots, noise
+              or circuit parameters and inspect the result.
+            </li>
+            <li data-step="Explain">
+              <strong>Link intuition to math.</strong><br />Use probabilities,
+              expectation values, syndromes or resource counts.
+            </li>
+            <li data-step="Challenge">
+              <strong>Find the boundary.</strong><br />Compare a classical
+              baseline and state what the toy model omits.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="p3-section" aria-labelledby="modules-title">
+        <div class="container">
+          <div class="p3-section-heading">
+            <p class="p3-kicker">Curriculum</p>
+            <h2 id="modules-title">Nine connected learning experiences</h2>
+            <p>
+              Work in order for the clearest story, or open a module directly.
+              The capstone runs entirely in your browser; physical hardware is
+              an optional extension.
+            </p>
+          </div>
+          <div class="p3-card-grid">
+            <article class="p3-card p3-module-card" data-progress-module="3.0">
+              <span class="p3-card-status" data-role="status"
+                >Not completed</span
+              >
+              <h3>3.0 · From Simulator to Hardware</h3>
+              <p>
+                Shots, statistics, depth, connectivity, transpilation,
+                calibration and execution constraints.
+              </p>
+              <a class="p3-card-link" href="phase3/module-3-0.html"
+                >Run ideal versus noisy →</a
+              >
+            </article>
+            <article class="p3-card p3-module-card" data-progress-module="3.1">
+              <span class="p3-card-status" data-role="status"
+                >Not completed</span
+              >
+              <h3>3.1 · Noise and Decoherence</h3>
+              <p>
+                Bit, phase, depolarizing, gate and readout errors; T1, T2 and
+                measurement basis.
+              </p>
+              <a class="p3-card-link" href="phase3/module-3-1.html"
+                >Open the noise channel →</a
+              >
+            </article>
+            <article class="p3-card p3-module-card" data-progress-module="3.2">
+              <span class="p3-card-status" data-role="status"
+                >Not completed</span
+              >
+              <h3>3.2 · Quantum Error Correction</h3>
+              <p>
+                No-cloning, repetition codes, bit- and phase-flip codes,
+                syndromes and correction limits.
+              </p>
+              <a class="p3-card-link" href="phase3/module-3-2.html"
+                >Decode a three-qubit block →</a
+              >
+            </article>
+            <article class="p3-card p3-module-card" data-progress-module="3.3">
+              <span class="p3-card-status" data-role="status"
+                >Not completed</span
+              >
+              <h3>3.3 · Fault Tolerance</h3>
+              <p>
+                Logical qubits, stabilizers, code distance, surface-code
+                intuition and honest overheads.
+              </p>
+              <a class="p3-card-link" href="phase3/module-3-3.html"
+                >Explore resource assumptions →</a
+              >
+            </article>
+            <article class="p3-card p3-module-card" data-progress-module="3.4">
+              <span class="p3-card-status" data-role="status"
+                >Not completed</span
+              >
+              <h3>3.4 · VQE</h3>
+              <p>
+                Eigenvalues, Hamiltonians, ansätze, expectation values and the
+                classical optimization loop.
+              </p>
+              <a class="p3-card-link" href="phase3/module-3-4.html"
+                >Minimize a toy energy →</a
+              >
+            </article>
+            <article class="p3-card p3-module-card" data-progress-module="3.5">
+              <span class="p3-card-status" data-role="status"
+                >Not completed</span
+              >
+              <h3>3.5 · QAOA</h3>
+              <p>
+                Max-Cut, cost and mixer Hamiltonians, bitstrings, approximation
+                and brute-force checks.
+              </p>
+              <a class="p3-card-link" href="phase3/module-3-5.html"
+                >Compare a p = 1 circuit →</a
+              >
+            </article>
+            <article class="p3-card p3-module-card" data-progress-module="3.6">
+              <span class="p3-card-status" data-role="status"
+                >Not completed</span
+              >
+              <h3>3.6 · Quantum Machine Learning</h3>
+              <p>
+                Data encoding, feature maps, kernels, variational classifiers
+                and active research limits.
+              </p>
+              <a class="p3-card-link" href="phase3/module-3-6.html"
+                >Compare two tiny classifiers →</a
+              >
+            </article>
+            <article class="p3-card p3-module-card" data-progress-module="3.7">
+              <span class="p3-card-status" data-role="status"
+                >Not completed</span
+              >
+              <h3>3.7 · Quantum Software Engineering</h3>
+              <p>
+                Construction, exact and shot simulation, assertions, seeds,
+                noise-aware tests and resources.
+              </p>
+              <a class="p3-card-link" href="phase3/module-3-7.html"
+                >Test a small circuit →</a
+              >
+            </article>
+            <article
+              class="p3-card p3-module-card"
+              data-progress-module="capstone"
+            >
+              <span class="p3-card-status" data-role="status"
+                >Not completed</span
+              >
+              <h3>Final · Noise-aware capstone</h3>
+              <p>
+                Build, sample, perturb, mitigate, compare and explain one
+                achievable simulator project.
+              </p>
+              <a class="p3-card-link" href="phase3/capstone.html"
+                >Begin the capstone →</a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="p3-section" aria-labelledby="evidence-title">
+        <div class="container">
+          <div class="p3-section-heading">
+            <p class="p3-kicker">Evidence labels</p>
+            <h2 id="evidence-title">Keep three kinds of claim separate</h2>
+          </div>
+          <div class="p3-truth-grid">
+            <article class="p3-truth-card" data-status="established">
+              <h3>Established foundations</h3>
+              <p>
+                Quantum states, unitary circuits, Born-rule probabilities, the
+                no-cloning theorem and error-correcting code theory are
+                established physics and mathematics.
+              </p>
+            </article>
+            <article class="p3-truth-card" data-status="research">
+              <h3>Active research</h3>
+              <p>
+                Useful problem-scale VQE, QAOA and QML performance, scalable
+                logical operations and architecture choices remain active
+                engineering and scientific questions.
+              </p>
+            </article>
+            <article class="p3-truth-card" data-status="limit">
+              <h3>Practical limits</h3>
+              <p>
+                Current outcomes depend on device noise, calibration,
+                connectivity, queue and runtime limits, compilation choices and
+                the strength of classical alternatives.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="p3-section" aria-labelledby="myths-title">
+        <div class="container">
+          <div class="p3-section-heading">
+            <p class="p3-kicker">Quantum myth vs reality</p>
+            <h2 id="myths-title">Eight shortcuts that break under scrutiny</h2>
+            <p>
+              These corrections are useful throughout the whole learning path,
+              not only in Phase 3.
+            </p>
+          </div>
+          <div class="p3-card-grid p3-card-grid-two">
+            <article class="p3-card">
+              <h3>Myth: “It tries every answer and reads them all.”</h3>
+              <p>
+                <strong>Reality:</strong> amplitudes evolve together, but
+                measurement yields limited classical information. Algorithms
+                arrange interference so useful outcomes become likely; Grover
+                amplification is the small example.
+              </p>
+            </article>
+            <article class="p3-card">
+              <h3>Myth: “Entanglement sends instant messages.”</h3>
+              <p>
+                <strong>Reality:</strong> entangled measurements can show
+                nonclassical correlations, but each local outcome is random.
+                Comparing results still requires ordinary communication.
+              </p>
+            </article>
+            <article class="p3-card">
+              <h3>Myth: “Quantum computers replace classical ones.”</h3>
+              <p>
+                <strong>Reality:</strong> control, compilation, optimization and
+                most data processing remain classical. Quantum processors are
+                specialized accelerators for particular structures, if an
+                advantage survives end-to-end costs.
+              </p>
+            </article>
+            <article class="p3-card">
+              <h3>Myth: “More qubits means a better computer.”</h3>
+              <p>
+                <strong>Reality:</strong> connectivity, operation fidelity,
+                coherence, readout, speed and usable depth matter. One noisy
+                qubit count does not summarize capability.
+              </p>
+            </article>
+            <article class="p3-card">
+              <h3>Myth: “Every optimization problem benefits.”</h3>
+              <p>
+                <strong>Reality:</strong> QAOA is a family of parameterized
+                heuristics. Approximation quality, depth, optimization cost and
+                the best classical algorithm must all be measured on the same
+                problem.
+              </p>
+            </article>
+            <article class="p3-card">
+              <h3>Myth: “Quantum ML is automatically superior.”</h3>
+              <p>
+                <strong>Reality:</strong> useful encoding, trainability,
+                sampling and classical baselines can dominate. The module
+                compares both outputs rather than declaring a winner.
+              </p>
+            </article>
+            <article class="p3-card">
+              <h3>Myth: “Measurement just means looking.”</h3>
+              <p>
+                <strong>Reality:</strong> measurement is a physical interaction
+                represented by a quantum instrument or measurement operators. It
+                creates a classical record and generally changes the state.
+              </p>
+            </article>
+            <article class="p3-card">
+              <h3>Myth: “Error correction copies the qubit.”</h3>
+              <p>
+                <strong>Reality:</strong> an unknown state cannot be perfectly
+                cloned. Codes distribute one logical state across an entangled
+                block and measure error syndromes without learning its
+                amplitudes.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="p3-section" aria-labelledby="prerequisites-title">
+        <div class="container p3-card-grid p3-card-grid-two">
+          <article class="p3-card">
+            <h2 id="prerequisites-title">What you should know first</h2>
+            <ul>
+              <li>State vectors, amplitudes and measurement probabilities</li>
+              <li>X, Z, H and controlled-X gates</li>
+              <li>Bell states and measurement bases</li>
+              <li>Why a useful speedup is always problem-specific</li>
+            </ul>
+            <p>
+              <a href="index.html#lessons">Review Phases 0–2</a> if those ideas
+              are unfamiliar.
+            </p>
+          </article>
+          <article class="p3-card">
+            <h2>What you will be able to do</h2>
+            <ul>
+              <li>Explain why real results differ from ideal statevectors</li>
+              <li>Decode a one-error repetition-code syndrome</li>
+              <li>Audit assumptions behind a fault-tolerance estimate</li>
+              <li>
+                Compare VQE, QAOA and QML toys with exact classical checks
+              </li>
+              <li>Write reproducible, noise-aware circuit tests</li>
+            </ul>
+          </article>
+        </div>
+      </section>
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 QbitsOnly. MIT License. Built with HTML/CSS/JS.</p>
-            <p>Analytics: Google Analytics enabled</p>
-        </div>
+    <footer class="p3-footer">
+      <div class="container p3-footer-row">
+        <p>
+          QbitsOnly · Phase 3 · Established ideas, explicit assumptions, honest
+          baselines.
+        </p>
+        <a href="phase3/module-3-0.html">Start Module 3.0 →</a>
+      </div>
     </footer>
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7J31XJJQLF"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-7J31XJJQLF');
-    </script>
-</body>
+  </body>
 </html>

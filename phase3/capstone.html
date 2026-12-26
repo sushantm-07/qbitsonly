@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Complete a simulator-friendly Phase 3 capstone: build a circuit, add noise, mitigate or detect errors, compare a classical baseline and explain limitations."
+    />
+    <title>Phase 3 Capstone: Noise-Aware Circuit Study | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/phase3.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/phase3-labs.js" defer></script>
+  </head>
+  <body class="p3-page">
+    <a class="p3-skip-link" href="#lesson">Skip to capstone</a>
+    <header class="p3-header">
+      <div class="container p3-header-row">
+        <a class="p3-brand" href="../index.html" aria-label="QbitsOnly home"
+          ><span class="p3-brand-mark" aria-hidden="true">|ψ⟩</span
+          ><span>QbitsOnly</span></a
+        ><button
+          class="p3-nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="phase3-site-nav"
+        >
+          Menu
+        </button>
+        <nav
+          class="p3-site-nav"
+          id="phase3-site-nav"
+          data-phase3-nav
+          aria-label="Primary navigation"
+        >
+          <a href="../index.html">Home</a
+          ><a href="../index.html#lessons">Learning path</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../phase3-coming-soon.html">Phase 3</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="p3-module-strip" aria-label="Phase 3 modules">
+      <div class="container">
+        <ol class="p3-module-list">
+          <li><a href="module-3-0.html">3.0 Hardware</a></li>
+          <li><a href="module-3-1.html">3.1 Noise</a></li>
+          <li><a href="module-3-2.html">3.2 QEC</a></li>
+          <li><a href="module-3-3.html">3.3 Fault tolerance</a></li>
+          <li><a href="module-3-4.html">3.4 VQE</a></li>
+          <li><a href="module-3-5.html">3.5 QAOA</a></li>
+          <li><a href="module-3-6.html">3.6 QML</a></li>
+          <li><a href="module-3-7.html">3.7 Engineering</a></li>
+          <li><a href="capstone.html" aria-current="page">Capstone</a></li>
+        </ol>
+      </div>
+    </nav>
+    <main id="lesson">
+      <header class="p3-module-hero">
+        <div class="container">
+          <p class="p3-module-label">
+            Phase 3 final project · no hardware required
+          </p>
+          <h1>Noise-Aware Circuit Study</h1>
+          <p class="p3-lede">
+            Design a small, reproducible experiment that separates ideal
+            behaviour, finite-shot evidence, a stated noise model and a limited
+            mitigation method. Finish by explaining what the browser model
+            cannot establish.
+          </p>
+        </div>
+      </header>
+      <div class="p3-section">
+        <div class="container p3-content-layout">
+          <article class="p3-content">
+            <section id="brief">
+              <h2>Your project brief</h2>
+              <p>
+                Complete the seven steps below. The built-in experiment lets you
+                select and analyse an X-state circuit or a Bell circuit, so you
+                can finish without installing software or using a separate
+                circuit editor. You may recreate the study in another simulator,
+                but physical hardware is an optional extension—not a
+                requirement.
+              </p>
+              <ol>
+                <li>Select and describe one of the provided small circuits.</li>
+                <li>Run its ideal model.</li>
+                <li>Introduce a clearly defined noise channel.</li>
+                <li>Observe how the output changes with shots and noise.</li>
+                <li>Try an error-mitigation or error-detection method.</li>
+                <li>Compare with an exact classical baseline.</li>
+                <li>Write a short, specific limitations statement.</li>
+              </ol>
+              <div class="p3-callout">
+                <strong
+                  >Success means a defensible experiment, not a perfect
+                  histogram.</strong
+                >
+                State the circuit, model, seed/shots, metric, mitigation
+                assumptions and baseline so somebody else can reproduce your
+                reasoning.
+              </div>
+            </section>
+
+            <section id="experiment">
+              <h2>Integrated capstone experiment</h2>
+              <p>
+                <strong>Predict first:</strong> For the Bell circuit, which odd
+                outcomes can a one-bit flip create? What does an X flip on both
+                qubits do specifically to the |Φ+⟩ Z-basis histogram?
+              </p>
+              <div class="p3-lab" data-lab="capstone">
+                <div class="p3-lab-header">
+                  <div>
+                    <h3>Ideal → noisy → mitigated → baseline</h3>
+                    <p>
+                      Run a complete small study, then audit the assumptions
+                      behind the improvement.
+                    </p>
+                  </div>
+                  <span class="p3-lab-badge">Simulator-only</span>
+                </div>
+                <div class="p3-controls">
+                  <div class="p3-control">
+                    <label for="capstone-circuit">Circuit</label
+                    ><select id="capstone-circuit" data-field="circuit">
+                      <option value="bell">Bell: H(0), CX(0,1)</option>
+                      <option value="x">X state: X(0)</option>
+                    </select>
+                  </div>
+                  <div class="p3-control">
+                    <label for="capstone-noise"
+                      >Independent bit/readout flip rate</label
+                    ><input
+                      id="capstone-noise"
+                      data-field="noise"
+                      type="number"
+                      min="0"
+                      max="0.45"
+                      step="0.01"
+                      value="0.08"
+                    />
+                    <p class="p3-control-hint">
+                      0–0.45; assumed known and symmetric.
+                    </p>
+                  </div>
+                  <div class="p3-control">
+                    <label for="capstone-shots">Shots</label
+                    ><input
+                      id="capstone-shots"
+                      data-field="shots"
+                      type="number"
+                      min="100"
+                      max="10000"
+                      step="100"
+                      value="2000"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="capstone-seed">Sampling seed</label
+                    ><input
+                      id="capstone-seed"
+                      data-field="seed"
+                      type="number"
+                      min="1"
+                      max="4294967295"
+                      step="1"
+                      value="2039"
+                    />
+                    <p class="p3-control-hint">
+                      Reuse the seed to reproduce sampled counts.
+                    </p>
+                  </div>
+                </div>
+                <div class="p3-lab-actions">
+                  <button class="p3-button" type="button" data-action="run">
+                    Run complete comparison
+                  </button>
+                </div>
+                <div
+                  class="p3-output"
+                  data-role="output"
+                  tabindex="-1"
+                  aria-live="polite"
+                >
+                  <p>Choose your settings and run the comparison.</p>
+                </div>
+
+                <h4>Project progress</h4>
+                <p data-role="capstone-count">0 of 7 steps complete</p>
+                <ul class="p3-checklist">
+                  <li>
+                    <label
+                      ><input type="checkbox" data-capstone-step="step-1" />1. I
+                      selected and described the circuit.</label
+                    >
+                  </li>
+                  <li>
+                    <label
+                      ><input type="checkbox" data-capstone-step="step-2" />2. I
+                      recorded the ideal distribution.</label
+                    >
+                  </li>
+                  <li>
+                    <label
+                      ><input type="checkbox" data-capstone-step="step-3" />3. I
+                      stated the noise model and rate.</label
+                    >
+                  </li>
+                  <li>
+                    <label
+                      ><input type="checkbox" data-capstone-step="step-4" />4. I
+                      compared the noisy distribution with ideal.</label
+                    >
+                  </li>
+                  <li>
+                    <label
+                      ><input type="checkbox" data-capstone-step="step-5" />5. I
+                      evaluated the mitigation/detection method.</label
+                    >
+                  </li>
+                  <li>
+                    <label
+                      ><input type="checkbox" data-capstone-step="step-6" />6. I
+                      used the exact classical calculation as a baseline.</label
+                    >
+                  </li>
+                  <li>
+                    <label
+                      ><input type="checkbox" data-capstone-step="step-7" />7. I
+                      wrote a limitations statement below.</label
+                    >
+                  </li>
+                </ul>
+                <div class="p3-control">
+                  <label for="capstone-limitations"
+                    >Your limitations statement</label
+                  ><textarea
+                    id="capstone-limitations"
+                    data-field="limitations"
+                    maxlength="800"
+                    placeholder="Example: This two-qubit browser model assumes independent symmetric flips and known rates. It omits coherent, correlated, time-dependent and leakage errors…"
+                  ></textarea>
+                  <p class="p3-control-hint" data-role="limitations-count">
+                    0 / 800 characters
+                  </p>
+                  <p class="p3-control-hint">
+                    Your text remains in this page only and is not stored. Fixed
+                    checklist progress is stored in your browser.
+                  </p>
+                </div>
+                <noscript class="p3-noscript"
+                  >Enable JavaScript to run the integrated experiment. You can
+                  still complete the same seven steps in a simulator of your
+                  choice.</noscript
+                >
+              </div>
+            </section>
+
+            <section id="interpret">
+              <h2>Interpret the two mitigation paths</h2>
+              <div class="p3-compare">
+                <div>
+                  <h3>X-state: symmetric inversion</h3>
+                  <p>
+                    The lab assumes a known symmetric bit/readout flip rate p
+                    and inverts the two-outcome assignment model. If p is wrong
+                    or close to one half, the correction can be unstable and
+                    amplify shot noise.
+                  </p>
+                </div>
+                <div>
+                  <h3>Bell state: parity postselection</h3>
+                  <p>
+                    The lab discards 01 and 10. This detects odd-parity errors
+                    but spends samples. For this |Φ+⟩ state measured in Z, X⊗X
+                    only swaps the equally likely 00 and 11 outcomes, so the
+                    displayed distribution is unchanged. More generally,
+                    even-parity checks can miss harmful logical changes, so
+                    postselection is not full correction.
+                  </p>
+                </div>
+              </div>
+              <p>
+                Total variation distance compares the observed distribution with
+                the exact ideal baseline. An improved distance under this model
+                demonstrates that the chosen post-processing matches the
+                simulated error—not that it will improve an arbitrary hardware
+                run.
+              </p>
+            </section>
+
+            <section id="report">
+              <h2>Suggested one-page report</h2>
+              <ol>
+                <li>
+                  <strong>Question:</strong> what observable change are you
+                  testing?
+                </li>
+                <li>
+                  <strong>Method:</strong> circuit, shots, seed, noise
+                  model/rate and parameter values.
+                </li>
+                <li>
+                  <strong>Prediction:</strong> expected ideal and noisy outcomes
+                  before execution.
+                </li>
+                <li>
+                  <strong>Results:</strong> distributions and total variation
+                  distances.
+                </li>
+                <li>
+                  <strong>Mitigation:</strong> method, retained samples and
+                  assumptions.
+                </li>
+                <li>
+                  <strong>Baseline:</strong> exact classical distribution and
+                  why it is feasible here.
+                </li>
+                <li>
+                  <strong>Limitations:</strong> at least three omitted effects
+                  and one next test.
+                </li>
+              </ol>
+              <p>
+                Do not write “the quantum circuit beats classical.” A one- or
+                two-qubit circuit is cheaply simulated and the exact classical
+                result is used as ground truth.
+              </p>
+            </section>
+
+            <section id="hardware">
+              <h2>Optional hardware extension</h2>
+              <p>
+                If you have legitimate access to a quantum service, transpile
+                the same circuit for one backend, save the mapped circuit and
+                record backend, execution time, shots and calibration context.
+                Compare raw and any provider-supported mitigated results with
+                both ideal and the browser model.
+              </p>
+              <div class="p3-callout p3-callout-warning">
+                <strong
+                  >Do not tune on the answer and call it validation.</strong
+                >
+                Choose the noise/mitigation hypothesis before inspecting the
+                final hardware dataset, or use separate calibration and
+                evaluation runs.
+              </div>
+            </section>
+
+            <section id="rubric">
+              <h2>Self-assessment rubric</h2>
+              <div class="p3-table-wrap">
+                <table class="p3-table">
+                  <thead>
+                    <tr>
+                      <th>Dimension</th>
+                      <th>Strong submission</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Reproducibility</td>
+                      <td>All settings, shots and assumptions are recorded.</td>
+                    </tr>
+                    <tr>
+                      <td>Physics</td>
+                      <td>
+                        Ideal, sampling and model noise are distinguished.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Mitigation</td>
+                      <td>
+                        Benefit and cost are measured; assumptions are explicit.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Baseline</td>
+                      <td>
+                        An exact or strong classical comparison is included.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Claims</td>
+                      <td>
+                        No hardware or advantage claim is inferred from the
+                        browser toy.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Limitations</td>
+                      <td>
+                        Specific omitted errors and next experiments are named.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="sources" class="p3-sources">
+              <h2>Sources and further learning</h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/docs/en/guides/local-simulators"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Documentation — local simulators and
+                    hardware-aware tests</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/noise-and-errors"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Learning — noise and errors</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.nature.com/articles/s41586-021-03588-y"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Google Quantum AI (2021) — repetition-code error detection
+                    and correction context</a
+                  >
+                </li>
+              </ul>
+            </section>
+
+            <div class="p3-complete-panel">
+              <h2>Finish Phase 3</h2>
+              <p>
+                Mark the capstone complete after you have saved your own report
+                outside this page.
+              </p>
+              <button
+                class="p3-button p3-button-secondary"
+                type="button"
+                data-complete-module="capstone"
+                aria-pressed="false"
+              >
+                Mark module complete
+              </button>
+            </div>
+            <nav class="p3-lesson-nav" aria-label="Lesson navigation">
+              <a href="module-3-7.html"
+                ><span>Previous</span>3.7 Quantum software engineering</a
+              ><a href="../phase3-coming-soon.html"
+                ><span>Return</span>Phase 3 overview</a
+              >
+            </nav>
+          </article>
+          <aside class="p3-toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#brief">Project brief</a></li>
+              <li><a href="#experiment">Integrated lab</a></li>
+              <li><a href="#interpret">Mitigation paths</a></li>
+              <li><a href="#report">Report format</a></li>
+              <li><a href="#hardware">Hardware extension</a></li>
+              <li><a href="#rubric">Rubric</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="p3-footer">
+      <div class="container p3-footer-row">
+        <p>Phase 3 capstone · Noise-aware circuit study</p>
+        <a href="../phase3-coming-soon.html">Phase 3 overview</a>
+      </div>
+    </footer>
+  </body>
+</html>

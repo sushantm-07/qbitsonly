@@ -1,95 +1,50 @@
-# Google Analytics Setup Guide
+# Optional analytics
 
-## 🔧 How to Activate Analytics Tracking
+QbitsOnly supports opt-in Google Analytics through the shared `js/main.js` file. The analytics library is not requested until a visitor explicitly selects **Allow analytics**.
 
-Your site is ready for Google Analytics, but you need to add your tracking ID:
+## Current design
 
-### Step 1: Create Google Analytics Account
+- A page opts into the consent control with a validated `data-analytics-id` value on `<body>`.
+- `main.js` accepts only a GA4-style identifier matching `G-[A-Z0-9]+`.
+- The visitor’s choice is stored locally as `accepted` or `declined` under `qbitsonly-analytics-choice`.
+- The Google script is created only after consent or on a later visit with an accepted choice.
+- Dynamic elements are built with DOM APIs; no inline analytics script is copied across pages.
+- The footer links to `privacy.html`, where a visitor can review and change the choice.
 
-1. Go to https://analytics.google.com
-2. Click "Start measuring"
-3. Create an account (use any name)
-4. Create a property:
-   - Property name: QbitsOnly
-   - Timezone: Your timezone
-   - Currency: Your currency
-5. Fill in business details
-6. Accept terms
+The GA measurement identifier is a public routing identifier, not an authentication secret. Never place API credentials, service-account JSON, private keys, or administrative tokens in this repository.
 
-### Step 2: Set Up Data Stream
+## Configure or change the measurement ID
 
-1. Choose platform: **Web**
-2. Website URL: `https://qbitsonly.com`
-3. Stream name: `QbitsOnly Website`
-4. Click "Create stream"
+1. Create or select a GA4 web data stream in Google Analytics.
+2. Copy its measurement ID, such as `G-ABC1234567`.
+3. Set it only on pages where analytics is desired:
 
-### Step 3: Get Your Tracking ID
-
-You'll see a **Measurement ID** like: `G-XXXXXXXXXX`
-
-Copy this ID!
-
-### Step 4: Add to Your Website
-
-Replace `G-XXXXXXXXXX` with your actual ID in these files:
-
-**File: `index.html`** (line ~24)
 ```html
-gtag('config', 'G-XXXXXXXXXX');  ← Replace this
+<body data-analytics-id="G-ABC1234567"></body>
 ```
 
-**Do a global find and replace:**
-```bash
-cd /Users/sumamgai/Desktop/qbitsonly
-find . -name "*.html" -type f -exec sed -i '' 's/G-XXXXXXXXXX/G-YOUR-REAL-ID/g' {} +
+4. Ensure the page loads the shared script:
+
+```html
+<script src="js/main.js"></script>
 ```
 
-Or manually replace in each HTML file.
+Use the correct relative path from nested pages. Do not add a separate `gtag` block.
 
-### Step 5: Push to GitHub
+To disable analytics on a page, remove `data-analytics-id`. To disable it site-wide, remove the attribute from every page; the rest of `main.js` will continue to work.
 
-```bash
-git add .
-git commit -m "Add real Google Analytics ID"
-git push origin main
-```
+## Verification
 
-### Step 6: Verify It's Working
+Use a private browser profile or clear site storage before each consent test:
 
-1. Visit your website: https://qbitsonly.com
-2. Go to Google Analytics → Reports → Realtime
-3. You should see yourself as an active user!
+1. Load a configured page and confirm no request to `googletagmanager.com` occurs before a choice.
+2. Choose **Keep analytics off** and reload; confirm the request remains absent.
+3. Clear site storage, choose **Allow analytics**, and confirm one analytics script loads.
+4. Open **Privacy choices**, decline, reload, and confirm the script no longer loads.
+5. Check Google Analytics Realtime only after the network behavior is correct.
 
----
+Also review the deployed [privacy notice](privacy.html). Analytics configuration, data retention, regional consent requirements, and deletion obligations remain the site owner’s responsibility; this client-side prompt is not a substitute for legal review.
 
-## 📊 What You'll See in Analytics
+## Privacy-preserving alternative
 
-After 24-48 hours, you'll get data on:
-
-- **Page views** - How many times each page is visited
-- **Users** - How many unique visitors
-- **Sessions** - How long people stay
-- **Locations** - Where visitors are from
-- **Devices** - Desktop, mobile, tablet breakdown
-- **Traffic sources** - How people found your site
-- **Popular pages** - Which lessons are most viewed
-
----
-
-## 🔒 Privacy Note
-
-Google Analytics uses cookies to track users. Consider adding a privacy policy page if you're concerned about GDPR compliance.
-
----
-
-## Alternative: View GitHub Repo Traffic
-
-You can always check repository traffic at:
-https://github.com/decode007/qbitsonly/graphs/traffic
-
-This shows visitors to the GitHub repo (not the website), but gives some insights.
-
----
-
-Need help? The Analytics setup takes about 5 minutes total!
-
+If analytics is not necessary, omit it. GitHub’s repository traffic covers visits to the repository itself, not the learning website. A future analytics provider should still remain optional, documented, and inactive until the applicable consent choice is satisfied.

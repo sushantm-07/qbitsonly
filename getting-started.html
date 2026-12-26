@@ -1,264 +1,336 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Get started with quantum computing - tools, simulators, and access to real quantum computers." />
-  <title>Getting Started Guide | QbitsOnly</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-</head>
-<body>
-  <header>
-    <div class="container">
-      <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">
-        <div class="qubit-icon"></div>
-        <h1>QbitsOnly</h1>
-      </a>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="index.html#lessons">Lessons</a>
-        <a href="quirk.html">Playground</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="index.html#about">About</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="lesson-header">
-    <div class="container">
-      <h1>Getting Started with Quantum Computing</h1>
-      <p style="font-size: 1.25rem; color: var(--text-secondary); margin-top: 16px;">
-        Your path from zero to running circuits on real quantum computers
-      </p>
-    </div>
-  </div>
-
-  <main>
-    <div class="lesson-content">
-      <h2>🎯 Your Learning Path</h2>
-      
-      <div class="info-box">
-        <h4>📍 Start Here</h4>
-        <p style="margin-bottom: 12px;"><strong>If you're brand new to quantum:</strong></p>
-        <ol style="margin-left: 20px;">
-          <li>Read <a href="lessons/phase0-1.html" style="color: var(--primary);">Phase 0: Destroy Your Assumptions</a></li>
-          <li>Use our <a href="quirk.html" style="color: var(--primary);">Quantum Playground</a> (Quirk simulator)</li>
-          <li>Progress through Phase 1 lessons</li>
-          <li>Then try real quantum hardware!</li>
-        </ol>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Start quantum computing with a browser simulator, current Qiskit 2 code, and an optional, security-conscious route to IBM quantum hardware."
+    />
+    <meta name="theme-color" content="#090d22" />
+    <link rel="canonical" href="https://qbitsonly.com/getting-started.html" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Getting Started with Quantum Computing | QbitsOnly</title>
+  </head>
+  <body data-analytics-id="G-7J31XJJQLF">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <div class="container">
+        <a class="logo" href="index.html" aria-label="QbitsOnly home"
+          ><span class="qubit-icon" aria-hidden="true"></span
+          ><span>QbitsOnly</span></a
+        >
+        <button
+          class="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a><a href="index.html#lessons">Lessons</a
+          ><a href="quirk.html">Playground</a
+          ><a href="getting-started.html" aria-current="page">Get started</a
+          ><a href="glossary.html">Glossary</a>
+        </nav>
       </div>
+    </header>
 
-      <h2>🛠️ Tools You'll Need</h2>
-
-      <h3>1. Start with Browser-Based Tools (No Install)</h3>
-
-      <div class="feature-card" style="margin: 24px 0;">
-        <h4 style="color: var(--primary); margin-bottom: 12px;">Quirk Quantum Simulator</h4>
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">Tool setup</p>
+        <h1 id="page-title">From first circuit to optional hardware</h1>
         <p>
-          <strong>What:</strong> Interactive drag-and-drop circuit builder<br>
-          <strong>Why:</strong> Instant visual feedback, no coding required<br>
-          <strong>Best for:</strong> Building intuition, experimenting with gates
-        </p>
-        <p style="margin-top: 12px;">
-          <a href="quirk.html" class="btn btn-secondary" style="margin-right: 12px;">Open Quirk Playground</a>
-          <a href="https://algassert.com/quirk" target="_blank" rel="noopener" class="btn btn-secondary">Official Quirk Site →</a>
+          Begin in the browser, run the same experiment locally with current
+          Qiskit 2 primitives, and connect to a quantum processor only when the
+          simulator result makes sense.
         </p>
       </div>
+    </section>
 
-      <div class="feature-card" style="margin: 24px 0;" id="ibm">
-        <h4 style="color: var(--primary); margin-bottom: 12px;">IBM Quantum Composer</h4>
+    <main id="main-content">
+      <article class="lesson-content">
+        <div class="info-box">
+          <h2>Recommended beginner route</h2>
+          <ol>
+            <li>
+              Complete
+              <a href="lessons/phase0-0.html"
+                >Phase 0.0: Wave–Particle Duality</a
+              >.
+            </li>
+            <li>
+              Try H–H and H–Z–H in the
+              <a href="quirk.html">browser Playground</a>.
+            </li>
+            <li>Work through Phase 1 before installing a Python toolchain.</li>
+            <li>
+              Run locally first; treat physical hardware as an optional
+              comparison with noise and queue constraints.
+            </li>
+          </ol>
+        </div>
+
+        <h2>1. Start in the browser</h2>
         <p>
-          <strong>What:</strong> Visual circuit composer + real quantum hardware access<br>
-          <strong>Why:</strong> Run circuits on actual quantum computers (for free!)<br>
-          <strong>Best for:</strong> Experiencing real quantum behavior
+          Quirk is a drag-and-drop classical simulator for ideal circuits. It
+          gives fast visual feedback and requires no account. It does not model
+          every hardware effect and cannot demonstrate a practical quantum
+          speedup.
         </p>
-        <p style="margin-top: 12px;">
-          <a href="#ibm-setup" class="btn btn-primary">Setup Guide Below ↓</a>
-        </p>
-      </div>
-
-      <h3>2. Install Python Tools (For Serious Learning)</h3>
-
-      <div class="feature-card" style="margin: 24px 0;">
-        <h4 style="color: var(--primary); margin-bottom: 12px;">Qiskit (IBM's Framework)</h4>
         <p>
-          <strong>What:</strong> Python library for quantum computing<br>
-          <strong>Why:</strong> Industry standard, great documentation, free cloud access<br>
-          <strong>Best for:</strong> Building real quantum applications
+          <a class="btn btn-primary" href="quirk.html">Open the Playground</a>
         </p>
-        <pre style="margin-top: 12px;"><code>pip install qiskit qiskit-ibm-runtime</code></pre>
-        <p style="margin-top: 12px;">
-          <a href="https://qiskit.org/documentation/getting_started.html" target="_blank" rel="noopener" class="btn btn-secondary">Qiskit Docs →</a>
-        </p>
-      </div>
 
-      <h2 id="ibm-setup">🚀 IBM Quantum Setup (Free Access to Real Quantum Computers!)</h2>
-
-      <div class="info-box" style="background: rgba(0, 240, 255, 0.1); border-left-color: var(--primary);">
-        <h4>💎 This is HUGE</h4>
+        <h2>2. Install current Qiskit</h2>
         <p>
-          IBM gives you FREE access to real quantum computers. Not simulators—actual quantum hardware.
-          You can run your circuits on superconducting qubits cooled to near absolute zero.
+          Use a dedicated Python virtual environment so this course does not
+          change packages used by another project. The commands below install
+          the latest compatible releases available from your package index.
         </p>
-      </div>
+        <pre><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install --upgrade qiskit qiskit-ibm-runtime</code></pre>
+        <p>
+          These examples follow the Qiskit 2 primitive interface and the IBM
+          Quantum Compute client documented for Qiskit 2.6.3 and
+          <code>qiskit-ibm-runtime</code> 0.52.0 or newer. APIs continue to
+          evolve, so check the linked official documentation if you use a later
+          major version.
+        </p>
 
-      <h3>Step 1: Create IBM Quantum Account</h3>
-      <ol style="color: var(--text-secondary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li>Go to <a href="https://quantum.ibm.com/" target="_blank" rel="noopener" style="color: var(--primary);">https://quantum.ibm.com/</a></li>
-        <li>Click "Sign in" → "Create an IBMid"</li>
-        <li>Fill out the form (takes 2 minutes)</li>
-        <li>Verify your email</li>
-        <li>You're in! 🎉</li>
-      </ol>
+        <h2>3. Run a one-qubit experiment locally</h2>
+        <p>
+          <code>StatevectorSampler</code> is the current local reference
+          sampler. The circuit must contain measurement instructions. A fixed
+          seed makes this educational run reproducible; real experiments do not
+          repeat the same random sequence.
+        </p>
+        <pre><code>from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorSampler
 
-      <h3>Step 2: Explore the Dashboard</h3>
-      <p>Once logged in, you'll see:</p>
-      <ul style="color: var(--text-secondary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li><strong>Composer:</strong> Visual circuit builder (like Quirk but connected to real hardware)</li>
-        <li><strong>Lab:</strong> Jupyter notebooks in your browser</li>
-        <li><strong>Systems:</strong> See available quantum computers and their specs</li>
-        <li><strong>Jobs:</strong> Track your submitted circuits</li>
-      </ul>
+circuit = QuantumCircuit(1)
+circuit.h(0)
+circuit.measure_all()
 
-      <h3>Step 3: Run Your First Circuit</h3>
+sampler = StatevectorSampler(seed=42)
+pub_result = sampler.run([circuit], shots=1000).result()[0]
+counts = pub_result.data.meas.get_counts()
 
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px;">Simple Superposition Experiment</h4>
-        <ol style="color: var(--text-secondary); margin-left: 24px; line-height: 1.8;">
-          <li>Open <strong>Composer</strong></li>
-          <li>Drag a <code>H</code> gate onto qubit q0</li>
-          <li>Add a <strong>Measure</strong> gate</li>
-          <li>Click <strong>"Run"</strong> → Select a backend:
-            <ul style="margin-top: 8px; margin-left: 24px;">
-              <li><strong>Simulator:</strong> Instant results (classical simulation)</li>
-              <li><strong>Real device:</strong> Waits in queue, runs on actual quantum hardware!</li>
-            </ul>
+print(counts)</code></pre>
+        <p>
+          You should see counts near 500 for <code>0</code> and 500 for
+          <code>1</code>, with ordinary finite-sample variation. The H gate
+          prepares (|0⟩ + |1⟩)/√2, so the ideal Z-basis probabilities are
+          exactly 1/2 each; the sampled counts need not be exactly equal.
+        </p>
+
+        <div class="exercise-box">
+          <h3>Challenge: expose relative phase</h3>
+          <p>
+            Remove the measurement temporarily, add <code>circuit.z(0)</code>,
+            then add another <code>circuit.h(0)</code> before
+            <code>measure_all()</code>. Predict the ideal result before running
+            it. Compare with the H–H circuit.
+          </p>
+        </div>
+
+        <h2 id="hardware">4. Use real hardware only when useful</h2>
+        <p>
+          IBM Quantum Platform access requires an account and an instance on an
+          available service plan. Hardware jobs wait in a scheduler and consume
+          plan resources. A small educational circuit is usually clearer and
+          faster on the local simulator; hardware is useful when you
+          intentionally want to observe device constraints and noise.
+        </p>
+
+        <div class="warning-box">
+          <h3>Current Open Plan limits</h3>
+          <p>
+            As of December 2026, IBM’s documentation lists free Open Plan access
+            equivalent to up to 10 minutes of QPU usage per rolling 28-day
+            window, available in the <code>us-east</code> region. Open Plan
+            workloads can use job or batch mode, but not session mode. Plans,
+            regions, promotions, queues, and limits can change—verify the
+            <a
+              href="https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/plans-overview"
+              target="_blank"
+              rel="noopener noreferrer"
+              >current plans overview</a
+            >
+            before submitting work.
+          </p>
+        </div>
+
+        <h3>Store the API key outside your code</h3>
+        <p>
+          Never paste an API key into a notebook that may be committed to
+          GitHub. Put it in a shell environment variable, use it once to create
+          Qiskit’s local account configuration, and keep that configuration
+          outside the repository.
+        </p>
+        <pre><code># In zsh, read the key without echoing it or placing it in shell history.
+read -s "QISKIT_IBM_TOKEN?IBM API key: "
+export QISKIT_IBM_TOKEN
+
+# Then run this once in Python.
+import os
+from qiskit_ibm_runtime import QiskitRuntimeService
+
+QiskitRuntimeService.save_account(
+    channel="ibm_quantum_platform",
+    token=os.environ["QISKIT_IBM_TOKEN"],
+    instance="auto",
+    set_as_default=True,
+    overwrite=True,
+)</code></pre>
+        <p>
+          Type the key only at the private prompt; it is not written in the
+          command. Never place a real key in this file or a public repository.
+          If a key is ever committed, revoke and rotate it at the provider;
+          deleting the line is not enough.
+        </p>
+
+        <h3>Transpile and submit in job mode</h3>
+        <p>
+          A hardware circuit must be transformed into instructions and
+          connectivity supported by the selected device. The current client-side
+          Sampler lives in <code>qiskit_ibm_runtime.executor_sampler</code>.
+        </p>
+        <pre><code>from qiskit import QuantumCircuit
+from qiskit.transpiler import generate_preset_pass_manager
+from qiskit_ibm_runtime import QiskitRuntimeService
+from qiskit_ibm_runtime.executor_sampler import Sampler
+
+circuit = QuantumCircuit(1)
+circuit.h(0)
+circuit.measure_all()
+
+service = QiskitRuntimeService()
+backend = service.least_busy(
+    operational=True,
+    simulator=False,
+    min_num_qubits=1,
+)
+
+pass_manager = generate_preset_pass_manager(
+    backend=backend,
+    optimization_level=1,
+)
+isa_circuit = pass_manager.run(circuit)
+
+sampler = Sampler(mode=backend)  # job mode; works with Open Plan
+job = sampler.run([isa_circuit], shots=1000)
+pub_result = job.result()[0]
+
+print(pub_result.data.meas.get_counts())</code></pre>
+        <p>
+          Physical results can depart from the ideal 50/50 distribution because
+          of finite shots, gate error, readout error, decoherence, calibration
+          drift, and compilation choices. A skewed result is not automatically
+          evidence of a uniquely “quantum” effect; compare with device
+          properties and repeated runs.
+        </p>
+
+        <h2>5. Read results responsibly</h2>
+        <div class="comparison-grid">
+          <article class="comparison-card">
+            <h3>Ideal probability</h3>
+            <p>
+              A mathematical prediction for a specified state and measurement,
+              such as P(0) = P(1) = 1/2.
+            </p>
+          </article>
+          <article class="comparison-card">
+            <h3>Finite-shot estimate</h3>
+            <p>
+              A random estimate from a limited number of repetitions. Even an
+              ideal sampler fluctuates around the target probability.
+            </p>
+          </article>
+          <article class="comparison-card">
+            <h3>Hardware distribution</h3>
+            <p>
+              An estimate affected by sampling plus device, compilation,
+              control, and readout imperfections.
+            </p>
+          </article>
+        </div>
+
+        <h2>Official references</h2>
+        <ul>
+          <li>
+            <a
+              href="https://quantum.cloud.ibm.com/docs/en/qiskit/simulate-with-qiskit-sdk-primitives"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Exact simulation with Qiskit SDK primitives</a
+            >
           </li>
-          <li>Check results: Should see ~50% |0⟩, ~50% |1⟩</li>
-        </ol>
-      </div>
+          <li>
+            <a
+              href="https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/hello-world"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Run your first circuit on hardware</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/get-started-with-sampler"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Current IBM Sampler quickstart</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.primitives.StatevectorSampler"
+              target="_blank"
+              rel="noopener noreferrer"
+              >StatevectorSampler API reference</a
+            >
+          </li>
+        </ul>
 
-      <h3>Step 4: Run on Real Hardware</h3>
-      
-      <div class="info-box" style="background: rgba(255, 71, 87, 0.1); border-left-color: var(--accent);">
-        <h4>⚠️ Real Quantum = Real Noise</h4>
-        <p>
-          Real quantum computers have errors (decoherence, gate errors, measurement errors). 
-          If your results aren't perfect 50/50, that's normal! This is why quantum error correction matters.
-        </p>
-      </div>
-
-      <p>What you'll notice on real hardware:</p>
-      <ul style="color: var(--text-secondary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li>Results might be 48% / 52% instead of perfect 50/50</li>
-        <li>Queue times vary (1 second to 10 minutes depending on system load)</li>
-        <li>Different quantum computers have different error rates</li>
-        <li>Short circuits work better (less time for decoherence)</li>
-      </ul>
-
-      <h2>📊 Understanding Your Results</h2>
-
-      <h3>Interpreting Histograms</h3>
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <p style="margin-bottom: 12px;"><strong>Simulator results (ideal):</strong></p>
-        <pre><code>|0⟩: 50%  ████████████████████████
-|1⟩: 50%  ████████████████████████</code></pre>
-
-        <p style="margin-top: 24px; margin-bottom: 12px;"><strong>Real quantum computer results (noisy):</strong></p>
-        <pre><code>|0⟩: 48%  ███████████████████████
-|1⟩: 52%  █████████████████████████</code></pre>
-        
-        <p style="margin-top: 16px; color: var(--text-muted);">
-          The noise is REAL quantum noise—not a bug. This is what current quantum hardware looks like.
-        </p>
-      </div>
-
-      <h2>💻 Qiskit Code Example</h2>
-
-      <p>If you've installed Qiskit, here's the same circuit in code:</p>
-
-      <pre style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;"><code>from qiskit import QuantumCircuit
-from qiskit_ibm_runtime import QiskitRuntimeService, Sampler
-
-# Create circuit
-qc = QuantumCircuit(1, 1)
-qc.h(0)          # Hadamard gate
-qc.measure(0, 0) # Measure qubit 0 → classical bit 0
-
-# Run on simulator
-from qiskit.primitives import Sampler as LocalSampler
-sampler = LocalSampler()
-result = sampler.run(qc, shots=1000).result()
-print(result.quasi_dists)
-
-# OR run on real IBM quantum computer:
-# service = QiskitRuntimeService(channel="ibm_quantum", token="YOUR_TOKEN")
-# backend = service.least_busy(operational=True, simulator=False)
-# sampler = Sampler(backend)
-# job = sampler.run(qc, shots=1000)
-# print(job.result())</code></pre>
-
-      <h2>🎓 Suggested Learning Order</h2>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">1️⃣</div>
-          <h4>Week 1: Intuition</h4>
-          <p>Complete Phase 0 lessons. Use Quirk to play with H gates, X gates, measurement. Don't worry about math yet.</p>
+        <div class="cta-box">
+          <div>
+            <h2>Ready to learn the physics behind the code?</h2>
+            <p>
+              Start with interference, then return to this guide when you can
+              predict the H–H and H–Z–H experiments.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="lessons/phase0-0.html"
+            >Start Phase 0</a
+          >
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">2️⃣</div>
-          <h4>Week 2: Gates & Bloch Sphere</h4>
-          <p>Learn Phase 1 lessons. Create IBM Quantum account. Run simple circuits on simulator.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">3️⃣</div>
-          <h4>Week 3: Real Hardware</h4>
-          <p>Run circuits on real quantum computer. Compare simulator vs hardware results. Understand noise.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">4️⃣</div>
-          <h4>Week 4+: Algorithms</h4>
-          <p>Learn Phase 2 algorithms. Install Qiskit. Build your own quantum programs.</p>
-        </div>
-      </div>
+      </article>
+    </main>
 
-      <h2>📚 Additional Resources</h2>
-
-      <ul style="color: var(--text-secondary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li><a href="https://learning.quantum.ibm.com/" target="_blank" rel="noopener" style="color: var(--primary);">IBM Quantum Learning</a> - Interactive courses</li>
-        <li><a href="https://qiskit.org/textbook/" target="_blank" rel="noopener" style="color: var(--primary);">Qiskit Textbook</a> - Comprehensive guide</li>
-        <li><a href="https://quantum.country/" target="_blank" rel="noopener" style="color: var(--primary);">Quantum Country</a> - Spaced repetition learning</li>
-        <li><a href="https://github.com/Qiskit/qiskit-tutorials" target="_blank" rel="noopener" style="color: var(--primary);">Qiskit Tutorials</a> - Code examples</li>
-      </ul>
-
-      <div class="cta-box" style="margin-top: 64px;">
-        <h4>Ready to Start Your Quantum Journey? 🚀</h4>
-        <p>Begin by destroying your classical assumptions, then build up quantum intuition step by step.</p>
-        <a class="btn btn-primary" href="lessons/phase0-1.html">Start Phase 0</a>
-        <a class="btn btn-secondary" style="margin-left: 16px;" href="quirk.html">Open Playground</a>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="footer-bottom">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-          <p>&copy; 2025 QbitsOnly | Open Source & Free to Use</p>
-          <div style="display: flex; align-items: center; gap: 16px; color: var(--text-muted); font-size: 0.875rem;">
-            <span>Static Site • No Backend</span>
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <p>&copy; 2026 QbitsOnly · Open source and free to use</p>
+          <div class="footer-links">
+            <a href="index.html#lessons">Lessons</a
+            ><a href="glossary.html">Glossary</a
+            ><a href="privacy.html">Privacy</a
+            ><button
+              class="privacy-choice-button"
+              type="button"
+              data-open-privacy-choices
+            >
+              Privacy choices
+            </button>
           </div>
         </div>
       </div>
-    </div>
-  </footer>
-
-  <script src="js/main.js"></script>
-</body>
+    </footer>
+    <script src="js/main.js"></script>
+  </body>
 </html>
-

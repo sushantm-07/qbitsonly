@@ -1,542 +1,680 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Learn quantum computing from scratch. Free interactive lessons on qubits, superposition, entanglement, and quantum algorithms." />
-  <meta name="keywords" content="quantum computing, qubits, quantum mechanics, superposition, entanglement, quantum algorithms, learn quantum" />
-  <meta name="author" content="QbitsOnly" />
-  <meta property="og:title" content="QbitsOnly - Master Quantum Computing" />
-  <meta property="og:description" content="Learn quantum computing from scratch with interactive lessons and hands-on exercises." />
-  <meta property="og:type" content="website" />
-  <title>QbitsOnly - Learn Quantum Computing from Scratch</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7J31XJJQLF"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-7J31XJJQLF');
-  </script>
-</head>
-<body>
-  <header>
-    <div class="container">
-      <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">
-        <div class="qubit-icon"></div>
-    <h1>QbitsOnly</h1>
-      </a>
-    <nav>
-        <a href="index.html" class="active">Home</a>
-        <a href="#lessons">Lessons</a>
-      <a href="quirk.html">Playground</a>
-        <a href="#about">About</a>
-    </nav>
-      <button class="mobile-menu-toggle" aria-label="Toggle menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Learn quantum computing through intuition, accurate explanations, interactive circuits, and hands-on experiments—free and beginner friendly."
+    />
+    <meta name="author" content="QbitsOnly" />
+    <meta name="theme-color" content="#090d22" />
+    <meta
+      property="og:title"
+      content="QbitsOnly — Learn quantum computing by experimenting"
+    />
+    <meta
+      property="og:description"
+      content="A free learning path from quantum intuition to circuits, algorithms, noise, and real-world limitations."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://qbitsonly.com/" />
+    <link rel="canonical" href="https://qbitsonly.com/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>QbitsOnly — Learn Quantum Computing by Experimenting</title>
+  </head>
+  <body data-analytics-id="G-7J31XJJQLF">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero">
+    <header>
       <div class="container">
-        <div class="hero-content">
-          <div class="hero-badge">🚀 Mind-Bending • Interactive • Zero Prerequisites</div>
-          <h2>Unlearn Everything.<br/>Then Learn Quantum.</h2>
-          <p class="hero-subtitle">
-            Reality is weirder than you think. Quantum mechanics breaks every rule you know—
-            and it's the real physics running the universe. Ready to see how deep the rabbit hole goes?
-          </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#lessons">Start Learning</a>
-            <a class="btn btn-secondary" href="quirk.html">Try Simulator</a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat">
-              <span class="stat-number">10+</span>
-              <span class="stat-label">Lessons</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number">100%</span>
-              <span class="stat-label">Free</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number">Interactive</span>
-              <span class="stat-label">Learning</span>
-            </div>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="quantum-sphere">
-            <div class="orbit orbit-1"></div>
-            <div class="orbit orbit-2"></div>
-            <div class="orbit orbit-3"></div>
-            <div class="qubit-core"></div>
-          </div>
-        </div>
+        <a class="logo" href="index.html" aria-label="QbitsOnly home">
+          <span class="qubit-icon" aria-hidden="true"></span>
+          <span>QbitsOnly</span>
+        </a>
+        <button
+          class="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="#journey">Learning path</a>
+          <a href="#lessons">Lessons</a>
+          <a href="quirk.html">Playground</a>
+          <a href="myths.html">Myths</a>
+          <a href="#about">About</a>
+        </nav>
       </div>
-    </section>
+    </header>
 
-    <!-- Mind-Bending Section -->
-    <section class="features">
-      <div class="container">
-        <h3 class="section-title">Welcome to Quantum Weirdness</h3>
-        <p class="section-subtitle">Everything you think you know about reality is about to change</p>
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon">🤯</div>
-            <h4>Measurement Creates Reality</h4>
-            <p>A quantum particle literally doesn't have a position until you look at it. No philosophy—just physics.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">🎲</div>
-            <h4>Superposition ≠ Uncertainty</h4>
-            <p>A qubit isn't secretly 0 or 1. It's genuinely BOTH. This isn't ignorance—it's nature's actual behavior.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">🔗</div>
-            <h4>Spooky Action at a Distance</h4>
-            <p>Two particles can be so connected that measuring one instantly affects the other—even across the universe.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">💥</div>
-            <h4>No Classical Analogy Works</h4>
-            <p>Forget everything. Classical physics is just a special case. Quantum is the real deal, and it's bizarre.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Lessons Section -->
-    <section id="lessons" class="lessons">
-      <div class="container">
-        <h3 class="section-title">Learning Path</h3>
-        <p class="section-subtitle">Progress from quantum foundations to advanced algorithms</p>
-        
-        <div class="lessons-grid">
-          <!-- Foundations Module -->
-          <div class="lesson-module">
-            <div class="module-header">
-              <span class="module-badge">Phase 0</span>
-              <h4>Mental Model Reset</h4>
-            </div>
-            <div class="lesson-list">
-              <a href="lessons/phase0-0.html" class="lesson-item">
-                <span class="lesson-number">0.0</span>
-                <div class="lesson-content">
-                  <h5>Wave-Particle Duality</h5>
-                  <p>The double-slit experiment reveals quantum reality</p>
-                </div>
-                <span class="lesson-status">→</span>
-              </a>
-              <a href="lessons/phase0-1.html" class="lesson-item">
-                <span class="lesson-number">0.1</span>
-                <div class="lesson-content">
-                  <h5>Destroy Your Assumptions</h5>
-                  <p>What you MUST unlearn before starting</p>
-                </div>
-                <span class="lesson-status">→</span>
-              </a>
-              <a href="lessons/phase0-2.html" class="lesson-item">
-                <span class="lesson-number">0.2</span>
-                <div class="lesson-content">
-                  <h5>Why a Qubit is NOT a Faster Bit</h5>
-                  <p>The fundamental difference that changes everything</p>
-                </div>
-                <span class="lesson-status">→</span>
-              </a>
-              <a href="lessons/phase0-3.html" class="lesson-item">
-                <span class="lesson-number">0.3</span>
-                <div class="lesson-content">
-                  <h5>Measurement Creates Reality</h5>
-                  <p>Why observation is a physical interaction</p>
-                </div>
-                <span class="lesson-status">→</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Phase 1 Module -->
-          <div class="lesson-module">
-            <div class="module-header">
-              <span class="module-badge">Phase 1</span>
-              <h4>Qubits & The Bloch Sphere</h4>
-            </div>
-            <div class="lesson-list">
-              <a href="lessons/phase1-1.html" class="lesson-item">
-                <span class="lesson-number">1.1</span>
-                <div class="lesson-content">
-                  <h5>The Bloch Sphere</h5>
-                  <p>Why quantum gates are rotations, not logic</p>
-                </div>
-                <span class="lesson-status">→</span>
-              </a>
-              <a href="lessons/phase1-2.html" class="lesson-item">
-                <span class="lesson-number">1.2</span>
-                <div class="lesson-content">
-                  <h5>Quantum Gates = Rotations</h5>
-                  <p>Forget "if-else"—this is geometry</p>
-                </div>
-                <span class="lesson-status">→</span>
-              </a>
-              <a href="lessons/phase1-3.html" class="lesson-item">
-                <span class="lesson-number">1.3</span>
-                <div class="lesson-content">
-                  <h5>Entanglement Without Mysticism</h5>
-                  <p>The real explanation (no woo-woo)</p>
-                </div>
-                <span class="lesson-status">→</span>
-              </a>
-              <a href="lessons/phase1-lab.html" class="lesson-item">
-                <span class="lesson-number">🧪</span>
-                <div class="lesson-content">
-                  <h5>Lab: What If I Measure Too Early?</h5>
-                  <p>Hands-on experiment with state collapse</p>
-                </div>
-                <span class="lesson-status">→</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Phase 2 Module -->
-          <div class="lesson-module">
-            <div class="module-header">
-              <span class="module-badge">Phase 2</span>
-              <h4>Quantum Algorithms</h4>
-            </div>
-            <div class="lesson-list">
-              <a href="lessons/phase2-1.html" class="lesson-item">
-                <span class="lesson-number">2.1</span>
-                <div class="lesson-content">
-                  <h5>Deutsch-Jozsa Algorithm</h5>
-                  <p>Toy problem showing quantum speedup exists (exponential advantage for specific oracle problems)</p>
-                </div>
-                <span class="lesson-status">→</span>
-              </a>
-              <a href="lessons/phase2-2.html" class="lesson-item">
-                <span class="lesson-number">2.2</span>
-                <div class="lesson-content">
-                  <h5>Grover's Search</h5>
-                  <p>Quadratic speedup for unstructured search—practical for database lookups and optimization</p>
-                </div>
-                <span class="lesson-status">→</span>
-              </a>
-              <a href="lessons/phase2-3.html" class="lesson-item">
-                <span class="lesson-number">2.3</span>
-                <div class="lesson-content">
-                  <h5>Shor's Algorithm</h5>
-                  <p>Breaks RSA encryption—why governments are racing to build quantum computers NOW</p>
-                </div>
-                <span class="lesson-status">→</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Phase 3 Coming Soon -->
-          <div class="lesson-module" style="opacity: 0.8; position: relative;">
-            <div class="module-header">
-              <span class="module-badge" style="background: linear-gradient(135deg, var(--accent-purple), var(--primary));">Phase 3</span>
-              <h4>Advanced Topics</h4>
-              <span style="font-size: 0.875rem; color: var(--text-muted); margin-left: 12px;">Coming Soon</span>
-            </div>
-            <div class="lesson-list">
-              <a href="phase3-coming-soon.html" class="lesson-item" style="background: linear-gradient(135deg, rgba(138, 43, 226, 0.05), rgba(0, 217, 255, 0.05));">
-                <span class="lesson-number">⏳</span>
-                <div class="lesson-content">
-                  <h5>🚀 What's Coming in Phase 3</h5>
-                  <p>Error Correction • VQE • QAOA • Quantum ML • Production Applications</p>
-                </div>
-                <span class="lesson-status">→</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="cta-box">
-          <h4>Ready to Break Your Brain? 🤯</h4>
-          <p>Start by seeing quantum reality through the double-slit experiment. Then we'll destroy your classical assumptions.</p>
-          <a class="btn btn-primary" href="lessons/phase0-0.html">Begin: Wave-Particle Duality</a>
-          <a class="btn btn-secondary" style="margin-left: 16px;" href="quantum-nature.html">🌿 Quantum in Nature</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Why This Matters Section -->
-    <section id="why-matters" class="about">
-      <div class="container">
-        <div class="about-content">
-          <h3>Why Does Quantum Computing Matter?</h3>
-          <p>
-            Quantum mechanics isn't just theoretical physics—it's already powering real-world breakthroughs:
-          </p>
-          
-          <div class="features-grid" style="margin-top: 32px;">
-            <div class="feature-card">
-              <div class="feature-icon">🧪</div>
-              <h4>Drug Discovery & Chemistry</h4>
-              <p>Simulating molecular interactions that are impossible for classical computers. Quantum computers can model protein folding and chemical reactions at the atomic level.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-icon">🔐</div>
-              <h4>Cryptography</h4>
-              <p>Shor's algorithm can break RSA encryption. Post-quantum cryptography is being developed right now to secure future communications.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-icon">📊</div>
-              <h4>Optimization Problems</h4>
-              <p>Supply chain logistics, financial modeling, traffic routing—problems with exponentially large solution spaces that classical algorithms struggle with.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-icon">🤖</div>
-              <h4>Machine Learning</h4>
-              <p>Quantum machine learning algorithms can process high-dimensional data in ways classical neural networks cannot.</p>
-            </div>
-          </div>
-
-          <h3 id="about" style="margin-top: 64px; scroll-margin-top: 120px;">About QbitsOnly</h3>
-          <p>
-            QbitsOnly is a free, open-source quantum computing education platform that destroys 
-            classical assumptions and rebuilds quantum intuition from scratch.
-          </p>
-
-          <div style="background: rgba(0, 217, 255, 0.05); padding: 32px; border-radius: 12px; margin: 32px 0; border-left: 4px solid var(--primary);">
-            <h4 style="color: var(--primary); margin-bottom: 16px;">Created by Sushant Mamgain</h4>
-            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 16px;">
-              A quantum computing enthusiast passionate about making complex quantum concepts accessible to everyone. 
-              This platform was born from a belief that quantum computing education should be free, practical, and focused on deep understanding rather than surface-level explanations.
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="hero-content">
+            <p class="hero-badge">Free · visual · beginner friendly</p>
+            <h1 id="hero-title">
+              Learn quantum computing by
+              <span class="text-gradient">testing your intuition</span>
+            </h1>
+            <p class="hero-subtitle">
+              Build a reliable mental model of qubits, interference,
+              entanglement, measurement, and algorithms—then try the ideas in
+              circuits. No advanced mathematics or programming is required to
+              begin.
             </p>
-            <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center;">
-              <a href="https://www.linkedin.com/in/sushant-mamgain-60447718/" target="_blank" rel="noopener" 
-                 style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: rgba(0, 119, 181, 0.1); 
-                 color: #0077b5; border: 2px solid #0077b5; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
-                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
-                Connect on LinkedIn
-              </a>
-              <a href="https://github.com/decode007/qbitsonly" target="_blank" rel="noopener" 
-                 style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: rgba(255, 255, 255, 0.05); 
-                 color: var(--primary); border: 2px solid var(--primary); border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
-                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
-                Star on GitHub
-              </a>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-large" href="lessons/phase0-0.html"
+                >Start with Phase 0</a
+              >
+              <a class="btn btn-secondary btn-large" href="quirk.html"
+                >Open the Playground</a
+              >
+            </div>
+            <p class="hero-note">
+              The simulations are educational models, not evidence of speedup on
+              quantum hardware.
+            </p>
+            <div class="hero-stats" aria-label="Course summary">
+              <div class="stat">
+                <span class="stat-number">4 phases</span
+                ><span class="stat-label">Foundations to noise</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">11 lessons</span
+                ><span class="stat-label">Plus guided labs</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">Free</span
+                ><span class="stat-label">No sign-in required</span>
+              </div>
             </div>
           </div>
 
-          <div class="about-features">
-            <div class="about-feature">
-              <span class="check-icon">✓</span>
-              <span>100% Free Forever</span>
-            </div>
-            <div class="about-feature">
-              <span class="check-icon">✓</span>
-              <span>No Prerequisites Required</span>
-            </div>
-            <div class="about-feature">
-              <span class="check-icon">✓</span>
-              <span>Real Quantum Hardware Access</span>
-            </div>
-            <div class="about-feature">
-              <span class="check-icon">✓</span>
-              <span>Interactive Simulators</span>
+          <div class="hero-visual">
+            <div
+              class="circuit-visual"
+              role="img"
+              aria-label="A two-qubit circuit with a Hadamard gate, a controlled operation, and measurements"
+            >
+              <p class="circuit-label">small circuit · big ideas</p>
+              <div class="circuit-row">
+                <span class="wire-label">q0</span>
+                <span class="gate">H</span>
+                <span class="gate control" aria-hidden="true">control</span>
+                <span class="meter">M</span>
+              </div>
+              <div class="circuit-row">
+                <span class="wire-label">q1</span>
+                <span aria-hidden="true"></span>
+                <span class="gate">X</span>
+                <span class="meter">M</span>
+              </div>
+              <p class="circuit-caption">
+                Prepare a coherent state, correlate two qubits, then compare
+                repeated measurement outcomes.
+              </p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Success Criteria Section -->
-    <section id="success-criteria" class="section">
-      <div class="container">
-        <h2 class="section-title">✅ Success Criteria: Are You Ready to Move Forward?</h2>
-        <p class="section-subtitle" style="text-align: center; max-width: 800px; margin: 0 auto 48px;">
-          Here's how to know you've truly mastered each phase—not just read the content, but can actually USE quantum computing concepts.
-        </p>
-
-        <div class="criteria-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 32px; margin-top: 48px;">
-          
-          <!-- Phase 0 Success Criteria -->
-          <div class="criteria-card" style="background: linear-gradient(135deg, rgba(138, 43, 226, 0.1), rgba(75, 0, 130, 0.1)); padding: 32px; border-radius: 12px; border: 2px solid rgba(138, 43, 226, 0.3);">
-            <h3 style="color: var(--accent-purple); margin-bottom: 16px;">Phase 0: Mental Model Reset</h3>
-            <p style="margin-bottom: 24px; color: var(--text-muted);">You've completed Phase 0 when you can:</p>
-            <ul style="list-style: none; padding: 0; margin: 0;">
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: var(--accent-purple); margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Explain why a qubit is <strong>not</strong> a faster bit (without using the word "superposition" as magic)</span>
-              </li>
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: var(--accent-purple); margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Describe why measurement <strong>destroys</strong> quantum information (and why this matters for QA/debugging)</span>
-              </li>
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: var(--accent-purple); margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Understand that quantum probability is <strong>fundamentally different</strong> from classical randomness</span>
-              </li>
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: var(--accent-purple); margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Recognize when someone is misusing quantum terms (e.g., "quantum AI" marketing BS)</span>
-              </li>
-            </ul>
-            <div style="margin-top: 24px; padding: 16px; background: rgba(0,0,0,0.3); border-radius: 8px;">
-              <strong style="color: var(--accent-purple);">Self-Test:</strong>
-              <p style="margin: 8px 0 0 0; font-size: 0.9rem;">Can you explain to a friend why quantum computers <em>aren't</em> just "faster at searching"? If yes, you're ready for Phase 1.</p>
-            </div>
-          </div>
-
-          <!-- Phase 1 Success Criteria -->
-          <div class="criteria-card" style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(0, 150, 199, 0.1)); padding: 32px; border-radius: 12px; border: 2px solid rgba(0, 217, 255, 0.3);">
-            <h3 style="color: var(--primary); margin-bottom: 16px;">Phase 1: Qubits & Gates</h3>
-            <p style="margin-bottom: 24px; color: var(--text-muted);">You've completed Phase 1 when you can:</p>
-            <ul style="list-style: none; padding: 0; margin: 0;">
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: var(--primary); margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Visualize any single-qubit state on the Bloch sphere (given angles θ and φ)</span>
-              </li>
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: var(--primary); margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Describe what the <strong>H, X, Z, Y</strong> gates do (as rotations, not just "flip" or "phase")</span>
-              </li>
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: var(--primary); margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Implement a <strong>Bell state</strong> (entangled pair) from scratch in Qiskit</span>
-              </li>
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: var(--primary); margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Explain why entanglement is <strong>not</strong> "spooky action at a distance" (no faster-than-light communication)</span>
-              </li>
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: var(--primary); margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Know when to use <strong>CNOT</strong> vs <strong>CZ</strong> vs <strong>SWAP</strong> gates</span>
-              </li>
-            </ul>
-            <div style="margin-top: 24px; padding: 16px; background: rgba(0,0,0,0.3); border-radius: 8px;">
-              <strong style="color: var(--primary);">Self-Test:</strong>
-              <p style="margin: 8px 0 0 0; font-size: 0.9rem;">Build a 2-qubit circuit that creates superposition + entanglement, then measure. Run it on IBM Quantum. If you can predict the measurement probabilities, you're ready for Phase 2.</p>
-            </div>
-          </div>
-
-          <!-- Phase 2 Success Criteria -->
-          <div class="criteria-card" style="background: linear-gradient(135deg, rgba(255, 67, 54, 0.1), rgba(220, 38, 38, 0.1)); padding: 32px; border-radius: 12px; border: 2px solid rgba(255, 67, 54, 0.3);">
-            <h3 style="color: #ff4336; margin-bottom: 16px;">Phase 2: Quantum Algorithms</h3>
-            <p style="margin-bottom: 24px; color: var(--text-muted);">You've completed Phase 2 when you can:</p>
-            <ul style="list-style: none; padding: 0; margin: 0;">
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: #ff4336; margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Implement <strong>Deutsch-Jozsa</strong> for n=3 qubits with a custom oracle</span>
-              </li>
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: #ff4336; margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Explain how <strong>Grover's algorithm</strong> amplifies target states (without hand-waving "quantum magic")</span>
-              </li>
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: #ff4336; margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Calculate the optimal number of Grover iterations for a given search space size</span>
-              </li>
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: #ff4336; margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Describe why <strong>Shor's algorithm</strong> threatens RSA (period finding → factoring)</span>
-              </li>
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: #ff4336; margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Know when to use <strong>classical vs quantum</strong> approaches (e.g., why sorted data doesn't need Grover's)</span>
-              </li>
-              <li style="display: flex; align-items: start; margin-bottom: 16px;">
-                <span style="color: #ff4336; margin-right: 12px; font-size: 1.25rem;">✓</span>
-                <span>Build a simple oracle for Grover's search that finds a specific 3-bit string</span>
-              </li>
-            </ul>
-            <div style="margin-top: 24px; padding: 16px; background: rgba(0,0,0,0.3); border-radius: 8px;">
-              <strong style="color: #ff4336;">Self-Test:</strong>
-              <p style="margin: 8px 0 0 0; font-size: 0.9rem;">Pick a real-world problem (e.g., database search, optimization). Can you determine whether Deutsch-Jozsa, Grover's, or Shor's applies (or if classical is better)? If yes, you've mastered Phase 2.</p>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Final Readiness Check -->
-        <div style="max-width: 900px; margin: 64px auto 0; padding: 40px; background: linear-gradient(135deg, rgba(0, 217, 255, 0.05), rgba(138, 43, 226, 0.05)); border-radius: 16px; border: 2px solid rgba(0, 217, 255, 0.2); text-align: center;">
-          <h3 style="color: var(--primary); margin-bottom: 16px;">🎓 What's Next After Phase 2?</h3>
-          <p style="color: var(--text-muted); margin-bottom: 24px;">
-            Future phases will cover advanced topics: Quantum Error Correction, Variational Algorithms (VQE/QAOA), Quantum Machine Learning, and real-world implementations.
-          </p>
-          <p style="font-size: 1.1rem; line-height: 1.8;">
-            <strong style="color: var(--text-bright);">You're ready when:</strong><br>
-            ✓ You can <em>build</em> circuits, not just read about them<br>
-            ✓ You know <em>when</em> quantum helps vs when classical is better<br>
-            ✓ You understand the <em>math</em> isn't magic—it's rotations + interference<br>
-          </p>
-          <div style="margin-top: 32px; padding: 24px; background: rgba(0,0,0,0.3); border-radius: 12px;">
-            <p style="color: var(--text-muted); font-size: 0.95rem; margin: 0;">
-              <strong>Pro Tip:</strong> Don't rush! Most people take 2-3 months to truly master Phase 1 & 2. 
-              Build projects, break circuits, ask "why" constantly. That's how you actually learn quantum computing.
+      <section class="section" aria-labelledby="quantum-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">A careful starting point</p>
+            <h2 class="section-title" id="quantum-title">
+              What makes quantum computing different?
+            </h2>
+            <p class="section-subtitle">
+              A quantum computer controls amplitudes and relative phases so that
+              interference changes the probabilities of later measurement
+              outcomes.
             </p>
           </div>
-        </div>
-
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section">
-          <div class="logo">
-            <div class="qubit-icon small"></div>
-            <h4>QbitsOnly</h4>
-          </div>
-          <p>Learn quantum computing from scratch</p>
-        </div>
-        <div class="footer-section">
-          <h5>Learn</h5>
-          <ul>
-            <li><a href="#lessons">All Lessons</a></li>
-            <li><a href="quirk.html">Playground</a></li>
-            <li><a href="glossary.html">Quantum Glossary</a></li>
-            <li><a href="quantum-nature.html">🌿 Quantum in Nature</a></li>
-            <li><a href="getting-started.html">Getting Started Guide</a></li>
-          </ul>
-        </div>
-        <div class="footer-section">
-          <h5>Resources</h5>
-          <ul>
-            <li><a href="getting-started.html#ibm">IBM Quantum (Free Access)</a></li>
-            <li><a href="https://qiskit.org/" target="_blank" rel="noopener">Qiskit Tutorials</a></li>
-            <li><a href="https://algassert.com/quirk" target="_blank" rel="noopener">Quirk Simulator</a></li>
-          </ul>
-        </div>
-        <div class="footer-section">
-          <h5>Connect</h5>
-          <ul>
-            <li><a href="https://github.com/decode007/qbitsonly" target="_blank" rel="noopener">GitHub</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-          <p>&copy; 2025 QbitsOnly | Open Source & Free to Use</p>
-          <div style="display: flex; align-items: center; gap: 16px; color: var(--text-muted); font-size: 0.875rem;">
-            <span>Built with HTML/CSS/JS</span>
-            <span>•</span>
-            <span>Hosted on GitHub Pages</span>
+          <div class="features-grid">
+            <article class="feature-card">
+              <p class="feature-icon" aria-hidden="true">01</p>
+              <h3>Superposition is coherent</h3>
+              <p>
+                A qubit state such as α|0⟩ + β|1⟩ is a coherent combination of
+                basis states. The amplitudes—including their relative
+                phase—determine how later operations interfere. This is not the
+                same as an unknown classical bit.
+              </p>
+            </article>
+            <article class="feature-card">
+              <p class="feature-icon" aria-hidden="true">02</p>
+              <h3>Measurement is an interaction</h3>
+              <p>
+                A measurement couples the quantum system to a measuring device
+                and produces a classical outcome with probabilities predicted by
+                the state and measurement basis. It is not merely a person
+                “looking,” and interpretations of the state update differ.
+              </p>
+            </article>
+            <article class="feature-card">
+              <p class="feature-icon" aria-hidden="true">03</p>
+              <h3>Entanglement creates joint correlations</h3>
+              <p>
+                Some multi-qubit states cannot be described as independent
+                states for each qubit. Their measurement correlations can exceed
+                classical bounds, but those correlations cannot transmit a
+                controllable message faster than light.
+              </p>
+            </article>
+            <article class="feature-card">
+              <p class="feature-icon" aria-hidden="true">04</p>
+              <h3>Speedups are problem-specific</h3>
+              <p>
+                Quantum computers are not universally faster. Advantages depend
+                on the problem, input model, algorithm, error rates, resource
+                costs, and the best known classical baseline.
+              </p>
+            </article>
           </div>
         </div>
-      </div>
-    </div>
-  </footer>
+      </section>
 
-  <script src="js/main.js"></script>
-</body>
+      <section class="section" aria-labelledby="method-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">How lessons work</p>
+            <h2 class="section-title" id="method-title">
+              Predict → Experiment → Explain → Challenge
+            </h2>
+            <p class="section-subtitle">
+              You learn more when you commit to a prediction, inspect evidence,
+              and explain the result—not when you only read the answer.
+            </p>
+          </div>
+          <div class="learning-loop">
+            <article class="loop-step">
+              <h3>Predict</h3>
+              <p>
+                Choose an outcome before the circuit runs. Your current mental
+                model becomes visible.
+              </p>
+            </article>
+            <article class="loop-step">
+              <h3>Experiment</h3>
+              <p>
+                Change a gate, basis, phase, shot count, or noise setting and
+                observe what changes.
+              </p>
+            </article>
+            <article class="loop-step">
+              <h3>Explain</h3>
+              <p>
+                Connect the observation to amplitudes, interference,
+                measurement, and gradual mathematics.
+              </p>
+            </article>
+            <article class="loop-step">
+              <h3>Challenge</h3>
+              <p>
+                Solve a short task, diagnose a misconception, or build a related
+                circuit yourself.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="journey" aria-labelledby="journey-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Your learning journey</p>
+            <h2 class="section-title" id="journey-title">
+              Four phases, one connected mental model
+            </h2>
+            <p class="section-subtitle">
+              Each phase adds one layer: physical intuition, controllable
+              qubits, algorithmic interference, then the realities of noisy
+              hardware.
+            </p>
+          </div>
+          <div class="journey">
+            <article class="phase-card">
+              <span class="phase-kicker">Phase 0</span>
+              <h3>Mental Model Reset</h3>
+              <p>
+                Use interference and measurement to separate quantum
+                superposition from ordinary uncertainty.
+              </p>
+              <a href="lessons/phase0-0.html">Begin with the double slit →</a>
+            </article>
+            <article class="phase-card">
+              <span class="phase-kicker">Phase 1</span>
+              <h3>Qubits and Gates</h3>
+              <p>
+                Read the Bloch sphere, track relative phase, apply gates, and
+                create Bell-state correlations.
+              </p>
+              <a href="lessons/phase1-1.html">Explore the Bloch sphere →</a>
+            </article>
+            <article class="phase-card">
+              <span class="phase-kicker">Phase 2</span>
+              <h3>Quantum Algorithms</h3>
+              <p>
+                See how Deutsch–Jozsa, Grover, and Shor organize interference
+                for specific computational tasks.
+              </p>
+              <a href="lessons/phase2-1.html"
+                >Study algorithmic interference →</a
+              >
+            </article>
+            <article class="phase-card">
+              <span class="phase-kicker">Phase 3</span>
+              <h3>Beyond the Ideal Circuit</h3>
+              <p>
+                Compare ideal and noisy results, then study error correction,
+                variational methods, and honest engineering limits.
+              </p>
+              <a href="phase3-coming-soon.html"
+                >Explore the advanced curriculum →</a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="status-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Read claims with context</p>
+            <h2 class="section-title" id="status-title">
+              Established science, active research, practical limits
+            </h2>
+            <p class="section-subtitle">
+              Every exciting idea belongs in a scientific context. These labels
+              help separate what has been established from what remains
+              difficult or uncertain.
+            </p>
+          </div>
+          <div class="status-grid">
+            <article class="status-card">
+              <span class="status-label">Established</span>
+              <h3>Quantum effects and circuit rules</h3>
+              <p>
+                Superposition, interference, entanglement, and measurement
+                statistics have extensive theoretical and experimental support.
+                Small quantum circuits can be prepared and measured today.
+              </p>
+            </article>
+            <article class="status-card research">
+              <span class="status-label research">Active research</span>
+              <h3>Useful quantum advantage</h3>
+              <p>
+                Researchers are testing where quantum processors can deliver
+                useful end-to-end benefits in chemistry, optimization, machine
+                learning, and other domains. Advantage is not guaranteed.
+              </p>
+            </article>
+            <article class="status-card limits">
+              <span class="status-label limits">Practical limit</span>
+              <h3>Noise and resource overhead</h3>
+              <p>
+                Current hardware is noisy and constrained. Breaking deployed RSA
+                with Shor’s algorithm would require a sufficiently large
+                fault-tolerant machine that does not exist today.
+              </p>
+            </article>
+          </div>
+          <div class="lab-callout">
+            <div>
+              <h3>Pressure-test a misconception</h3>
+              <p>
+                Use eight short Myth vs Reality cards—including an ideal
+                Bell-correlation trial—to practice evaluating quantum claims.
+              </p>
+            </div>
+            <a class="btn btn-secondary" href="myths.html"
+              >Explore Myth vs Reality</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="outcomes-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">What you will be able to do</p>
+            <h2 class="section-title" id="outcomes-title">
+              Build, interpret, and question
+            </h2>
+            <p class="section-subtitle">
+              The goal is working understanding—not memorized vocabulary.
+            </p>
+          </div>
+          <div class="outcomes-grid">
+            <article class="outcome-card">
+              <h3>Explain a qubit precisely</h3>
+              <p>
+                Distinguish a coherent state from a classical probability
+                mixture and explain why relative phase matters.
+              </p>
+            </article>
+            <article class="outcome-card">
+              <h3>Build small circuits</h3>
+              <p>
+                Use H, X, Z, rotation, CNOT, and measurement operations to
+                prepare and test simple states.
+              </p>
+            </article>
+            <article class="outcome-card">
+              <h3>Read statistical results</h3>
+              <p>
+                Connect shot counts to estimated probabilities and separate
+                finite-sampling variation from device noise.
+              </p>
+            </article>
+            <article class="outcome-card">
+              <h3>Trace an algorithm</h3>
+              <p>
+                Follow how interference reshapes amplitudes in a small
+                Deutsch–Jozsa, Grover, or period-finding example.
+              </p>
+            </article>
+            <article class="outcome-card">
+              <h3>Compare ideal and real runs</h3>
+              <p>
+                Recognize why connectivity, transpilation, gate errors, readout
+                errors, and decoherence change results.
+              </p>
+            </article>
+            <article class="outcome-card">
+              <h3>Evaluate bold claims</h3>
+              <p>
+                Ask which problem, hardware, cost model, assumptions, evidence,
+                and classical baseline support a claimed advantage.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lessons" id="lessons" aria-labelledby="lessons-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Course map</p>
+            <h2 class="section-title" id="lessons-title">
+              Choose your next lesson
+            </h2>
+            <p class="section-subtitle">
+              New learners should follow the phases in order. Returning learners
+              can jump directly to a concept or lab.
+            </p>
+          </div>
+
+          <div class="lessons-grid">
+            <section class="lesson-module" aria-labelledby="phase-0-title">
+              <div class="module-header">
+                <span class="module-badge">Phase 0</span>
+                <h3 id="phase-0-title">Mental Model Reset</h3>
+              </div>
+              <div class="lesson-list">
+                <a class="lesson-item" href="lessons/phase0-0.html"
+                  ><span class="lesson-number">0.0</span
+                  ><span class="lesson-summary"
+                    ><h4>Wave–Particle Duality</h4>
+                    <p>Interference and the double-slit experiment</p></span
+                  ><span class="lesson-status" aria-hidden="true">→</span></a
+                >
+                <a class="lesson-item" href="lessons/phase0-1.html"
+                  ><span class="lesson-number">0.1</span
+                  ><span class="lesson-summary"
+                    ><h4>Reset Classical Assumptions</h4>
+                    <p>Where classical pictures stop helping</p></span
+                  ><span class="lesson-status" aria-hidden="true">→</span></a
+                >
+                <a class="lesson-item" href="lessons/phase0-2.html"
+                  ><span class="lesson-number">0.2</span
+                  ><span class="lesson-summary"
+                    ><h4>A Qubit Is Not a Faster Bit</h4>
+                    <p>Coherence versus ordinary uncertainty</p></span
+                  ><span class="lesson-status" aria-hidden="true">→</span></a
+                >
+                <a class="lesson-item" href="lessons/phase0-3.html"
+                  ><span class="lesson-number">0.3</span
+                  ><span class="lesson-summary"
+                    ><h4>Measurement and Outcomes</h4>
+                    <p>A physical interaction, basis, and probability</p></span
+                  ><span class="lesson-status" aria-hidden="true">→</span></a
+                >
+              </div>
+            </section>
+
+            <section class="lesson-module" aria-labelledby="phase-1-title">
+              <div class="module-header">
+                <span class="module-badge">Phase 1</span>
+                <h3 id="phase-1-title">Qubits and Gates</h3>
+              </div>
+              <div class="lesson-list">
+                <a class="lesson-item" href="lessons/phase1-1.html"
+                  ><span class="lesson-number">1.1</span
+                  ><span class="lesson-summary"
+                    ><h4>The Bloch Sphere</h4>
+                    <p>A geometric view of one pure qubit</p></span
+                  ><span class="lesson-status" aria-hidden="true">→</span></a
+                >
+                <a class="lesson-item" href="lessons/phase1-2.html"
+                  ><span class="lesson-number">1.2</span
+                  ><span class="lesson-summary"
+                    ><h4>Quantum Gates as Rotations</h4>
+                    <p>X, Y, Z, H, and relative phase</p></span
+                  ><span class="lesson-status" aria-hidden="true">→</span></a
+                >
+                <a class="lesson-item" href="lessons/phase1-3.html"
+                  ><span class="lesson-number">1.3</span
+                  ><span class="lesson-summary"
+                    ><h4>Entanglement Without Mysticism</h4>
+                    <p>Joint states, correlations, and no signalling</p></span
+                  ><span class="lesson-status" aria-hidden="true">→</span></a
+                >
+                <a class="lesson-item" href="lessons/phase1-lab.html"
+                  ><span class="lesson-number">Lab</span
+                  ><span class="lesson-summary"
+                    ><h4>Measure Too Early</h4>
+                    <p>Test how measurement changes a circuit</p></span
+                  ><span class="lesson-status" aria-hidden="true">→</span></a
+                >
+              </div>
+            </section>
+
+            <section class="lesson-module" aria-labelledby="phase-2-title">
+              <div class="module-header">
+                <span class="module-badge">Phase 2</span>
+                <h3 id="phase-2-title">Quantum Algorithms</h3>
+              </div>
+              <div class="lesson-list">
+                <a class="lesson-item" href="lessons/phase2-1.html"
+                  ><span class="lesson-number">2.1</span
+                  ><span class="lesson-summary"
+                    ><h4>Deutsch–Jozsa</h4>
+                    <p>
+                      A query separation for a promised oracle problem
+                    </p></span
+                  ><span class="lesson-status" aria-hidden="true">→</span></a
+                >
+                <a class="lesson-item" href="lessons/phase2-2.html"
+                  ><span class="lesson-number">2.2</span
+                  ><span class="lesson-summary"
+                    ><h4>Grover Search</h4>
+                    <p>
+                      Quadratic query speedup via amplitude amplification
+                    </p></span
+                  ><span class="lesson-status" aria-hidden="true">→</span></a
+                >
+                <a class="lesson-item" href="lessons/phase2-3.html"
+                  ><span class="lesson-number">2.3</span
+                  ><span class="lesson-summary"
+                    ><h4>Shor’s Algorithm</h4>
+                    <p>
+                      Period finding, factoring, and fault-tolerant resources
+                    </p></span
+                  ><span class="lesson-status" aria-hidden="true">→</span></a
+                >
+              </div>
+            </section>
+
+            <section class="lesson-module" aria-labelledby="phase-3-title">
+              <div class="module-header">
+                <span class="module-badge">Phase 3</span>
+                <h3 id="phase-3-title">Beyond the Ideal Circuit</h3>
+              </div>
+              <div class="lesson-list">
+                <a class="lesson-item" href="phase3-coming-soon.html"
+                  ><span class="lesson-number">3.x</span
+                  ><span class="lesson-summary"
+                    ><h4>Noise, Error Correction, and Applications</h4>
+                    <p>Advanced modules and simulator-first capstone</p></span
+                  ><span class="lesson-status" aria-hidden="true">→</span></a
+                >
+                <a class="lesson-item" href="getting-started.html"
+                  ><span class="lesson-number">Go</span
+                  ><span class="lesson-summary"
+                    ><h4>Tool Setup Guide</h4>
+                    <p>
+                      Browser tools, current Qiskit, and optional hardware
+                    </p></span
+                  ><span class="lesson-status" aria-hidden="true">→</span></a
+                >
+              </div>
+            </section>
+          </div>
+
+          <div class="lab-callout">
+            <div>
+              <h3>Want to learn by changing a circuit?</h3>
+              <p>
+                Open the drag-and-drop lab, try an H gate, add a phase, and
+                inspect the resulting state. The external simulator loads only
+                after you choose to open it.
+              </p>
+            </div>
+            <a class="btn btn-primary" href="quirk.html"
+              >Launch the Playground</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <div class="about-content">
+            <p class="eyebrow">About QbitsOnly</p>
+            <h2 id="about-title">
+              Clear intuition, honest limits, open access
+            </h2>
+            <p>
+              QbitsOnly is a free, open-source learning project by Sushant
+              Mamgain. It is designed to make quantum computing approachable
+              without turning interpretation, speculation, or marketing claims
+              into settled physics.
+            </p>
+            <p>
+              The site starts with visual intuition, adds mathematics only when
+              it clarifies an observation, and encourages every learner to
+              compare simulations with assumptions and classical baselines.
+            </p>
+            <div class="about-features">
+              <div class="about-feature">
+                <span class="check-icon" aria-hidden="true">✓</span
+                ><span>No account required</span>
+              </div>
+              <div class="about-feature">
+                <span class="check-icon" aria-hidden="true">✓</span
+                ><span>Open-source lessons</span>
+              </div>
+              <div class="about-feature">
+                <span class="check-icon" aria-hidden="true">✓</span
+                ><span>Simulator-first learning</span>
+              </div>
+              <div class="about-feature">
+                <span class="check-icon" aria-hidden="true">✓</span
+                ><span>Claims include limitations</span>
+              </div>
+            </div>
+            <div class="button-row">
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/decode007/qbitsonly"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View source on GitHub</a
+              >
+              <a class="btn btn-secondary" href="glossary.html"
+                >Browse the glossary</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <a class="logo" href="index.html"
+              ><span class="qubit-icon small" aria-hidden="true"></span
+              ><span>QbitsOnly</span></a
+            >
+            <p>Quantum computing, learned by prediction and experiment.</p>
+          </div>
+          <div class="footer-section">
+            <h2>Learn</h2>
+            <ul>
+              <li><a href="#journey">Learning path</a></li>
+              <li><a href="#lessons">All lessons</a></li>
+              <li><a href="getting-started.html">Getting started</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="quirk.html">Playground</a></li>
+              <li><a href="myths.html">Myth vs Reality</a></li>
+              <li><a href="glossary.html">Glossary</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h2>Project</h2>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/decode007/qbitsonly"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub</a
+                >
+              </li>
+              <li><a href="privacy.html">Privacy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 QbitsOnly · Open source and free to use</p>
+          <div class="footer-links">
+            <a href="privacy.html">Privacy notice</a
+            ><button
+              class="privacy-choice-button"
+              type="button"
+              data-open-privacy-choices
+            >
+              Privacy choices
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
 </html>

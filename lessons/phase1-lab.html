@@ -1,503 +1,274 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phase 1 Lab: What If I Measure Too Early? | QbitsOnly</title>
-    <meta name="description" content="Hands-on experiment showing why measurement destroys quantum advantage.">
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../css/style.css">
-</head>
-<body>
-    <header>
-        <nav class="container">
-            <a href="../index.html" style="text-decoration: none; color: inherit;">
-                <h1 class="logo">QbitsOnly</h1>
-            </a>
-            <ul class="nav-links">
-                <li><a href="../index.html#lessons">Roadmap</a></li>
-                <li><a href="../glossary.html">Glossary</a></li>
-                <li><a href="../getting-started.html">Get Started</a></li>
-                <li><a href="../quantum-nature.html">Nature</a></li>
-                <li><a href="../index.html#about">About</a></li>
-            </ul>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Interactive lab comparing coherent H-H interference with a circuit measured between the two gates."
+    />
+    <title>Phase 1 Lab: Measure in the Middle? | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/lesson-labs.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/lesson-labs.js" defer></script>
+  </head>
+  <body data-analytics-id="G-7J31XJJQLF">
+    <a class="skip-link" href="#main-content">Skip to lesson</a>
+    <header class="lesson-site-header">
+      <div class="container">
+        <a class="lesson-brand" href="../index.html">QbitsOnly</a
+        ><button
+          class="mobile-menu-toggle lesson-menu-button"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="lesson-nav"
+        >
+          <span class="lesson-menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav id="lesson-nav" class="lesson-site-nav" aria-label="Primary">
+          <a href="../index.html#lessons">Roadmap</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../quantum-nature.html">Nature</a
+          ><a href="../index.html#about">About</a>
         </nav>
+      </div>
     </header>
-
-    <main class="lesson-content">
-        <div class="container">
-            <div class="lesson-header">
-                <span class="phase-label">Phase 1 Lab</span>
-                <h1>What If I Measure Too Early?</h1>
-                <p class="subtitle">Hands-on experiment showing why measurement destroys quantum advantage</p>
+    <main id="main-content" class="lesson-shell">
+      <div class="container">
+        <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>Phase 1</span
+          ><span aria-current="page">Measurement lab</span>
+        </nav>
+        <header class="lesson-hero">
+          <span class="phase-pill">Phase 1 · Lab</span>
+          <h1>What changes if you measure in the middle?</h1>
+          <p>
+            Compare coherent interference with an interrupted circuit—and learn
+            why mid-circuit measurement can be harmful in one algorithm yet
+            essential in another.
+          </p>
+          <ol class="phase-progress" aria-label="Course phases">
+            <li data-short="Models">Phase 0 · Mental models</li>
+            <li aria-current="step" data-short="Gates">
+              Phase 1 · Qubits and gates
+            </li>
+            <li data-short="Algorithms">Phase 2 · Algorithms</li>
+            <li data-short="Reality">Phase 3 · Real devices</li>
+          </ol>
+        </header>
+        <article class="lesson-article">
+          <section class="lesson-section" aria-labelledby="predict-heading">
+            <h2 id="predict-heading">Predict: H → H versus H → measure → H</h2>
+            <p>
+              Because H² = I, the uninterrupted circuit returns |0⟩ to |0⟩. What
+              if a Z-basis detector records an outcome after the first H, before
+              the second?
+            </p>
+            <div class="compare-grid">
+              <div class="compare-card">
+                <h3>No middle measurement</h3>
+                <p>
+                  The |0⟩ and |1⟩ amplitude paths retain their relative phase
+                  and recombine at the second H.
+                </p>
+              </div>
+              <div class="compare-card">
+                <h3>Middle measurement</h3>
+                <p>
+                  The detector stores 0 or 1. If we ignore that record, the
+                  state entering the last H is a 50/50 mixture.
+                </p>
+              </div>
             </div>
-
-            <!-- Introduction -->
-            <section class="content-section">
-                <h2>🔬 The Most Important Quantum Lesson</h2>
-                <p>This lab teaches you something critical: <strong>measurement is irreversible</strong>.</p>
-                
-                <p>In classical computing, you can check intermediate values without affecting the final result. In quantum computing, <strong>every measurement collapses the state</strong>.</p>
-
-                <div class="insight-box">
-                    <strong>What You'll Learn:</strong>
-                    <ul style="margin: 12px 0 0 0; padding-left: 20px;">
-                        <li>Why you can't "peek" at quantum states mid-computation</li>
-                        <li>How early measurement destroys superposition</li>
-                        <li>Why debugging quantum circuits is fundamentally different</li>
-                        <li>When measurement timing matters (and when it doesn't)</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- The Setup -->
-            <section class="content-section">
-                <h2>🎯 The Experiment Setup</h2>
-                <p>We'll build a simple quantum circuit in <strong>three variations</strong>:</p>
-
-                <div class="concept-grid">
-                    <div class="concept-card">
-                        <h3>Circuit A: Correct Way</h3>
-                        <p>Apply gates → Measure at the end</p>
-                        <p class="metric">✅ Quantum advantage preserved</p>
-                    </div>
-                    <div class="concept-card">
-                        <h3>Circuit B: Wrong Way</h3>
-                        <p>Apply gates → Measure too early → Continue</p>
-                        <p class="metric">❌ Superposition destroyed</p>
-                    </div>
-                    <div class="concept-card">
-                        <h3>Circuit C: Classical Simulation</h3>
-                        <p>No superposition at all</p>
-                        <p class="metric">📊 Compare to quantum results</p>
-                    </div>
-                </div>
-
-                <p><strong>The Question:</strong> Will Circuit B give the same results as Circuit A, or will it behave like Circuit C?</p>
-            </section>
-
-            <!-- Experiment 1: Simple Interference -->
-            <section class="content-section">
-                <h2>🧪 Experiment 1: The Hadamard Sandwich</h2>
-                <p>The simplest example showing measurement timing matters.</p>
-
-                <h3>Circuit A: Correct Way (H → H → Measure)</h3>
-                <pre><code>from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister
-from qiskit.primitives import Sampler
-
-# Circuit A: Two Hadamards in a row
-qr = QuantumRegister(1, 'q')
-cr = ClassicalRegister(1, 'c')
-circuit_a = QuantumCircuit(qr, cr)
-
-# Start with |0⟩
-circuit_a.h(qr[0])  # Now in superposition: (|0⟩ + |1⟩)/√2
-circuit_a.h(qr[0])  # Apply H again → back to |0⟩
-circuit_a.measure(qr[0], cr[0])
-
-# Run
-sampler = Sampler()
-job = sampler.run(circuit_a, shots=1000)
-result = job.result()
-counts = result.quasi_dists[0]
-
-print("Circuit A Results:")
-print(counts)
-# Expected: {0: 1.0} (100% |0⟩)</code></pre>
-
-                <div class="tip-box">
-                    <strong>Why this works:</strong> Two Hadamards cancel out (H² = I). The qubit returns to |0⟩ with 100% probability.
-                </div>
-
-                <h3>Circuit B: Wrong Way (H → Measure → H → Measure)</h3>
-                <pre><code># Circuit B: Measure in the middle
-qr = QuantumRegister(1, 'q')
-cr = ClassicalRegister(2, 'c')  # Need 2 classical bits now
-circuit_b = QuantumCircuit(qr, cr)
-
-circuit_b.h(qr[0])  # Superposition
-circuit_b.measure(qr[0], cr[0])  # MEASURE TOO EARLY! Collapses to 0 or 1
-
-# At this point, qubit is now |0⟩ or |1⟩ (not superposition)
-circuit_b.h(qr[0])  # Apply H to a classical state
-circuit_b.measure(qr[0], cr[1])
-
-# Run
-sampler = Sampler()
-job = sampler.run(circuit_b, shots=1000)
-result = job.result()
-counts = result.quasi_dists[0]
-
-print("Circuit B Results:")
-print(counts)
-# Expected: {0: ~50%, 2: ~50%} (random!)</code></pre>
-
-                <div class="warning-box">
-                    <strong>What happened?</strong> The early measurement collapsed the superposition. The second Hadamard acted on a <em>classical</em> state (either |0⟩ or |1⟩), not a quantum superposition. Result: 50/50 randomness instead of deterministic |0⟩.
-                </div>
-
-                <h3>Results Comparison</h3>
-                <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
-                    <tr style="border-bottom: 2px solid #00d9ff;">
-                        <th style="padding: 12px; text-align: left;">Circuit</th>
-                        <th style="padding: 12px; text-align: left;">Measurement Timing</th>
-                        <th style="padding: 12px; text-align: left;">Result</th>
-                    </tr>
-                    <tr style="background: rgba(0,217,255,0.1);">
-                        <td style="padding: 10px;"><strong>A (Correct)</strong></td>
-                        <td style="padding: 10px;">Measure at end</td>
-                        <td style="padding: 10px;">100% |0⟩ (deterministic)</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px;"><strong>B (Wrong)</strong></td>
-                        <td style="padding: 10px;">Measure in middle</td>
-                        <td style="padding: 10px;">50% |0⟩, 50% |1⟩ (random)</td>
-                    </tr>
-                </table>
-
-                <p><strong>Takeaway:</strong> Early measurement destroyed the interference pattern. The quantum advantage vanished.</p>
-            </section>
-
-            <!-- Experiment 2: Entanglement Breaking -->
-            <section class="content-section">
-                <h2>🧪 Experiment 2: Breaking Entanglement</h2>
-                <p>Now let's see what happens when we measure an entangled pair too early.</p>
-
-                <h3>Circuit A: Correct Way (Create Bell State → Measure)</h3>
-                <pre><code>from qiskit import QuantumCircuit
-
-# Circuit A: Create and measure Bell state
-circuit_a = QuantumCircuit(2, 2)
-
-# Create Bell state |Φ+⟩ = (|00⟩ + |11⟩)/√2
-circuit_a.h(0)      # Qubit 0 in superposition
-circuit_a.cx(0, 1)  # Entangle with qubit 1
-
-# Measure both at the end
-circuit_a.measure([0, 1], [0, 1])
-
-# Run
-sampler = Sampler()
-job = sampler.run(circuit_a, shots=1000)
-result = job.result()
-counts = result.quasi_dists[0]
-
-print("Circuit A (Entangled):")
-print(counts)
-# Expected: {0: ~50%, 3: ~50%} (00 or 11, always correlated)</code></pre>
-
-                <div class="tip-box">
-                    <strong>Perfect correlation:</strong> You get either |00⟩ or |11⟩, never |01⟩ or |10⟩. The qubits are entangled.
-                </div>
-
-                <h3>Circuit B: Wrong Way (Measure One Qubit Early)</h3>
-                <pre><code># Circuit B: Measure qubit 0 too early
-circuit_b = QuantumCircuit(2, 2)
-
-circuit_b.h(0)
-circuit_b.cx(0, 1)
-
-# MEASURE QUBIT 0 TOO EARLY
-circuit_b.measure(0, 0)  # Collapses entanglement!
-
-# Try to measure qubit 1 later
-circuit_b.measure(1, 1)
-
-# Run
-sampler = Sampler()
-job = sampler.run(circuit_b, shots=1000)
-result = job.result()
-counts = result.quasi_dists[0]
-
-print("Circuit B (Early Measurement):")
-print(counts)
-# Expected: {0: ~50%, 3: ~50%} (still correlated, but entanglement is gone)</code></pre>
-
-                <div class="warning-box">
-                    <strong>What happened?</strong> When you measured qubit 0, the <em>entire entangled state</em> collapsed. Qubit 1 instantly became either |0⟩ or |1⟩ (depending on qubit 0's result). The correlation survived, but the <strong>superposition is dead</strong>.
-                </div>
-
-                <h3>How to See the Difference</h3>
-                <p>Add operations <em>after</em> the measurement:</p>
-
-                <pre><code># Circuit C: Try to use "entanglement" after measurement
-circuit_c = QuantumCircuit(2, 2)
-
-circuit_c.h(0)
-circuit_c.cx(0, 1)
-
-# Measure qubit 0
-circuit_c.measure(0, 0)
-
-# Try to apply interference on qubit 1
-circuit_c.h(1)  # This now acts on a classical state!
-circuit_c.measure(1, 1)
-
-# Result: Random, no quantum advantage</code></pre>
-
-                <p><strong>Takeaway:</strong> Measuring one qubit of an entangled pair <strong>collapses the entire system</strong>. You can't "save" part of the entanglement.</p>
-            </section>
-
-            <!-- Experiment 3: Algorithm Failure -->
-            <section class="content-section">
-                <h2>🧪 Experiment 3: Breaking Deutsch-Jozsa</h2>
-                <p>Let's see what happens if we measure too early in a real quantum algorithm.</p>
-
-                <h3>Circuit A: Correct Deutsch-Jozsa</h3>
-                <pre><code>from qiskit import QuantumCircuit
-
-def deutsch_jozsa_correct(n=2):
-    """Correct implementation - measure at the end."""
-    qc = QuantumCircuit(n + 1, n)
-    
-    # Initialize
-    qc.x(n)  # Ancilla to |1⟩
-    for i in range(n + 1):
-        qc.h(i)
-    
-    # Oracle (constant function: f(x) = 0)
-    # Do nothing
-    
-    # Final Hadamards
-    for i in range(n):
-        qc.h(i)
-    
-    # Measure at the end
-    qc.measure(range(n), range(n))
-    
-    return qc
-
-circuit_a = deutsch_jozsa_correct()
-sampler = Sampler()
-job = sampler.run(circuit_a, shots=100)
-result = job.result()
-counts = result.quasi_dists[0]
-
-print("Correct Deutsch-Jozsa:")
-print(counts)
-# Expected: {0: 1.0} (100% deterministic answer)</code></pre>
-
-                <h3>Circuit B: Broken Deutsch-Jozsa (Early Measurement)</h3>
-                <pre><code>def deutsch_jozsa_broken(n=2):
-    """Broken - measure in the middle!"""
-    qc = QuantumCircuit(n + 1, n)
-    
-    # Initialize
-    qc.x(n)
-    for i in range(n + 1):
-        qc.h(i)
-    
-    # MEASURE TOO EARLY (before oracle)
-    qc.measure(range(n), range(n))
-    
-    # Oracle (constant function)
-    # (doesn't matter now, superposition is dead)
-    
-    # Final Hadamards (acting on classical state)
-    for i in range(n):
-        qc.h(i)
-    
-    return qc
-
-circuit_b = deutsch_jozsa_broken()
-sampler = Sampler()
-job = sampler.run(circuit_b, shots=100)
-result = job.result()
-counts = result.quasi_dists[0]
-
-print("Broken Deutsch-Jozsa:")
-print(counts)
-# Expected: Random results (quantum advantage destroyed)</code></pre>
-
-                <div class="warning-box">
-                    <strong>Algorithm Failed!</strong> The early measurement collapsed the superposition that Deutsch-Jozsa relies on. Instead of querying all inputs simultaneously, you now have a classical algorithm with random behavior.
-                </div>
-
-                <p><strong>Takeaway:</strong> Quantum algorithms are <strong>choreographed</strong>. Measuring at the wrong time is like stopping a dance mid-move—everything falls apart.</p>
-            </section>
-
-            <!-- Why This Matters -->
-            <section class="content-section">
-                <h2>💡 Why This Matters for Real Quantum Computing</h2>
-
-                <h3>1. Debugging Quantum Circuits Is Hard</h3>
-                <p>In classical programming, you can add <code>print()</code> statements everywhere to debug. In quantum computing, <strong>you can't</strong>.</p>
-
-                <div class="analogy-box">
-                    <h4>Classical Debugging:</h4>
-                    <pre><code>x = 10
-print(f"x = {x}")  # Check intermediate value
-x = x * 2
-print(f"x = {x}")  # Still works!</code></pre>
-                </div>
-
-                <div class="analogy-box quantum">
-                    <h4>Quantum "Debugging":</h4>
-                    <pre><code>qc.h(0)  # Superposition
-qc.measure(0, 0)  # ❌ "Debugging" measure → collapses state!
-qc.h(0)  # Now acting on classical state → wrong results</code></pre>
-                </div>
-
-                <p><strong>Solution:</strong> Use <strong>statevector simulators</strong> to inspect states without measuring (only works in simulation, not on real hardware).</p>
-
-                <h3>2. Error Detection in Quantum Computing</h3>
-                <p>This is why <strong>quantum error correction</strong> is so hard. You can't directly check if a qubit is correct without destroying the computation.</p>
-
-                <p><strong>Quantum Error Correction Strategy:</strong> Encode one logical qubit across multiple physical qubits, then measure <em>parity</em> (relationships between qubits) instead of individual values.</p>
-
-                <h3>3. When Measurement Timing Doesn't Matter</h3>
-                <p>If you're done with a qubit and won't use it again, early measurement is fine:</p>
-
-                <pre><code># This is OK - qubit 0 is no longer needed
-qc.h(0)
-qc.cx(0, 1)
-qc.measure(0, 0)  # ✓ Fine if we're done with qubit 0
-
-# Continue with qubit 1 (unaffected)
-qc.h(1)
-qc.measure(1, 1)</code></pre>
-
-                <p><strong>Key Question:</strong> Will you need the quantum state of this qubit later? If yes, don't measure. If no, measuring early is safe.</p>
-            </section>
-
-            <!-- Practical Exercises -->
-            <section class="content-section">
-                <h2>🛠️ Your Turn: Practice Exercises</h2>
-
-                <div class="exercise-box">
-                    <h3>Exercise 1: Predict the Outcome</h3>
-                    <p><strong>Circuit:</strong></p>
-                    <pre><code>qc = QuantumCircuit(1, 2)
-qc.h(0)
-qc.measure(0, 0)
-qc.x(0)
-qc.measure(0, 1)</code></pre>
-                    <p><strong>Question:</strong> What are the possible outcomes for the two measurements?</p>
-                    <details>
-                        <summary>Show Answer</summary>
-                        <p><strong>First measurement:</strong> 50% |0⟩, 50% |1⟩ (Hadamard creates superposition)</p>
-                        <p><strong>Second measurement:</strong> 
-                            <ul style="margin: 8px 0; padding-left: 20px;">
-                                <li>If first was 0 → X gate flips to 1 → measure 1</li>
-                                <li>If first was 1 → X gate flips to 0 → measure 0</li>
-                            </ul>
-                        </p>
-                        <p><strong>Possible outcomes:</strong> 01 or 10 (always opposite bits)</p>
-                    </details>
-                </div>
-
-                <div class="exercise-box">
-                    <h3>Exercise 2: Fix the Circuit</h3>
-                    <p><strong>Broken circuit:</strong></p>
-                    <pre><code>qc = QuantumCircuit(2, 2)
-qc.h(0)
-qc.measure(0, 0)  # Too early!
-qc.cx(0, 1)
-qc.measure(1, 1)</code></pre>
-                    <p><strong>Task:</strong> Remove the early measurement to preserve entanglement.</p>
-                    <details>
-                        <summary>Show Solution</summary>
-                        <pre><code>qc = QuantumCircuit(2, 2)
-qc.h(0)
-# Remove early measurement
-qc.cx(0, 1)
-qc.measure([0, 1], [0, 1])  # Measure both at end</code></pre>
-                        <p>Now you get a proper Bell state: 50% |00⟩, 50% |11⟩ (correlated)</p>
-                    </details>
-                </div>
-
-                <div class="exercise-box">
-                    <h3>Exercise 3: Debug Without Breaking</h3>
-                    <p><strong>Challenge:</strong> You want to check if your circuit creates equal superposition (50/50) without measuring.</p>
-                    <p><strong>Task:</strong> Use Qiskit's statevector simulator to inspect the state.</p>
-                    <details>
-                        <summary>Show Solution</summary>
-                        <pre><code>from qiskit import QuantumCircuit
-from qiskit.quantum_info import Statevector
-
-qc = QuantumCircuit(1)
-qc.h(0)
-
-# Get statevector (only works in simulation!)
-state = Statevector.from_instruction(qc)
-print(state)
-# Output: [0.707+0j, 0.707+0j] = (|0⟩ + |1⟩)/√2
-
-# Check probabilities
-probs = state.probabilities()
-print(probs)  # [0.5, 0.5] = 50/50</code></pre>
-                        <p><strong>Note:</strong> This only works in simulation. On real hardware, you can't peek without measuring!</p>
-                    </details>
-                </div>
-            </section>
-
-            <!-- Key Takeaways -->
-            <section class="content-section">
-                <h2>📚 Key Takeaways</h2>
-
-                <div class="concept-grid">
-                    <div class="concept-card">
-                        <h3>1. Measurement Is Irreversible</h3>
-                        <p>Once you measure, the superposition is gone forever. You can't "undo" it.</p>
-                    </div>
-                    <div class="concept-card">
-                        <h3>2. Timing Matters</h3>
-                        <p>Measuring at the wrong time destroys quantum advantage. Always measure at the end (unless you're done with that qubit).</p>
-                    </div>
-                    <div class="concept-card">
-                        <h3>3. Debugging Is Different</h3>
-                        <p>You can't "peek" at quantum states mid-computation. Use statevector simulators for debugging, not measurements.</p>
-                    </div>
-                    <div class="concept-card">
-                        <h3>4. Entanglement Collapses Together</h3>
-                        <p>Measuring one qubit of an entangled pair collapses the <em>entire</em> system. No partial measurements!</p>
-                    </div>
-                </div>
-
-                <div class="insight-box" style="margin-top: 32px;">
-                    <strong>The Golden Rule:</strong> If you need quantum advantage, <strong>delay all measurements until the very end</strong>. The longer you keep qubits in superposition, the more quantum parallelism you get.
-                </div>
-            </section>
-
-            <!-- What's Next -->
-            <section class="content-section">
-                <h2>🚀 What's Next?</h2>
-                <p>You've learned:</p>
-                <ul>
-                    <li>✅ Why measurement destroys superposition</li>
-                    <li>✅ How early measurement breaks quantum algorithms</li>
-                    <li>✅ Why debugging quantum circuits is fundamentally different</li>
-                    <li>✅ When measurement timing matters (and when it doesn't)</li>
-                </ul>
-
-                <p><strong>Practice:</strong> Go back to Phase 1 lessons and try adding measurements at different points. See what breaks!</p>
-
-                <p><strong>Next up:</strong> <a href="phase2-1.html">Phase 2: Quantum Algorithms</a> — Apply this knowledge to Deutsch-Jozsa, Grover's, and Shor's algorithms.</p>
-            </section>
-
-            <!-- Navigation -->
-            <div class="lesson-nav">
-                <a href="phase1-3.html" class="nav-button prev">← Previous: Entanglement</a>
-                <a href="../index.html" class="nav-button">Back to Roadmap</a>
-                <a href="phase2-1.html" class="nav-button next">Next: Quantum Algorithms →</a>
+          </section>
+
+          <section
+            class="lab-panel"
+            data-lab="measurement-timing"
+            aria-labelledby="timing-lab-heading"
+          >
+            <span class="lab-badge">Interactive shot model</span>
+            <h2 id="timing-lab-heading">
+              Experiment: interrupt the interferometer
+            </h2>
+            <noscript>
+              <p class="lab-note">
+                JavaScript is required to change the circuit or sample; the
+                explanation and default values remain available.
+              </p>
+            </noscript>
+            <div
+              class="circuit-line"
+              aria-label="Circuit starts at zero, applies H, optionally measures, applies H and measures"
+            >
+              <span>|0⟩</span><span class="circuit-wire"></span
+              ><span class="circuit-gate">H</span
+              ><span class="circuit-wire"></span
+              ><span class="circuit-gate">M?</span
+              ><span class="circuit-wire"></span
+              ><span class="circuit-gate">H</span
+              ><span class="circuit-wire"></span><span>Measure</span>
             </div>
-        </div>
+            <div class="lab-controls">
+              <label class="lab-check"
+                ><input data-control="early-measurement" type="checkbox" />
+                Measure in the middle and ignore its result</label
+              ><button class="lab-button" type="button" data-action="sample">
+                Sample 200 shots
+              </button>
+            </div>
+            <div class="probability-bars">
+              <div class="probability-row">
+                <span>final 0</span
+                ><span class="probability-track"
+                  ><span class="probability-fill" data-bar="zero"></span></span
+                ><span data-value="zero">100%</span>
+              </div>
+              <div class="probability-row">
+                <span>final 1</span
+                ><span class="probability-track"
+                  ><span class="probability-fill" data-bar="one"></span></span
+                ><span data-value="one">0%</span>
+              </div>
+            </div>
+            <p class="lab-readout" data-readout aria-live="polite"></p>
+            <p class="lab-readout" data-sample-readout aria-live="polite">
+              Run the educational sampler to see shot counts.
+            </p>
+            <p class="lab-note">
+              Ideal probability model. It omits readout error, reset latency and
+              conditional-control constraints of real processors.
+            </p>
+          </section>
+
+          <section class="lesson-section" aria-labelledby="explain-heading">
+            <h2 id="explain-heading">
+              Explain: the record changes what can interfere
+            </h2>
+            <p>
+              Without the measurement, H|+⟩ = |0⟩. With a middle Z measurement,
+              half the runs continue from |0⟩ and half from |1⟩. H maps either
+              one to a state with 50/50 Z probabilities, so the final
+              distribution is 50/50.
+            </p>
+            <div
+              class="formula"
+              role="math"
+              aria-label="H H zero equals zero, while measuring between H gates produces a half zero half one final distribution"
+            >
+              HH|0⟩ = |0⟩ &nbsp;&nbsp; but &nbsp;&nbsp; H ∘ M<sub>Z</sub> ∘ H →
+              ½(0) + ½(1)
+            </div>
+            <p>
+              The change is not “a classical state moving through a quantum
+              gate”; after the first result, each conditional branch is still a
+              valid quantum state. What is lost, when the record is ignored, is
+              the coherence between branches.
+            </p>
+            <h3>Version-neutral circuit pseudocode</h3>
+            <pre><code>prepare q in |0⟩
+H(q)
+if interrupted:
+    middle_bit = measure_Z(q)
+H(q)
+final_bit = measure_Z(q)
+
+# Compare distributions of final_bit over many fresh runs.</code></pre>
+          </section>
+
+          <section class="lesson-section" aria-labelledby="useful-heading">
+            <h2 id="useful-heading">
+              Mid-circuit measurement is not always a mistake
+            </h2>
+            <p>
+              Measuring too early breaks this particular interference. But
+              modern quantum workflows deliberately use mid-circuit measurement
+              for syndrome extraction in error correction, qubit reuse,
+              teleportation and adaptive circuits. A result can control later
+              operations when the hardware and execution model support dynamic
+              circuits.
+            </p>
+            <div class="misconception">
+              <strong>Myth:</strong> “Always delay every measurement to the
+              end.” <strong>Reality:</strong> delay measurement when an
+              algorithm still needs coherence across those alternatives. Measure
+              deliberately when the classical record is part of the protocol.
+            </div>
+            <div class="limit-note">
+              <strong>Tool note:</strong> Qiskit’s local
+              <code>StatevectorSampler</code> does not model mid-circuit
+              measurements. Use a backend that explicitly supports the required
+              dynamic-circuit features, or reason with branch/state simulation
+              for this lesson.
+            </div>
+          </section>
+
+          <section
+            class="lesson-checkpoint"
+            data-quiz
+            data-answer="coherence"
+            data-correct="The detector record makes the alternatives distinguishable; ignoring the record leaves a mixture, so the second H cannot restore deterministic interference."
+            data-incorrect="The H gate still works. What changed is the coherence of the state it receives."
+          >
+            <h2>Challenge</h2>
+            <p>Why does the interrupted circuit finish 50/50?</p>
+            <div class="quiz-options">
+              <label
+                ><input type="radio" name="p1lab-check" value="broken" /> The
+                second H gate is disabled by measurement</label
+              ><label
+                ><input type="radio" name="p1lab-check" value="coherence" />
+                Which-result information removes coherence between the
+                branches</label
+              ><label
+                ><input type="radio" name="p1lab-check" value="speed" /> The
+                detector is too slow</label
+              >
+            </div>
+            <button class="lab-button" type="button" data-action="check">
+              Check answer
+            </button>
+            <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+          </section>
+
+          <section class="source-section" aria-labelledby="sources-heading">
+            <h2 id="sources-heading">Sources and further learning</h2>
+            <ol>
+              <li>
+                <a
+                  href="https://quantum.cloud.ibm.com/docs/en/guides/dynamic-circuits-considerations"
+                  >IBM Quantum documentation: dynamic circuit considerations</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.primitives.StatevectorSampler"
+                  >Qiskit documentation: StatevectorSampler limitations</a
+                >
+              </li>
+              <li>
+                <a href="https://doi.org/10.1017/CBO9780511976667"
+                  >Nielsen and Chuang, Quantum Computation and Quantum
+                  Information</a
+                >
+              </li>
+            </ol>
+          </section>
+        </article>
+        <nav class="lesson-pagination" aria-label="Lesson navigation">
+          <a href="phase1-3.html">← Bell correlations</a
+          ><a class="roadmap-link" href="../index.html#lessons"
+            >Course roadmap</a
+          ><a class="next-link" href="phase2-1.html">Next: Deutsch–Jozsa →</a>
+        </nav>
+      </div>
     </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 QbitsOnly. MIT License. Built with HTML/CSS/JS.</p>
-            <p>Analytics: Google Analytics enabled</p>
-        </div>
+    <footer class="lesson-site-footer">
+      <p>QbitsOnly · Learn by predicting, experimenting and explaining.</p>
     </footer>
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7J31XJJQLF"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-7J31XJJQLF');
-    </script>
-</body>
+  </body>
 </html>

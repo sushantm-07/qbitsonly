@@ -1,373 +1,274 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phase 2.1: Deutsch-Jozsa Algorithm | QbitsOnly</title>
-    <meta name="description" content="Your first quantum algorithm - understand why it's faster and how to implement it.">
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../css/style.css">
-</head>
-<body>
-    <header>
-        <nav class="container">
-            <a href="../index.html" style="text-decoration: none; color: inherit;">
-                <h1 class="logo">QbitsOnly</h1>
-            </a>
-            <ul class="nav-links">
-                <li><a href="../index.html#lessons">Roadmap</a></li>
-                <li><a href="../glossary.html">Glossary</a></li>
-                <li><a href="../getting-started.html">Get Started</a></li>
-                <li><a href="../quantum-nature.html">Nature</a></li>
-                <li><a href="../index.html#about">About</a></li>
-            </ul>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Learn Deutsch–Jozsa through phase kickback, interference and an interactive promised-oracle experiment."
+    />
+    <title>Phase 2.1: Deutsch–Jozsa Algorithm | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/lesson-labs.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/lesson-labs.js" defer></script>
+  </head>
+  <body data-analytics-id="G-7J31XJJQLF">
+    <a class="skip-link" href="#main-content">Skip to lesson</a>
+    <header class="lesson-site-header">
+      <div class="container">
+        <a class="lesson-brand" href="../index.html">QbitsOnly</a
+        ><button
+          class="mobile-menu-toggle lesson-menu-button"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="lesson-nav"
+        >
+          <span class="lesson-menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav id="lesson-nav" class="lesson-site-nav" aria-label="Primary">
+          <a href="../index.html#lessons">Roadmap</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../quantum-nature.html">Nature</a
+          ><a href="../index.html#about">About</a>
         </nav>
+      </div>
     </header>
-
-    <main class="lesson-content">
-        <div class="container">
-            <div class="lesson-header">
-                <span class="phase-label">Phase 2.1</span>
-                <h1>Deutsch-Jozsa Algorithm</h1>
-                <p class="subtitle">Your first quantum algorithm - cleaner than any classical solution</p>
+    <main id="main-content" class="lesson-shell">
+      <div class="container">
+        <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>Phase 2</span
+          ><span aria-current="page">Deutsch–Jozsa</span>
+        </nav>
+        <header class="lesson-hero">
+          <span class="phase-pill">Phase 2 · Lesson 1</span>
+          <h1>Deutsch–Jozsa: read a global property</h1>
+          <p>
+            This teaching algorithm shows how phase kickback and interference
+            can reveal whether a promised function is constant or balanced with
+            one ideal oracle query.
+          </p>
+          <ol class="phase-progress" aria-label="Course phases">
+            <li data-short="Models">Phase 0 · Mental models</li>
+            <li data-short="Gates">Phase 1 · Qubits and gates</li>
+            <li aria-current="step" data-short="Algorithms">
+              Phase 2 · Algorithms
+            </li>
+            <li data-short="Reality">Phase 3 · Real devices</li>
+          </ol>
+        </header>
+        <article class="lesson-article">
+          <section class="lesson-section" aria-labelledby="problem-heading">
+            <h2 id="problem-heading">The promised black-box problem</h2>
+            <p>
+              A function f maps every n-bit string to 0 or 1. You are promised
+              it is either <strong>constant</strong> (all outputs equal) or
+              <strong>balanced</strong> (half 0, half 1). Determine which.
+            </p>
+            <p>
+              A deterministic classical algorithm may need 2<sup>n−1</sup> + 1
+              queries in the worst case. Deutsch–Jozsa needs one query to the
+              ideal quantum oracle and gives an exact answer.
+            </p>
+            <div class="limit-note">
+              <strong>Why this is mainly educational:</strong> the promise is
+              artificial, constructing the oracle has a cost, and a randomized
+              classical algorithm can solve the promised problem with few
+              queries at bounded error. The lesson is interference, not a claim
+              of practical speedup.
             </div>
+          </section>
 
-            <!-- Why This Algorithm Matters -->
-            <section class="content-section">
-                <h2>🎯 Why Learn This First?</h2>
-                <p>Deutsch-Jozsa is the <strong>simplest quantum algorithm</strong> that beats classical computing. It's like the "Hello World" of quantum algorithms.</p>
-                
-                <div class="comparison-grid">
-                    <div class="comparison-card">
-                        <h3>Classical Approach</h3>
-                        <p>Query function multiple times (worst case: half the inputs + 1)</p>
-                        <p class="metric">⏱️ O(2^(n-1) + 1) queries</p>
-                    </div>
-                    <div class="comparison-card highlight">
-                        <h3>Quantum Approach</h3>
-                        <p>Query function exactly once using superposition</p>
-                        <p class="metric">⚡ 1 query (guaranteed)</p>
-                    </div>
-                </div>
-
-                <div class="insight-box">
-                    <strong>Key Insight:</strong> This is not about speed—it's about <em>query complexity</em>. You ask the question once and get the answer with certainty.
-                </div>
-            </section>
-
-            <!-- The Problem -->
-            <section class="content-section">
-                <h2>❓ The Problem We're Solving</h2>
-                <p>You're given a black box function <code>f(x)</code> that takes an n-bit input and returns 0 or 1.</p>
-                <p>The function is guaranteed to be one of two types:</p>
-
-                <div class="concept-grid">
-                    <div class="concept-card">
-                        <h3>Constant Function</h3>
-                        <p>Returns the <strong>same output</strong> for all inputs</p>
-                        <pre><code>f(0) = 0, f(1) = 0, f(2) = 0, ... → all 0s
-f(0) = 1, f(1) = 1, f(2) = 1, ... → all 1s</code></pre>
-                    </div>
-                    <div class="concept-card">
-                        <h3>Balanced Function</h3>
-                        <p>Returns 0 for <strong>half</strong> the inputs, 1 for the other half</p>
-                        <pre><code>f(0) = 0, f(1) = 0, f(2) = 1, f(3) = 1
-(exactly 50% zeros, 50% ones)</code></pre>
-                    </div>
-                </div>
-
-                <p class="task"><strong>Your Task:</strong> Determine whether <code>f</code> is constant or balanced.</p>
-            </section>
-
-            <!-- Classical Solution -->
-            <section class="content-section">
-                <h2>💻 Classical Solution (Why It's Slow)</h2>
-                <p>Without quantum tricks, you have to query the function multiple times:</p>
-
-                <pre><code>// For 3-bit input (8 possible values)
-results = []
-for i in range(5):  # Need to check 5 values minimum
-    results.append(f(i))
-
-if all_same(results):
-    return "Constant"
-else:
-    return "Balanced"</code></pre>
-
-                <p><strong>Why 5 queries?</strong> If you see 4 zeros, the 5th could still be 0 (constant) or 1 (balanced). You need at least half + 1 checks.</p>
-
-                <div class="warning-box">
-                    <strong>Scaling Problem:</strong> For n bits, worst case = 2^(n-1) + 1 queries
-                    <br>n=10 bits → 513 queries
-                    <br>n=20 bits → 524,289 queries
-                </div>
-            </section>
-
-            <!-- Quantum Solution -->
-            <section class="content-section">
-                <h2>⚛️ Quantum Solution (The Elegant Way)</h2>
-                <p>The quantum algorithm queries <code>f</code> exactly <strong>once</strong> using superposition.</p>
-
-                <h3>Step-by-Step Circuit</h3>
-                <ol class="step-list">
-                    <li>
-                        <strong>Initialize:</strong> Start with |0⟩ on n input qubits and |1⟩ on 1 output qubit
-                        <pre><code>|ψ₀⟩ = |0⟩ⁿ |1⟩</code></pre>
-                    </li>
-                    <li>
-                        <strong>Apply Hadamard to all qubits:</strong> Create superposition
-                        <pre><code>|ψ₁⟩ = H⊗ⁿ⁺¹ |ψ₀⟩
-     = (1/√2ⁿ) Σₓ |x⟩ · (|0⟩-|1⟩)/√2</code></pre>
-                        <p class="explanation">Now you're querying <em>all possible inputs simultaneously</em></p>
-                    </li>
-                    <li>
-                        <strong>Apply the black box function Uᶠ:</strong> Evaluate f(x) for all x at once
-                        <pre><code>|ψ₂⟩ = Uᶠ |ψ₁⟩
-     = (1/√2ⁿ) Σₓ (-1)^f(x) |x⟩</code></pre>
-                        <p class="explanation">This encodes f(x) as a <em>phase</em> (not a classical value)</p>
-                    </li>
-                    <li>
-                        <strong>Apply Hadamard again to input qubits:</strong> Extract global pattern
-                        <pre><code>|ψ₃⟩ = H⊗ⁿ |ψ₂⟩</code></pre>
-                    </li>
-                    <li>
-                        <strong>Measure input qubits:</strong>
-                        <ul>
-                            <li>If all qubits are |0⟩ → function is <strong>constant</strong></li>
-                            <li>If any qubit is |1⟩ → function is <strong>balanced</strong></li>
-                        </ul>
-                    </li>
-                </ol>
-
-                <div class="insight-box">
-                    <strong>Why This Works:</strong> The second Hadamard layer acts as an "interference filter." For constant functions, all paths constructively interfere at |0⟩ⁿ. For balanced functions, they interfere destructively, scattering to other states.
-                </div>
-            </section>
-
-            <!-- Visual Explanation -->
-            <section class="content-section">
-                <h2>🎨 Visual Intuition</h2>
-                <p>Think of it like this:</p>
-
-                <div class="analogy-box">
-                    <h3>Classical: Sampling Strategy</h3>
-                    <p>🔍 Check box 1 → check box 2 → check box 3...</p>
-                    <p>You're peeking into individual boxes one by one.</p>
-                </div>
-
-                <div class="analogy-box quantum">
-                    <h3>Quantum: Global Pattern Detection</h3>
-                    <p>🌊 Shake all boxes at once → listen to resonance</p>
-                    <p>If they all vibrate in sync → constant</p>
-                    <p>If they cancel out → balanced</p>
-                </div>
-
-                <p>The quantum computer <em>doesn't look at individual outputs</em>. It detects the <strong>global symmetry</strong> of the function.</p>
-            </section>
-
-            <!-- Implementation -->
-            <section class="content-section">
-                <h2>💻 Implement It Yourself (Qiskit)</h2>
-                <p>Here's the complete working code:</p>
-
-                <pre><code>from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister
-from qiskit.primitives import Sampler
-
-def deutsch_jozsa(n, oracle):
-    """
-    n = number of input bits
-    oracle = function that adds the black box to the circuit
-    """
-    # Create circuit
-    qr = QuantumRegister(n + 1, 'q')
-    cr = ClassicalRegister(n, 'c')
-    qc = QuantumCircuit(qr, cr)
-    
-    # Step 1: Initialize output qubit to |1⟩
-    qc.x(qr[n])
-    
-    # Step 2: Apply Hadamard to all qubits
-    for i in range(n + 1):
-        qc.h(qr[i])
-    
-    qc.barrier()
-    
-    # Step 3: Apply the oracle (black box)
-    oracle(qc, qr)
-    
-    qc.barrier()
-    
-    # Step 4: Apply Hadamard to input qubits
-    for i in range(n):
-        qc.h(qr[i])
-    
-    # Step 5: Measure input qubits
-    for i in range(n):
-        qc.measure(qr[i], cr[i])
-    
-    return qc
-
-# Example: Constant function (always returns 0)
-def constant_oracle(qc, qr):
-    # Do nothing - this means f(x) = 0 for all x
-    pass
-
-# Example: Balanced function (returns x₀ XOR x₁)
-def balanced_oracle(qc, qr):
-    qc.cx(qr[0], qr[2])  # CNOT from first input to output
-    qc.cx(qr[1], qr[2])  # CNOT from second input to output
-
-# Run the algorithm
-n = 2  # 2 input bits
-circuit = deutsch_jozsa(n, balanced_oracle)
-
-# Execute
-sampler = Sampler()
-job = sampler.run(circuit, shots=1)
-result = job.result()
-counts = result.quasi_dists[0]
-
-# Interpret result
-measured = max(counts, key=counts.get)
-if measured == 0:
-    print("Function is CONSTANT")
-else:
-    print("Function is BALANCED")</code></pre>
-
-                <div class="tip-box">
-                    <strong>Try it:</strong> Replace <code>balanced_oracle</code> with <code>constant_oracle</code> and run again. You'll always get the correct answer in 1 shot!
-                </div>
-            </section>
-
-            <!-- When to Use -->
-            <section class="content-section">
-                <h2>🎯 When Does This Actually Matter?</h2>
-                
-                <h3>Real-World Applications (Rare)</h3>
-                <p>Honestly? Deutsch-Jozsa is mostly a <strong>teaching tool</strong>. The problem it solves is artificial.</p>
-                
-                <p>However, the <em>techniques</em> it uses appear in:</p>
-                <ul>
-                    <li>✅ <strong>Simon's Algorithm</strong> (finds hidden periodicities)</li>
-                    <li>✅ <strong>Bernstein-Vazirani</strong> (recovers hidden bit strings)</li>
-                    <li>✅ <strong>Grover's Algorithm</strong> (unstructured search)</li>
-                </ul>
-
-                <h3>What You Actually Learn</h3>
-                <div class="concept-grid">
-                    <div class="concept-card">
-                        <h3>1. Phase Kickback</h3>
-                        <p>How to encode information in phases instead of amplitudes</p>
-                    </div>
-                    <div class="concept-card">
-                        <h3>2. Quantum Interference</h3>
-                        <p>Using Hadamard transforms to extract global patterns</p>
-                    </div>
-                    <div class="concept-card">
-                        <h3>3. Oracle-Based Algorithms</h3>
-                        <p>How to build circuits around black-box functions</p>
-                    </div>
-                </div>
-
-                <p><strong>Bottom line:</strong> Master this, and Grover/Shor will make much more sense.</p>
-            </section>
-
-            <!-- Common Mistakes -->
-            <section class="content-section">
-                <h2>⚠️ Common Mistakes</h2>
-                
-                <div class="mistake-box">
-                    <h3>❌ Mistake 1: "Quantum computer evaluates all inputs"</h3>
-                    <p><strong>Wrong.</strong> It doesn't evaluate f(0), f(1), f(2)... separately.</p>
-                    <p><strong>Correct:</strong> It evaluates the <em>global interference pattern</em> of all f(x) simultaneously.</p>
-                </div>
-
-                <div class="mistake-box">
-                    <h3>❌ Mistake 2: "This proves quantum is always faster"</h3>
-                    <p><strong>Wrong.</strong> This is about query complexity, not runtime.</p>
-                    <p><strong>Correct:</strong> For many problems, classical algorithms are still better (e.g., sorting, matrix multiplication).</p>
-                </div>
-
-                <div class="mistake-box">
-                    <h3>❌ Mistake 3: "I can use this to speed up database searches"</h3>
-                    <p><strong>Wrong.</strong> Real databases don't have "balanced vs constant" structure.</p>
-                    <p><strong>Correct:</strong> For unstructured search, use <strong>Grover's algorithm</strong> (next lesson).</p>
-                </div>
-            </section>
-
-            <!-- Practice Exercises -->
-            <section class="content-section">
-                <h2>🛠️ Practice Exercises</h2>
-                
-                <div class="exercise-box">
-                    <h3>Exercise 1: Constant Oracle</h3>
-                    <p><strong>Task:</strong> Create an oracle for a constant function that always returns 1.</p>
-                    <details>
-                        <summary>Show Solution</summary>
-                        <pre><code>def constant_one_oracle(qc, qr):
-    # Flip the output qubit
-    qc.x(qr[-1])  # Now f(x) = 1 for all x</code></pre>
-                    </details>
-                </div>
-
-                <div class="exercise-box">
-                    <h3>Exercise 2: Balanced Oracle</h3>
-                    <p><strong>Task:</strong> Create an oracle for f(x) = x₀ (just copy the first input bit).</p>
-                    <details>
-                        <summary>Show Solution</summary>
-                        <pre><code>def copy_first_bit_oracle(qc, qr):
-    qc.cx(qr[0], qr[-1])  # CNOT: if x₀=1, flip output</code></pre>
-                    </details>
-                </div>
-
-                <div class="exercise-box">
-                    <h3>Exercise 3: Test Your Understanding</h3>
-                    <p><strong>Question:</strong> For n=3 bits, what's the classical worst-case vs quantum queries?</p>
-                    <details>
-                        <summary>Show Answer</summary>
-                        <p>Classical: 2^(3-1) + 1 = <strong>5 queries</strong></p>
-                        <p>Quantum: <strong>1 query</strong></p>
-                        <p>Savings: 5× reduction (modest for small n, exponential for large n)</p>
-                    </details>
-                </div>
-            </section>
-
-            <!-- What's Next -->
-            <section class="content-section">
-                <h2>🚀 What's Next?</h2>
-                <p>You've learned:</p>
-                <ul>
-                    <li>✅ How quantum algorithms use superposition + interference</li>
-                    <li>✅ Phase kickback technique</li>
-                    <li>✅ Building circuits with oracles</li>
-                </ul>
-
-                <p><strong>Next up:</strong> <a href="phase2-2.html">Grover's Search Algorithm</a> — the most practical quantum algorithm for real-world problems.</p>
-            </section>
-
-            <!-- Navigation -->
-            <div class="lesson-nav">
-                <a href="phase1-3.html" class="nav-button prev">← Previous: Entanglement</a>
-                <a href="../index.html" class="nav-button">Back to Roadmap</a>
-                <a href="phase2-2.html" class="nav-button next">Next: Grover's Search →</a>
+          <section
+            class="lab-panel"
+            data-lab="deutsch-jozsa"
+            aria-labelledby="dj-lab-heading"
+          >
+            <span class="lab-badge">Interactive oracle model</span>
+            <h2 id="dj-lab-heading">
+              Predict → Experiment: classify an oracle
+            </h2>
+            <p>
+              Inspect the two-bit truth table, predict constant or balanced,
+              then run the ideal one-query result.
+            </p>
+            <noscript
+              ><p class="lab-note">
+                JavaScript is required to switch oracles and run the model; the
+                explanation and default truth table remain available.
+              </p></noscript
+            >
+            <div class="lab-controls">
+              <label class="lab-control"
+                >Choose a promised oracle<select data-control="oracle">
+                  <option value="constant-zero">Oracle A</option>
+                  <option value="constant-one">Oracle B</option>
+                  <option value="balanced-parity">Oracle C</option>
+                  <option value="balanced-first">Oracle D</option>
+                </select></label
+              ><button class="lab-button" type="button" data-action="run">
+                Run one-query circuit
+              </button>
             </div>
-        </div>
+            <div class="result-grid">
+              <div class="result-card">
+                <h3>Truth table</h3>
+                <p>
+                  <code>f(00)=<span data-oracle-output="00">0</span></code>
+                </p>
+                <p>
+                  <code>f(01)=<span data-oracle-output="01">0</span></code>
+                </p>
+                <p>
+                  <code>f(10)=<span data-oracle-output="10">0</span></code>
+                </p>
+                <p>
+                  <code>f(11)=<span data-oracle-output="11">0</span></code>
+                </p>
+              </div>
+              <div class="result-card">
+                <h3>Quantum decision rule</h3>
+                <p>Input register = 00 → constant.</p>
+                <p>Any other string → balanced.</p>
+                <p>
+                  This rule assumes the promise holds and the circuit is ideal.
+                </p>
+              </div>
+            </div>
+            <p class="lab-readout" data-readout aria-live="polite"></p>
+            <p class="lab-note">
+              Logical oracle visualization only. It does not include oracle
+              synthesis cost, transpilation or hardware noise.
+            </p>
+          </section>
+
+          <section class="lesson-section" aria-labelledby="steps-heading">
+            <h2 id="steps-heading">Explain: four circuit stages</h2>
+            <div class="learning-cycle">
+              <div class="cycle-step">
+                <strong>1 · Prepare</strong
+                ><span>Inputs start |0…0⟩; an ancilla starts |1⟩.</span>
+              </div>
+              <div class="cycle-step">
+                <strong>2 · Spread</strong
+                ><span
+                  >Hadamards create an equal input superposition and |−⟩
+                  ancilla.</span
+                >
+              </div>
+              <div class="cycle-step">
+                <strong>3 · Query</strong
+                ><span
+                  >The oracle writes (−1)<sup>f(x)</sup> into each input
+                  amplitude by phase kickback.</span
+                >
+              </div>
+              <div class="cycle-step">
+                <strong>4 · Interfere</strong
+                ><span
+                  >Final Hadamards make the all-zero amplitude survive only for
+                  constant f.</span
+                >
+              </div>
+            </div>
+            <div
+              class="formula"
+              role="math"
+              aria-label="Amplitude at zero string is one over two to the n, times the sum over x of minus one to f of x"
+            >
+              amplitude(0…0) = (1 / 2<sup>n</sup>) Σ<sub>x</sub> (−1)<sup
+                >f(x)</sup
+              >
+            </div>
+            <p>
+              For a constant function, every sign is the same and the sum has
+              magnitude 2<sup>n</sup>. For a balanced function, positive and
+              negative terms cancel.
+            </p>
+            <h3>Qiskit 2.x: a two-input parity oracle</h3>
+            <pre><code>from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorSampler
+
+qc = QuantumCircuit(3, 2)  # q0,q1 are inputs; q2 is ancilla
+qc.x(2)
+qc.h([0, 1, 2])
+qc.cx(0, 2)               # parity oracle f(x)=x0 XOR x1
+qc.cx(1, 2)
+qc.h([0, 1])
+qc.measure([0, 1], [0, 1])
+
+sampler = StatevectorSampler(seed=21)
+result = sampler.run([qc], shots=256).result()[0]
+print(result.data.c.get_counts())  # {'11': 256} ideally</code></pre>
+          </section>
+
+          <section
+            class="lesson-checkpoint"
+            data-quiz
+            data-answer="phase"
+            data-correct="The oracle encodes f(x) as relative signs; the final Hadamards make the constant and balanced sign patterns interfere differently."
+            data-incorrect="The algorithm does not read the entire truth table. It extracts one promised global property through interference."
+          >
+            <h2>Challenge</h2>
+            <p>
+              What lets one oracle query distinguish the two promised cases?
+            </p>
+            <div class="quiz-options">
+              <label
+                ><input type="radio" name="p21-check" value="table" />
+                Measurement returns every f(x)</label
+              ><label
+                ><input type="radio" name="p21-check" value="phase" /> Phase
+                kickback plus interference exposes the global sign
+                pattern</label
+              ><label
+                ><input type="radio" name="p21-check" value="clock" /> The
+                quantum oracle has a faster clock</label
+              >
+            </div>
+            <button class="lab-button" type="button" data-action="check">
+              Check answer
+            </button>
+            <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+          </section>
+
+          <section class="source-section" aria-labelledby="sources-heading">
+            <h2 id="sources-heading">Sources and further learning</h2>
+            <ol>
+              <li>
+                <a href="https://doi.org/10.1098/rspa.1992.0167"
+                  >Deutsch and Jozsa, “Rapid solution of problems by quantum
+                  computation”</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm"
+                  >IBM Quantum Learning: Deutsch–Jozsa algorithm</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://quantum.cloud.ibm.com/docs/en/qiskit/simulate-with-qiskit-sdk-primitives"
+                  >IBM Quantum documentation: SDK primitives</a
+                >
+              </li>
+            </ol>
+          </section>
+        </article>
+        <nav class="lesson-pagination" aria-label="Lesson navigation">
+          <a href="phase1-lab.html">← Measurement lab</a
+          ><a class="roadmap-link" href="../index.html#lessons"
+            >Course roadmap</a
+          ><a class="next-link" href="phase2-2.html">Next: Grover search →</a>
+        </nav>
+      </div>
     </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 QbitsOnly. MIT License. Built with HTML/CSS/JS.</p>
-            <p>Analytics: Google Analytics enabled</p>
-        </div>
+    <footer class="lesson-site-footer">
+      <p>QbitsOnly · Learn by predicting, experimenting and explaining.</p>
     </footer>
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7J31XJJQLF"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-7J31XJJQLF');
-    </script>
-</body>
+  </body>
 </html>

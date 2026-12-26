@@ -3,5 +3,4 @@ Allow: /
 Disallow: /node_modules/
 Disallow: /.git/
 
-Sitemap: https://qbitsonly.com/sitemap.txt
-
+Sitemap: https://qbitsonly.com/sitemap.xml

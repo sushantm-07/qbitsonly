@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Module 3.2 introduces no-cloning, repetition codes, three-qubit bit- and phase-flip codes, syndromes, detection and correction."
+    />
+    <title>3.2 Quantum Error Correction | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/phase3.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/phase3-labs.js" defer></script>
+  </head>
+  <body class="p3-page">
+    <a class="p3-skip-link" href="#lesson">Skip to lesson</a>
+    <header class="p3-header">
+      <div class="container p3-header-row">
+        <a class="p3-brand" href="../index.html" aria-label="QbitsOnly home"
+          ><span class="p3-brand-mark" aria-hidden="true">|ψ⟩</span
+          ><span>QbitsOnly</span></a
+        ><button
+          class="p3-nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="phase3-site-nav"
+        >
+          Menu
+        </button>
+        <nav
+          class="p3-site-nav"
+          id="phase3-site-nav"
+          data-phase3-nav
+          aria-label="Primary navigation"
+        >
+          <a href="../index.html">Home</a
+          ><a href="../index.html#lessons">Learning path</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../phase3-coming-soon.html">Phase 3</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="p3-module-strip" aria-label="Phase 3 modules">
+      <div class="container">
+        <ol class="p3-module-list">
+          <li><a href="module-3-0.html">3.0 Hardware</a></li>
+          <li><a href="module-3-1.html">3.1 Noise</a></li>
+          <li><a href="module-3-2.html" aria-current="page">3.2 QEC</a></li>
+          <li><a href="module-3-3.html">3.3 Fault tolerance</a></li>
+          <li><a href="module-3-4.html">3.4 VQE</a></li>
+          <li><a href="module-3-5.html">3.5 QAOA</a></li>
+          <li><a href="module-3-6.html">3.6 QML</a></li>
+          <li><a href="module-3-7.html">3.7 Engineering</a></li>
+          <li><a href="capstone.html">Capstone</a></li>
+        </ol>
+      </div>
+    </nav>
+    <main id="lesson">
+      <header class="p3-module-hero">
+        <div class="container">
+          <p class="p3-module-label">Module 3.2 · Protect without copying</p>
+          <h1>Quantum Error Correction</h1>
+          <p class="p3-lede">
+            A quantum code spreads one logical state across a larger entangled
+            system. Carefully chosen parity checks reveal an error syndrome
+            without revealing the encoded amplitudes.
+          </p>
+        </div>
+      </header>
+      <div class="p3-section">
+        <div class="container p3-content-layout">
+          <article class="p3-content">
+            <section id="problem">
+              <h2>Why not make backup copies?</h2>
+              <p>
+                Classical protection often repeats a bit:
+                <span class="p3-math">0→000</span> and
+                <span class="p3-math">1→111</span>. An unknown quantum state
+                <span class="p3-math">|ψ⟩=α|0⟩+β|1⟩</span> cannot be perfectly
+                copied by one universal physical operation. This is the
+                <strong>no-cloning theorem</strong>.
+              </p>
+              <p>Quantum encoding does something subtler:</p>
+              <pre><code>α|0⟩ + β|1⟩  →  α|000⟩ + β|111⟩</code></pre>
+              <p>
+                The right side is generally entangled. It is not
+                <span class="p3-math">|ψ⟩⊗|ψ⟩⊗|ψ⟩</span>, which would contain
+                many cross terms. The encoding preserves one logical qubit in
+                joint correlations.
+              </p>
+            </section>
+
+            <section id="repetition">
+              <h2>Start with a classical repetition code</h2>
+              <p>
+                If at most one of three classical bits flips, majority vote
+                recovers the original. Pairwise parities locate the
+                disagreement:
+              </p>
+              <div class="p3-table-wrap">
+                <table class="p3-table">
+                  <thead>
+                    <tr>
+                      <th>
+                        Syndrome <span class="p3-math">(b0⊕b1, b1⊕b2)</span>
+                      </th>
+                      <th>Likely event</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>00</td>
+                      <td>No flip</td>
+                    </tr>
+                    <tr>
+                      <td>10</td>
+                      <td>First bit flipped</td>
+                    </tr>
+                    <tr>
+                      <td>11</td>
+                      <td>Middle bit flipped</td>
+                    </tr>
+                    <tr>
+                      <td>01</td>
+                      <td>Last bit flipped</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                Quantum parity checks replace direct data-bit reads. Ancilla
+                qubits can interact with the data and then be measured. The
+                classical outcomes form the syndrome; the logical amplitudes
+                need not be learned.
+              </p>
+            </section>
+
+            <section id="experiment">
+              <h2>Predict and decode one bit flip</h2>
+              <p>
+                <strong>Predict:</strong> Encode logical 1 as 111 and flip the
+                middle physical bit. What two parity checks appear? Can those
+                checks distinguish logical 0 from logical 1 when no error
+                occurs?
+              </p>
+              <div class="p3-lab" data-lab="repetition">
+                <div class="p3-lab-header">
+                  <div>
+                    <h3>Three-bit syndrome explorer</h3>
+                    <p>
+                      Inspect the classical basis-state slice of the three-qubit
+                      bit-flip code.
+                    </p>
+                  </div>
+                  <span class="p3-lab-badge">One-error assumption</span>
+                </div>
+                <div class="p3-controls">
+                  <div class="p3-control">
+                    <label for="qec-logical">Logical value</label
+                    ><select id="qec-logical" data-field="logical">
+                      <option value="0">0</option>
+                      <option value="1">1</option>
+                    </select>
+                  </div>
+                  <div class="p3-control">
+                    <label for="qec-error">Injected bit flip</label
+                    ><select id="qec-error" data-field="error">
+                      <option value="-1">No error</option>
+                      <option value="0">Flip q0</option>
+                      <option value="1">Flip q1</option>
+                      <option value="2">Flip q2</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="p3-lab-actions">
+                  <button class="p3-button" type="button" data-action="run">
+                    Extract syndrome and correct
+                  </button>
+                </div>
+                <div
+                  class="p3-output"
+                  data-role="output"
+                  tabindex="-1"
+                  aria-live="polite"
+                ></div>
+                <noscript class="p3-noscript"
+                  >Enable JavaScript to run this local experiment.</noscript
+                >
+              </div>
+              <p>
+                <strong>Explain:</strong> the two checks correspond to
+                observables often written <span class="p3-math">Z0Z1</span> and
+                <span class="p3-math">Z1Z2</span>. Both logical codewords have
+                the same “no-error” check values, so the checks do not
+                distinguish α from β.
+              </p>
+              <p>
+                <strong>Challenge:</strong> the lab assumes one or zero flips.
+                On paper, flip q0 and q1. The syndrome looks like which single
+                error, and what does the resulting “correction” do?
+              </p>
+            </section>
+
+            <section id="quantum-code">
+              <h2>The three-qubit bit-flip code</h2>
+              <p>
+                Two CX gates coherently encode the data qubit into
+                <span class="p3-math">α|000⟩+β|111⟩</span>. A single X error
+                maps the code space into one of three distinguishable error
+                subspaces. Syndrome extraction identifies which subspace, after
+                which an X correction—or an equivalent tracked
+                correction—restores the logical state.
+              </p>
+              <div class="p3-callout p3-callout-warning">
+                <strong>What it does not protect:</strong> this code corrects
+                one X error under an idealized error model. A Z error changes
+                the relative sign between logical components and is not
+                corrected by these Z-parity checks. Two X errors can be
+                misidentified as one.
+              </div>
+            </section>
+
+            <section id="phase-code">
+              <h2>Phase-flip code: change the basis</h2>
+              <p>
+                Hadamard gates exchange X and Z descriptions:
+                <span class="p3-math">HXH=Z</span> and
+                <span class="p3-math">HZH=X</span>. Encoding repetition in the X
+                basis therefore protects against one phase flip. The logical
+                basis states can be written using |+⟩ and |−⟩ blocks, and X-type
+                parity checks expose a Z error.
+              </p>
+              <p>
+                More capable codes combine protection against bit and phase
+                errors. The Pauli basis is powerful because an arbitrary
+                single-qubit error can be expanded as a combination of I, X, Y
+                and Z; a code that distinguishes the relevant Pauli error spaces
+                can correct their coherent combinations under the code
+                conditions.
+              </p>
+            </section>
+
+            <section id="detection">
+              <h2>Detection is not correction</h2>
+              <ul>
+                <li>
+                  <strong>Detection</strong> tells you that the state left the
+                  expected syndrome sector.
+                </li>
+                <li>
+                  <strong>Location/decoding</strong> infers a likely error
+                  consistent with all syndrome data and an error model.
+                </li>
+                <li>
+                  <strong>Correction</strong> applies or tracks an operation
+                  intended to restore the logical state.
+                </li>
+              </ul>
+              <p>
+                Postselection can discard runs with detected errors; that may
+                improve conditional quality while reducing the number of
+                retained samples. It is not the same as correcting every
+                detected run.
+              </p>
+              <p>
+                Every protection step costs physical qubits, ancillas, gates,
+                measurement, reset, classical decoding and time. Those
+                operations are noisy too. Error correction helps only when the
+                code, device and operating regime suppress logical failures more
+                than the added circuitry creates them.
+              </p>
+            </section>
+
+            <section id="misconception">
+              <h2>Common misconception and real relevance</h2>
+              <p>
+                <strong>Misconception:</strong> “Syndrome measurement tells us
+                whether the logical qubit is 0 or 1.” A well-designed stabilizer
+                syndrome reveals membership in an error subspace, not the
+                unknown logical amplitudes. Directly measuring all three data
+                qubits would destroy a general encoded superposition.
+              </p>
+              <p>
+                Repetition codes are educational and can protect one type of
+                error. General-purpose fault-tolerant computing needs codes and
+                operations that handle both X- and Z-like errors, repeated noisy
+                syndrome extraction and decoders that reason across space and
+                time.
+              </p>
+            </section>
+
+            <section id="self-test">
+              <h2>Self-test</h2>
+              <details class="p3-self-test">
+                <summary>
+                  Why is α|000⟩+β|111⟩ not three copies of α|0⟩+β|1⟩?
+                </summary>
+                <p>
+                  Three copies would be a tensor product with eight terms,
+                  including states such as |001⟩ and |110⟩. The encoded state
+                  has two terms and represents one logical degree of freedom
+                  distributed across correlations.
+                </p>
+              </details>
+              <details class="p3-self-test">
+                <summary>
+                  What syndrome does a flip on q2 produce in this lesson’s
+                  ordering?
+                </summary>
+                <p>
+                  <span class="p3-math">b0⊕b1=0</span> and
+                  <span class="p3-math">b1⊕b2=1</span>, so the syndrome is 01.
+                </p>
+              </details>
+            </section>
+
+            <section id="sources" class="p3-sources">
+              <h2>Sources and further learning</h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://www.nature.com/articles/299802a0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Wootters and Zurek (1982) — A single quantum cannot be
+                    cloned</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Learning — error correction and surface-code
+                    context</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.nature.com/articles/s41586-021-03588-y"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Google Quantum AI (2021) — cyclic repetition-code
+                    experiments</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <div class="p3-complete-panel">
+              <h2>Module checkpoint</h2>
+              <p>
+                You are ready when you can explain why an error syndrome is
+                useful without revealing the logical state.
+              </p>
+              <button
+                class="p3-button p3-button-secondary"
+                type="button"
+                data-complete-module="3.2"
+                aria-pressed="false"
+              >
+                Mark module complete
+              </button>
+            </div>
+            <nav class="p3-lesson-nav" aria-label="Lesson navigation">
+              <a href="module-3-1.html"
+                ><span>Previous</span>3.1 Noise and decoherence</a
+              ><a href="module-3-3.html"
+                ><span>Next</span>3.3 Fault-tolerant computing</a
+              >
+            </nav>
+          </article>
+          <aside class="p3-toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#problem">No-cloning</a></li>
+              <li><a href="#repetition">Repetition code</a></li>
+              <li><a href="#experiment">Syndrome lab</a></li>
+              <li><a href="#quantum-code">Bit-flip code</a></li>
+              <li><a href="#phase-code">Phase-flip code</a></li>
+              <li><a href="#detection">Detection vs correction</a></li>
+              <li><a href="#self-test">Self-test</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="p3-footer">
+      <div class="container p3-footer-row">
+        <p>Module 3.2 · Quantum error correction</p>
+        <a href="../phase3-coming-soon.html">Phase 3 overview</a>
+      </div>
+    </footer>
+  </body>
+</html>

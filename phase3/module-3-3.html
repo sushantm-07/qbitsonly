@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Module 3.3 explains physical and logical qubits, stabilizers, code distance, surface-code intuition, logical error rates and resource overhead."
+    />
+    <title>3.3 Fault-Tolerant Quantum Computing | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/phase3.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/phase3-labs.js" defer></script>
+  </head>
+  <body class="p3-page">
+    <a class="p3-skip-link" href="#lesson">Skip to lesson</a>
+    <header class="p3-header">
+      <div class="container p3-header-row">
+        <a class="p3-brand" href="../index.html" aria-label="QbitsOnly home"
+          ><span class="p3-brand-mark" aria-hidden="true">|ψ⟩</span
+          ><span>QbitsOnly</span></a
+        ><button
+          class="p3-nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="phase3-site-nav"
+        >
+          Menu
+        </button>
+        <nav
+          class="p3-site-nav"
+          id="phase3-site-nav"
+          data-phase3-nav
+          aria-label="Primary navigation"
+        >
+          <a href="../index.html">Home</a
+          ><a href="../index.html#lessons">Learning path</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../phase3-coming-soon.html">Phase 3</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="p3-module-strip" aria-label="Phase 3 modules">
+      <div class="container">
+        <ol class="p3-module-list">
+          <li><a href="module-3-0.html">3.0 Hardware</a></li>
+          <li><a href="module-3-1.html">3.1 Noise</a></li>
+          <li><a href="module-3-2.html">3.2 QEC</a></li>
+          <li>
+            <a href="module-3-3.html" aria-current="page"
+              >3.3 Fault tolerance</a
+            >
+          </li>
+          <li><a href="module-3-4.html">3.4 VQE</a></li>
+          <li><a href="module-3-5.html">3.5 QAOA</a></li>
+          <li><a href="module-3-6.html">3.6 QML</a></li>
+          <li><a href="module-3-7.html">3.7 Engineering</a></li>
+          <li><a href="capstone.html">Capstone</a></li>
+        </ol>
+      </div>
+    </nav>
+    <main id="lesson">
+      <header class="p3-module-hero">
+        <div class="container">
+          <p class="p3-module-label">
+            Module 3.3 · Reliable computation from unreliable parts
+          </p>
+          <h1>Fault-Tolerant Quantum Computing</h1>
+          <p class="p3-lede">
+            Error correction protects stored information. Fault tolerance asks
+            for an entire computation—preparation, gates, measurements and
+            repeated checks—whose individual faults do not spread into an
+            uncorrectable logical failure.
+          </p>
+        </div>
+      </header>
+      <div class="p3-section">
+        <div class="container p3-content-layout">
+          <article class="p3-content">
+            <section id="physical-logical">
+              <h2>Physical qubits versus logical qubits</h2>
+              <p>
+                A <strong>physical qubit</strong> is an individual controllable
+                quantum degree of freedom. A <strong>logical qubit</strong> is
+                information encoded in a code space across multiple physical
+                systems. The code also needs check measurements, repeated
+                rounds, classical decoding and operations that preserve
+                protection.
+              </p>
+              <p>
+                Therefore no universal statement such as “one logical qubit
+                always needs N physical qubits” is scientifically sound. The
+                required resources depend on the code family, physical error
+                model and rate, connectivity, operation set, decoder, target
+                logical failure probability, algorithm size and architecture.
+              </p>
+              <div class="p3-callout p3-callout-warning">
+                <strong>Resource claims need a denominator and target.</strong>
+                Ask: physical qubits for what logical operation, at what error
+                rate, for how many cycles, with which factories, routing and
+                confidence?
+              </div>
+            </section>
+
+            <section id="stabilizers">
+              <h2>Stabilizers and repeated syndrome extraction</h2>
+              <p>
+                A stabilizer code defines a code space as the simultaneous
+                eigenspace of commuting check operators. Measuring a stabilizer
+                yields syndrome information while preserving the encoded logical
+                state. Because check measurements can themselves fail, practical
+                schemes repeat them and decode patterns across both space and
+                time.
+              </p>
+              <p>
+                A decoder finds a likely error configuration consistent with
+                detection events. It may update a
+                <strong>Pauli frame</strong> in software instead of immediately
+                applying a physical correction. The quality and latency of
+                classical decoding are part of the computer.
+              </p>
+            </section>
+
+            <section id="distance">
+              <h2>Code distance is a protection parameter</h2>
+              <p>
+                The <strong>distance</strong> <span class="p3-math">d</span> is
+                the minimum weight of a physical operator that acts as a
+                non-trivial logical operation while escaping detection. Under
+                standard assumptions, a distance-d code can detect up to
+                <span class="p3-math">d−1</span> errors or correct up to
+                <span class="p3-math">⌊(d−1)/2⌋</span>.
+              </p>
+              <p>
+                Increasing distance adds qubits and checks. Below an appropriate
+                threshold and with a suitable noise model, the logical error
+                rate can decrease rapidly with distance. Above threshold, adding
+                code resources may make performance worse rather than better.
+              </p>
+            </section>
+
+            <section id="surface">
+              <h2>Surface-code intuition</h2>
+              <p>
+                A surface code places local checks on a two-dimensional layout.
+                Data qubits carry the encoded degrees of freedom; nearby measure
+                qubits repeatedly extract X- and Z-type parity information.
+                Strings of physical errors create syndrome endpoints, and a
+                decoder tries to connect those events with a likely correction
+                class.
+              </p>
+              <p>
+                Logical information is associated with global structure across
+                the patch, so a local error is usually detectable. But
+                correlated faults, leakage, boundaries and imperfect
+                measurements complicate this picture. “Topological” does not
+                mean immune to noise.
+              </p>
+            </section>
+
+            <section id="experiment">
+              <h2>Explore assumptions, not a universal ratio</h2>
+              <p>
+                <strong>Predict:</strong> In a toy below-threshold scaling law,
+                which matters more over a long algorithm: the per-cycle logical
+                error or the number of opportunities for failure?
+              </p>
+              <div class="p3-lab" data-lab="fault-tolerance">
+                <div class="p3-lab-header">
+                  <div>
+                    <h3>Illustrative surface-code resource explorer</h3>
+                    <p>
+                      Make every assumption visible, then inspect how strongly
+                      the result depends on it.
+                    </p>
+                  </div>
+                  <span class="p3-lab-badge">Not an engineering estimate</span>
+                </div>
+                <div class="p3-controls">
+                  <div class="p3-control">
+                    <label for="ft-distance">Odd code distance</label
+                    ><input
+                      id="ft-distance"
+                      data-field="distance"
+                      type="number"
+                      min="3"
+                      max="31"
+                      step="2"
+                      value="7"
+                    />
+                    <p class="p3-control-hint">Odd whole number, 3–31</p>
+                  </div>
+                  <div class="p3-control">
+                    <label for="ft-logical">Logical patches</label
+                    ><input
+                      id="ft-logical"
+                      data-field="logical"
+                      type="number"
+                      min="1"
+                      max="1000"
+                      step="1"
+                      value="10"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="ft-cycles">Error-correction cycles</label
+                    ><input
+                      id="ft-cycles"
+                      data-field="cycles"
+                      type="number"
+                      min="1"
+                      max="1000000"
+                      step="1"
+                      value="1000"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="ft-physical">Assumed physical error (%)</label
+                    ><input
+                      id="ft-physical"
+                      data-field="physical"
+                      type="number"
+                      min="0.001"
+                      max="10"
+                      step="0.001"
+                      value="0.1"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="ft-threshold">Assumed threshold (%)</label
+                    ><input
+                      id="ft-threshold"
+                      data-field="threshold"
+                      type="number"
+                      min="0.001"
+                      max="10"
+                      step="0.001"
+                      value="1"
+                    />
+                    <p class="p3-control-hint">
+                      A scenario input, not a universal constant.
+                    </p>
+                  </div>
+                  <div class="p3-control">
+                    <label for="ft-prefactor">Toy scaling prefactor</label
+                    ><input
+                      id="ft-prefactor"
+                      data-field="prefactor"
+                      type="number"
+                      min="0.000001"
+                      max="1"
+                      step="0.001"
+                      value="0.1"
+                    />
+                  </div>
+                </div>
+                <div class="p3-lab-actions">
+                  <button class="p3-button" type="button" data-action="run">
+                    Evaluate this scenario
+                  </button>
+                </div>
+                <div
+                  class="p3-output"
+                  data-role="output"
+                  tabindex="-1"
+                  aria-live="polite"
+                ></div>
+                <noscript class="p3-noscript"
+                  >Enable JavaScript to run this local experiment.</noscript
+                >
+              </div>
+              <p>
+                <strong>Explain:</strong> the displayed patch-site count uses
+                the explicit teaching geometry
+                <span class="p3-math">d²</span> data plus
+                <span class="p3-math">d²−1</span> check sites. The toy logical
+                rate uses <span class="p3-math">A(p/pth)^((d+1)/2)</span> below
+                the chosen threshold. Its cumulative failure calculation assumes
+                independent opportunities with the same logical error rate;
+                correlations or changing rates invalidate that shortcut. Neither
+                formula includes the full machine.
+              </p>
+              <p>
+                <strong>Challenge:</strong> double the distance, then multiply
+                cycles by 1,000. List at least four omitted resources before
+                interpreting the total.
+              </p>
+            </section>
+
+            <section id="operations">
+              <h2>Fault-tolerant operations</h2>
+              <p>
+                A fault-tolerant gadget limits how a small number of faults
+                propagate. Different codes support different operations
+                naturally. Architectures may use transversal gates, code
+                deformation or lattice surgery, state injection and distilled
+                resource states. A universal logical gate set can make some
+                operations much more expensive than others.
+              </p>
+              <p>
+                Preparation and measurement must also be fault tolerant.
+                Verification, repeated checks and classical feed-forward all
+                consume time and hardware. An algorithm-level resource estimate
+                therefore separates logical qubit count, logical depth, gate
+                types, error budgets and factories rather than multiplying by
+                one universal conversion factor.
+              </p>
+            </section>
+
+            <section id="evidence">
+              <h2>Logical error rates are measured, not assumed</h2>
+              <p>
+                Experiments have demonstrated regimes where increasing
+                surface-code distance suppresses logical memory errors. That is
+                an important engineering result, not proof that every required
+                logical operation or large algorithm is already practical.
+                Memory, gates, state preparation and measurement can have
+                different failure mechanisms.
+              </p>
+              <div class="p3-callout p3-callout-research">
+                <strong>Active research:</strong> codes, decoders, leakage
+                removal, biased-noise designs, hardware-native operations and
+                modular architectures are all evolving. Resource estimates
+                should state a date, model and uncertainty.
+              </div>
+            </section>
+
+            <section id="self-test">
+              <h2>Self-test</h2>
+              <details class="p3-self-test">
+                <summary>
+                  Can distance alone determine the logical error rate?
+                </summary>
+                <p>
+                  No. Distance sets a code property, but the logical rate also
+                  depends on physical error strengths and correlations, syndrome
+                  circuit, decoder, operation and boundary conditions.
+                </p>
+              </details>
+              <details class="p3-self-test">
+                <summary>
+                  Why can a logical patch require more than its data qubits?
+                </summary>
+                <p>
+                  It needs syndrome/check qubits, repeated measurement and
+                  reset, control and routing. A full computer may also need
+                  ancillas, spare capacity and resource-state factories.
+                </p>
+              </details>
+            </section>
+
+            <section id="sources" class="p3-sources">
+              <h2>Sources and further learning</h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/fault-tolerant-quantum-computing/approach-to-fault-tolerance"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Learning — approach to fault tolerance</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Learning — surface-code costs and error
+                    correction</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.nature.com/articles/s41586-022-05434-1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Google Quantum AI (2023) — suppressing errors by scaling a
+                    surface-code logical qubit</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.nature.com/articles/s41586-024-08449-y"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Google Quantum AI (2025) — error correction below the
+                    surface-code threshold</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <div class="p3-complete-panel">
+              <h2>Module checkpoint</h2>
+              <p>
+                You are ready when you can explain why a physical-to-logical
+                qubit ratio without assumptions is not meaningful.
+              </p>
+              <button
+                class="p3-button p3-button-secondary"
+                type="button"
+                data-complete-module="3.3"
+                aria-pressed="false"
+              >
+                Mark module complete
+              </button>
+            </div>
+            <nav class="p3-lesson-nav" aria-label="Lesson navigation">
+              <a href="module-3-2.html"
+                ><span>Previous</span>3.2 Error correction</a
+              ><a href="module-3-4.html"><span>Next</span>3.4 VQE</a>
+            </nav>
+          </article>
+          <aside class="p3-toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#physical-logical">Physical vs logical</a></li>
+              <li><a href="#stabilizers">Stabilizers</a></li>
+              <li><a href="#distance">Code distance</a></li>
+              <li><a href="#surface">Surface code</a></li>
+              <li><a href="#experiment">Resource explorer</a></li>
+              <li><a href="#operations">Logical operations</a></li>
+              <li><a href="#evidence">Evidence</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="p3-footer">
+      <div class="container p3-footer-row">
+        <p>Module 3.3 · Fault-tolerant quantum computing</p>
+        <a href="../phase3-coming-soon.html">Phase 3 overview</a>
+      </div>
+    </footer>
+  </body>
+</html>

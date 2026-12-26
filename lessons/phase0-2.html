@@ -1,398 +1,277 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Why a qubit is NOT just a faster bit. Understanding what quantum computers are actually good at." />
-  <title>Phase 0.2: Why a Qubit ≠ Faster Bit | QbitsOnly</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-</head>
-<body>
-  <header>
-        <nav class="container">
-            <a href="../index.html" style="text-decoration: none; color: inherit;">
-                <h1 class="logo">QbitsOnly</h1>
-            </a>
-            <ul class="nav-links">
-                <li><a href="../index.html#lessons">Roadmap</a></li>
-                <li><a href="../glossary.html">Glossary</a></li>
-                <li><a href="../getting-started.html">Get Started</a></li>
-                <li><a href="../quantum-nature.html">Nature</a></li>
-                <li><a href="../index.html#about">About</a></li>
-            </ul>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Learn why a qubit is not a faster classical bit and when quantum algorithms can offer a real advantage."
+    />
+    <title>Phase 0.2: A Qubit Is Not a Faster Bit | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/lesson-labs.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/lesson-labs.js" defer></script>
+  </head>
+  <body data-analytics-id="G-7J31XJJQLF">
+    <a class="skip-link" href="#main-content">Skip to lesson</a>
+    <header class="lesson-site-header">
+      <div class="container">
+        <a class="lesson-brand" href="../index.html">QbitsOnly</a
+        ><button
+          class="mobile-menu-toggle lesson-menu-button"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="lesson-nav"
+        >
+          <span class="lesson-menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav id="lesson-nav" class="lesson-site-nav" aria-label="Primary">
+          <a href="../index.html#lessons">Roadmap</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../quantum-nature.html">Nature</a
+          ><a href="../index.html#about">About</a>
         </nav>
+      </div>
     </header>
-
-    <main class="lesson-content">
-        <div class="container">
-            <div class="lesson-header">
-                <span class="phase-label">Phase 0.2</span>
-                <h1>Why a Qubit ≠ Faster Bit</h1>
-                <p class="subtitle">The fundamental difference (and why quantum computers suck at arithmetic)</p>
+    <main id="main-content" class="lesson-shell">
+      <div class="container">
+        <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>Phase 0</span
+          ><span aria-current="page">Qubit ≠ faster bit</span>
+        </nav>
+        <header class="lesson-hero">
+          <span class="phase-pill">Phase 0 · Lesson 2</span>
+          <h1>A qubit is not a faster bit</h1>
+          <p>
+            Quantum computers gain their power from carefully controlled
+            transformations and interference—not from a qubit switching faster
+            or exposing every branch at measurement.
+          </p>
+          <ol class="phase-progress" aria-label="Course phases">
+            <li aria-current="step" data-short="Models">
+              Phase 0 · Mental models
+            </li>
+            <li data-short="Gates">Phase 1 · Qubits and gates</li>
+            <li data-short="Algorithms">Phase 2 · Algorithms</li>
+            <li data-short="Reality">Phase 3 · Real devices</li>
+          </ol>
+        </header>
+        <article class="lesson-article">
+          <section class="lesson-section" aria-labelledby="problem-heading">
+            <h2 id="problem-heading">
+              Why “tries every answer at once” is incomplete
+            </h2>
+            <p>
+              An <em>n</em>-qubit pure state is described using 2<sup>n</sup>
+              complex amplitudes. A circuit transforms all of those amplitudes
+              linearly. But a measurement returns only an <em>n</em>-bit
+              outcome—not the complete amplitude list.
+            </p>
+            <p>
+              A useful algorithm must arrange interference so that useful
+              outcomes become likely and unwanted outcomes become unlikely.
+              Without that structure, a large state space is not automatically
+              useful.
+            </p>
+            <div class="misconception">
+              <strong>Myth:</strong> “A quantum computer checks every answer
+              simultaneously and reads out the correct one.”
+              <strong>Reality:</strong> amplitudes evolve together, but
+              measurement samples one outcome. The algorithm’s design is what
+              concentrates useful probability.
             </div>
+          </section>
 
-      <section class="content-section">
-      <div class="info-box" style="background: rgba(255, 71, 87, 0.1); border-left-color: var(--accent);">
-        <h4>🚨 Common Misconception</h4>
-        <p style="font-size: 1.125rem; font-weight: 600; margin-bottom: 12px;">
-          "Quantum computers are just really fast classical computers!"
-        </p>
-        <p>
-          <strong>WRONG.</strong> This is like saying a submarine is just a really fast car. 
-          They solve fundamentally different types of problems.
-        </p>
-      </div>
-
-      <h2>The Big Confusion</h2>
-      <p>
-        When people hear "quantum computer," they usually imagine:
-      </p>
-      <ul style="color: var(--text-secondary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li>"A computer that can do calculations really, really fast"</li>
-        <li>"Like my laptop, but 1000x faster"</li>
-        <li>"It can crack my password instantly"</li>
-        <li>"It can render movies in seconds"</li>
-      </ul>
-
-      <p style="font-size: 1.25rem; color: var(--accent); font-weight: 600; margin: 24px 0;">
-        ❌ All of these are WRONG.
-      </p>
-
-      <h2>The Truth: Quantum Computers Are Terrible at Normal Computing</h2>
-
-      <div style="background: var(--bg-card); padding: 32px; border-radius: 12px; margin: 32px 0; border-left: 4px solid var(--accent);">
-        <h3 style="margin-top: 0; color: var(--accent);">Example: Adding Two Numbers</h3>
-        <p style="margin-bottom: 16px;"><strong>Task:</strong> Calculate 1,234 + 5,678</p>
-        
-        <p style="margin-bottom: 8px;"><strong style="color: var(--primary);">Your laptop:</strong></p>
-        <ul style="margin-left: 24px; margin-bottom: 16px; color: var(--text-secondary);">
-          <li>Time: ~0.0000001 seconds</li>
-          <li>Answer: 6,912</li>
-          <li>Correct: ✅ Always</li>
-        </ul>
-
-        <p style="margin-bottom: 8px;"><strong style="color: var(--accent);">IBM's quantum computer:</strong></p>
-        <ul style="margin-left: 24px; color: var(--text-secondary);">
-          <li>Time: ~5 seconds (plus queue wait)</li>
-          <li>Answer: 6,912... maybe 6,911... or 6,913... 🤷</li>
-          <li>Correct: ❌ Only about 95% of the time (due to noise)</li>
-        </ul>
-
-        <p style="margin-top: 24px; font-size: 1.125rem; color: var(--primary);">
-          <strong>For simple arithmetic, your laptop wins. Every time.</strong>
-        </p>
-      </div>
-
-      <div class="info-box">
-        <h4>✅ You're Correct!</h4>
-        <p>
-          Yes, classical computers are MUCH better at simple, deterministic tasks like:
-        </p>
-        <ul style="margin-left: 20px; margin-top: 12px;">
-          <li>Adding numbers</li>
-          <li>Sorting lists</li>
-          <li>Playing videos</li>
-          <li>Running spreadsheets</li>
-          <li>Most everyday computing</li>
-        </ul>
-        <p style="margin-top: 12px;">
-          <strong>Your understanding is correct.</strong> Quantum computers are NOT general-purpose machines.
-        </p>
-      </div>
-
-      <h2>So... What ARE Quantum Computers Good For?</h2>
-
-      <p>
-        Quantum computers excel at a very specific type of problem:
-      </p>
-
-      <div style="background: var(--bg-tertiary); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <p style="font-size: 1.125rem; color: var(--primary); font-weight: 600; margin-bottom: 12px;">
-          Problems where you need to explore MANY possibilities simultaneously.
-        </p>
-      </div>
-
-      <h3>Real-World Example 1: Finding Your Keys 🔑</h3>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <p style="margin-bottom: 16px;"><strong>Problem:</strong> You lost your keys somewhere in your house (100 rooms).</p>
-
-        <p style="margin-bottom: 8px;"><strong style="color: var(--text-secondary);">Classical approach:</strong></p>
-        <ul style="margin-left: 24px; margin-bottom: 16px; color: var(--text-secondary);">
-          <li>Check room 1... not here</li>
-          <li>Check room 2... not here</li>
-          <li>Check room 3... not here</li>
-          <li>...</li>
-          <li>Average: Check 50 rooms before you find them</li>
-        </ul>
-
-        <p style="margin-bottom: 8px;"><strong style="color: var(--primary);">Quantum approach (conceptually):</strong></p>
-        <ul style="margin-left: 24px; color: var(--primary);">
-          <li>Create a superposition of "checking all 100 rooms at once"</li>
-          <li>Use quantum interference to amplify the correct answer</li>
-          <li>Average: Check only ~10 rooms (Grover's algorithm)</li>
-        </ul>
-
-        <p style="margin-top: 16px; color: var(--text-muted); font-size: 0.875rem;">
-          Note: This is a conceptual analogy. Real quantum search is more complex, but the principle holds.
-        </p>
-      </div>
-
-      <h3>Real-World Example 2: Password Cracking 🔐</h3>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <p style="margin-bottom: 16px;"><strong>Problem:</strong> Try all possible 8-character passwords (218 trillion combinations)</p>
-
-        <p style="margin-bottom: 8px;"><strong style="color: var(--text-secondary);">Classical computer:</strong></p>
-        <ul style="margin-left: 24px; margin-bottom: 16px; color: var(--text-secondary);">
-          <li>Try: "aaaaaaaa" ❌</li>
-          <li>Try: "aaaaaaab" ❌</li>
-          <li>Try: "aaaaaaac" ❌</li>
-          <li>...</li>
-          <li>Time: Years (on average)</li>
-        </ul>
-
-        <p style="margin-bottom: 8px;"><strong style="color: var(--primary);">Quantum computer (with Grover's algorithm):</strong></p>
-        <ul style="margin-left: 24px; color: var(--primary);">
-          <li>Test all passwords "simultaneously" via superposition</li>
-          <li>Use interference to find the correct one</li>
-          <li>Time: Minutes to hours (quadratic speedup)</li>
-        </ul>
-      </div>
-
-      <h2>Why Quantum = Different, Not Faster</h2>
-
-      <div style="overflow-x: auto; margin: 32px 0;">
-        <table style="width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 8px; overflow: hidden;">
-          <thead>
-            <tr style="background: var(--bg-tertiary);">
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">Task Type</th>
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">Classical Computer</th>
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">Quantum Computer</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary);">Simple Arithmetic</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">✅ Excellent</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">❌ Terrible</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary);">Sorting Data</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">✅ Excellent</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">❌ Worse</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary);">Playing Videos</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">✅ Excellent</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">❌ Impossible</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary);">Searching Unsorted Database</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">⚠️ Slow (N steps)</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">✅ Faster (√N steps)</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary);">Factoring Large Numbers</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">❌ Essentially impossible</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">✅ Feasible (Shor's algorithm)</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary);">Simulating Molecules</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">❌ Exponentially hard</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">✅ Natural fit</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; color: var(--primary);">Optimization Problems</td>
-              <td style="padding: 16px; color: var(--text-secondary);">⚠️ Slow for complex cases</td>
-              <td style="padding: 16px; color: var(--text-secondary);">✅ Potentially much faster</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2>What Makes Quantum Computing "Faster"?</h2>
-
-      <p>
-        It's not that quantum computers execute instructions faster. It's that they can:
-      </p>
-
-      <h3>1. Explore Multiple Paths Simultaneously</h3>
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <p><strong>Think of a maze:</strong></p>
-        <ul style="margin-left: 24px; margin-top: 12px; color: var(--text-secondary);">
-          <li><strong>Classical:</strong> Try one path at a time. If wrong, backtrack and try another.</li>
-          <li><strong>Quantum:</strong> Superposition lets you explore ALL paths at once, then collapse to the correct answer.</li>
-        </ul>
-      </div>
-
-      <h3>2. Use Interference to Amplify Correct Answers</h3>
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <p>Quantum algorithms are designed so that:</p>
-        <ul style="margin-left: 24px; margin-top: 12px; color: var(--text-secondary);">
-          <li><strong>Wrong answers:</strong> Cancel out (destructive interference)</li>
-          <li><strong>Right answers:</strong> Reinforce (constructive interference)</li>
-        </ul>
-        <p style="margin-top: 12px;">This is why quantum computers can find needles in haystacks faster than classical ones.</p>
-      </div>
-
-      <h3>3. Exploit Entanglement for Correlations</h3>
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <p>Entangled qubits can represent correlations that would require exponentially more classical bits.</p>
-        <p style="margin-top: 12px;"><strong>Example:</strong></p>
-        <ul style="margin-left: 24px; margin-top: 8px; color: var(--text-secondary);">
-          <li>300 entangled qubits can represent more states than there are atoms in the universe</li>
-          <li>Classical computer would need 2<sup>300</sup> bits to track the same information</li>
-        </ul>
-      </div>
-
-      <h2>The Layman's Analogy</h2>
-
-      <div style="background: var(--bg-tertiary); padding: 32px; border-radius: 12px; margin: 32px 0;">
-        <h3 style="margin-top: 0;">Classical Computer = Single Worker</h3>
-        <p style="color: var(--text-secondary);">
-          Imagine you need to find a specific book in a library with 1,000,000 books.
-          A single worker checks one book at a time.
-        </p>
-
-        <h3 style="margin-top: 32px;">Parallel Classical Computer = Many Workers</h3>
-        <p style="color: var(--text-secondary);">
-          You hire 1,000 workers. Each checks 1,000 books. Much faster, but you need 1,000 workers 
-          (expensive and physical).
-        </p>
-
-        <h3 style="margin-top: 32px; color: var(--primary);">Quantum Computer = Supernatural Detective</h3>
-        <p style="color: var(--text-secondary);">
-          Instead of physically checking books, the quantum detective uses a "magic spell" (superposition) 
-          that lets them simultaneously sense all books, then uses interference to narrow down to the right one 
-          much faster than checking linearly—but the spell ONLY works for specific types of searches.
-        </p>
-        <p style="color: var(--text-muted); margin-top: 16px; font-size: 0.875rem;">
-          If you ask them to just "add 2+2," they're confused and slow. They're built for a different kind of task.
-        </p>
-      </div>
-
-      <h2>Why NOT General Purpose?</h2>
-
-      <div class="info-box" style="background: rgba(255, 71, 87, 0.1); border-left-color: var(--accent);">
-        <h4>🎯 The Limitations</h4>
-        <ul style="margin-left: 20px; margin-top: 12px;">
-          <li><strong>Measurement destroys superposition:</strong> You can only "peek" once</li>
-          <li><strong>Noise and errors:</strong> Current quantum computers are very noisy</li>
-          <li><strong>Limited qubit count:</strong> Today's quantum computers have ~100-1000 qubits</li>
-          <li><strong>Cooling requirements:</strong> Must operate at near absolute zero</li>
-          <li><strong>Algorithm design:</strong> Must carefully design interference patterns</li>
-        </ul>
-      </div>
-
-      <h2>The Practical Reality Today</h2>
-
-      <p>
-        In 2025, here's what quantum computers can and can't do:
-      </p>
-
-      <h3 style="color: var(--primary);">✅ What They CAN Do:</h3>
-      <ul style="color: var(--text-secondary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li>Simulate small quantum systems (chemistry, materials)</li>
-        <li>Demonstrate quantum advantage on specific toy problems</li>
-        <li>Provide research insights into quantum behavior</li>
-        <li>Run small instances of quantum algorithms</li>
-      </ul>
-
-      <h3 style="color: var(--accent);">❌ What They CAN'T Do (Yet):</h3>
-      <ul style="color: var(--text-secondary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li>Replace your laptop</li>
-        <li>Run Excel or Photoshop</li>
-        <li>Browse the web</li>
-        <li>Break all encryption (need more qubits + error correction)</li>
-        <li>Solve all problems faster</li>
-      </ul>
-
-      <h2>The Future: Hybrid Computing</h2>
-
-      <p>
-        The real future is <strong>not</strong> replacing classical computers. It's:
-      </p>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <p style="font-size: 1.125rem; font-weight: 600; margin-bottom: 16px; color: var(--primary);">
-          Classical + Quantum = Hybrid Systems
-        </p>
-        <ul style="margin-left: 24px; color: var(--text-secondary);">
-          <li>Your laptop handles normal computing (UI, data processing, etc.)</li>
-          <li>When you hit a quantum-suitable problem (optimization, simulation, search), send it to a quantum processor</li>
-          <li>Quantum processor returns the answer</li>
-          <li>Laptop continues with classical tasks</li>
-        </ul>
-      </div>
-
-      <div class="info-box">
-        <h4>🎯 Key Takeaways</h4>
-        <ul style="margin-left: 20px; margin-top: 12px;">
-          <li>A qubit is NOT a faster bit—it's a fundamentally different computational unit</li>
-          <li>Quantum computers are TERRIBLE at simple arithmetic and deterministic tasks</li>
-          <li>They excel at exploring MANY possibilities simultaneously</li>
-          <li>Quantum advantage comes from superposition + interference, not raw speed</li>
-          <li>Most everyday computing will ALWAYS be classical</li>
-          <li>The future is hybrid: classical + quantum working together</li>
-        </ul>
-      </div>
-
-      <h2>The Bottom Line</h2>
-
-      <div style="background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(168, 85, 247, 0.1)); border: 2px solid var(--primary); padding: 32px; border-radius: 12px; margin: 32px 0;">
-        <p style="font-size: 1.25rem; font-weight: 600; margin-bottom: 16px;">
-          Quantum computers don't make bits faster.
-        </p>
-        <p style="font-size: 1.125rem; color: var(--text-secondary);">
-          They use superposition and interference to solve specific types of problems in ways 
-          that classical computers fundamentally cannot match—but only for those specific problems.
-        </p>
-        <p style="font-size: 1rem; color: var(--text-muted); margin-top: 16px;">
-          For everything else? Your laptop wins.
-        </p>
-      </div>
-
-      <div class="lesson-nav">
-        <a href="phase0-1.html" class="lesson-nav-btn">
-          <span>←</span>
-          <span>Previous: Destroy Your Assumptions</span>
-        </a>
-        <a href="phase0-3.html" class="lesson-nav-btn">
-          <span>Next: Measurement Creates Reality</span>
-          <span>→</span>
-        </a>
-      </div>
-      </section>
-
-            <!-- Navigation -->
-            <div class="lesson-nav">
-                <a href="phase0-1.html" class="nav-button prev">← Previous: Destroy Your Assumptions</a>
-                <a href="../index.html" class="nav-button">Back to Roadmap</a>
-                <a href="phase0-3.html" class="nav-button next">Next: Measurement Creates Reality →</a>
+          <section class="lesson-section" aria-labelledby="comparison-heading">
+            <h2 id="comparison-heading">
+              Different resources, different strengths
+            </h2>
+            <div class="compare-grid">
+              <div class="compare-card">
+                <h3>Classical bit</h3>
+                <p>
+                  Stores 0 or 1. Mature hardware is fast, reliable, inexpensive
+                  and ideal for most computation.
+                </p>
+              </div>
+              <div class="compare-card">
+                <h3>Qubit</h3>
+                <p>
+                  Stores a controllable quantum state. It is fragile, cannot be
+                  copied arbitrarily and yields limited information when
+                  measured.
+                </p>
+              </div>
             </div>
-        </div>
+            <p>
+              Quantum gates are not inherently faster than classical gates.
+              Current processors often have slower operations, noise,
+              connectivity limits and large calibration overhead. A speedup is a
+              property of an
+              <strong>algorithm for a specified problem and cost model</strong>,
+              not a property of every qubit.
+            </p>
+          </section>
+
+          <section class="lesson-section" aria-labelledby="advantage-heading">
+            <h2 id="advantage-heading">Three claims that must stay separate</h2>
+            <div class="evidence-grid">
+              <div class="evidence-card">
+                <span class="evidence-label theory">Theory</span>
+                <h3>Complexity advantage</h3>
+                <p>
+                  A proven query or runtime improvement under a mathematical
+                  model. Grover gives a quadratic query improvement; Shor gives
+                  polynomial-time factoring.
+                </p>
+              </div>
+              <div class="evidence-card">
+                <span class="evidence-label established">Experiment</span>
+                <h3>Demonstrated result</h3>
+                <p>
+                  A processor performed a defined task and its output was
+                  checked. Small demonstrations can validate control without
+                  being useful at commercial scale.
+                </p>
+              </div>
+              <div class="evidence-card">
+                <span class="evidence-label research">Engineering</span>
+                <h3>Practical advantage</h3>
+                <p>
+                  The complete quantum workflow beats the best relevant
+                  classical method on a useful task, including input, error
+                  management and output costs.
+                </p>
+              </div>
+              <div class="evidence-card">
+                <span class="evidence-label research">Research limit</span>
+                <h3>Fault tolerance</h3>
+                <p>
+                  Large, reliable algorithms need logical qubits protected by
+                  error correction. The overhead depends on hardware, code and
+                  accuracy target.
+                </p>
+              </div>
+            </div>
+            <div class="limit-note">
+              <strong>Cryptography reality:</strong> Shor’s algorithm threatens
+              RSA and elliptic-curve cryptography in principle, but today’s
+              publicly known machines cannot run the fault-tolerant, large-scale
+              computation required to break widely deployed keys.
+            </div>
+          </section>
+
+          <section class="lesson-section" aria-labelledby="cycle-heading">
+            <h2 id="cycle-heading">
+              Predict → Experiment → Explain → Challenge
+            </h2>
+            <div class="learning-cycle">
+              <div class="cycle-step">
+                <strong>Predict</strong
+                ><span
+                  >Does doubling qubit count double the readable output?</span
+                >
+              </div>
+              <div class="cycle-step">
+                <strong>Experiment</strong
+                ><span
+                  >Prepare three qubits in equal superposition, then
+                  measure.</span
+                >
+              </div>
+              <div class="cycle-step">
+                <strong>Explain</strong
+                ><span
+                  >There are eight amplitudes, yet each shot returns one 3-bit
+                  string.</span
+                >
+              </div>
+              <div class="cycle-step">
+                <strong>Challenge</strong
+                ><span
+                  >Design interference that favors one property rather than one
+                  hidden answer.</span
+                >
+              </div>
+            </div>
+            <p>
+              Open the <a href="../quirk.html">circuit playground</a>, place H
+              gates on three |0⟩ qubits, and measure repeatedly. You will sample
+              the eight strings; one shot never reveals all eight amplitudes.
+            </p>
+          </section>
+
+          <section
+            class="lesson-checkpoint"
+            data-quiz
+            data-answer="algorithm"
+            data-correct="A useful speedup comes from an algorithm that shapes amplitudes so measurement reveals a useful property with fewer resources."
+            data-incorrect="More states in the mathematical description do not by themselves provide readable answers or practical speedup."
+          >
+            <h2>Challenge</h2>
+            <p>
+              What turns a large quantum state space into a computational
+              advantage?
+            </p>
+            <div class="quiz-options">
+              <label
+                ><input type="radio" name="p02-check" value="qubits" /> Merely
+                adding more physical qubits</label
+              ><label
+                ><input type="radio" name="p02-check" value="clock" /> A faster
+                processor clock</label
+              ><label
+                ><input type="radio" name="p02-check" value="algorithm" />
+                Problem structure plus interference in a suitable
+                algorithm</label
+              >
+            </div>
+            <button class="lab-button" type="button" data-action="check">
+              Check answer
+            </button>
+            <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+          </section>
+
+          <section class="source-section" aria-labelledby="sources-heading">
+            <h2 id="sources-heading">Sources and further learning</h2>
+            <ol>
+              <li>
+                <a
+                  href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/quantum-algorithms"
+                  >IBM Quantum Learning: Quantum algorithms</a
+                >
+              </li>
+              <li>
+                <a href="https://doi.org/10.1145/237814.237866"
+                  >Grover, “A fast quantum mechanical algorithm for database
+                  search”</a
+                >
+              </li>
+              <li>
+                <a href="https://doi.org/10.1137/S0097539795293172"
+                  >Shor, “Polynomial-Time Algorithms for Prime Factorization and
+                  Discrete Logarithms on a Quantum Computer”</a
+                >
+              </li>
+            </ol>
+          </section>
+        </article>
+        <nav class="lesson-pagination" aria-label="Lesson navigation">
+          <a href="phase0-1.html">← Superposition or mixture</a
+          ><a class="roadmap-link" href="../index.html#lessons"
+            >Course roadmap</a
+          ><a class="next-link" href="phase0-3.html"
+            >Next: Measurement and probability →</a
+          >
+        </nav>
+      </div>
     </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 QbitsOnly. MIT License. Built with HTML/CSS/JS.</p>
-            <p>Analytics: Google Analytics enabled</p>
-        </div>
+    <footer class="lesson-site-footer">
+      <p>QbitsOnly · Learn by predicting, experimenting and explaining.</p>
     </footer>
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7J31XJJQLF"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-7J31XJJQLF');
-    </script>
-</body>
+  </body>
 </html>
-

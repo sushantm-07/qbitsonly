@@ -1,382 +1,241 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="How measurement creates reality in quantum mechanics. Understanding the observer effect and wave function collapse." />
-  <title>Phase 0.3: Measurement Creates Reality | QbitsOnly</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-</head>
-<body>
-  <header>
-        <nav class="container">
-            <a href="../index.html" style="text-decoration: none; color: inherit;">
-                <h1 class="logo">QbitsOnly</h1>
-            </a>
-            <ul class="nav-links">
-                <li><a href="../index.html#lessons">Roadmap</a></li>
-                <li><a href="../glossary.html">Glossary</a></li>
-                <li><a href="../getting-started.html">Get Started</a></li>
-                <li><a href="../quantum-nature.html">Nature</a></li>
-                <li><a href="../index.html#about">About</a></li>
-            </ul>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Understand quantum measurement as a physical interaction, the Born rule, basis choice and the limits of interpretation-neutral claims."
+    />
+    <title>Phase 0.3: Measurement and Probability | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/lesson-labs.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/lesson-labs.js" defer></script>
+  </head>
+  <body data-analytics-id="G-7J31XJJQLF">
+    <a class="skip-link" href="#main-content">Skip to lesson</a>
+    <header class="lesson-site-header">
+      <div class="container">
+        <a class="lesson-brand" href="../index.html">QbitsOnly</a
+        ><button
+          class="mobile-menu-toggle lesson-menu-button"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="lesson-nav"
+        >
+          <span class="lesson-menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav id="lesson-nav" class="lesson-site-nav" aria-label="Primary">
+          <a href="../index.html#lessons">Roadmap</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../quantum-nature.html">Nature</a
+          ><a href="../index.html#about">About</a>
         </nav>
+      </div>
     </header>
-
-    <main class="lesson-content">
-        <div class="container">
-            <div class="lesson-header">
-                <span class="phase-label">Phase 0.3</span>
-                <h1>Measurement Creates Reality</h1>
-                <p class="subtitle">Why observation is a physical interaction, not passive reading</p>
+    <main id="main-content" class="lesson-shell">
+      <div class="container">
+        <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>Phase 0</span
+          ><span aria-current="page">Measurement and probability</span>
+        </nav>
+        <header class="lesson-hero">
+          <span class="phase-pill">Phase 0 · Lesson 3</span>
+          <h1>Measurement asks a physical question</h1>
+          <p>
+            A measurement couples a quantum system to an apparatus and records a
+            classical outcome. Quantum theory predicts outcome probabilities;
+            interpretations differ about what the formal update says about
+            reality.
+          </p>
+          <ol class="phase-progress" aria-label="Course phases">
+            <li aria-current="step" data-short="Models">
+              Phase 0 · Mental models
+            </li>
+            <li data-short="Gates">Phase 1 · Qubits and gates</li>
+            <li data-short="Algorithms">Phase 2 · Algorithms</li>
+            <li data-short="Reality">Phase 3 · Real devices</li>
+          </ol>
+        </header>
+        <article class="lesson-article">
+          <section class="lesson-section" aria-labelledby="problem-heading">
+            <h2 id="problem-heading">What does “measure a qubit” mean?</h2>
+            <p>
+              It does not mean a person merely looks at the qubit. A measurement
+              is an interaction designed to correlate a property of the system
+              with a stable record in a detector or classical memory. The
+              apparatus defines the <strong>basis</strong>—the question being
+              asked.
+            </p>
+            <p>For |ψ⟩ = α|0⟩ + β|1⟩, an ideal Z-basis measurement produces:</p>
+            <div
+              class="formula"
+              role="math"
+              aria-label="Probability of zero is alpha magnitude squared and probability of one is beta magnitude squared"
+            >
+              P(0) = |α|² &nbsp;&nbsp; and &nbsp;&nbsp; P(1) = |β|²
             </div>
+            <p>
+              This is the Born rule. The amplitudes must be normalized, so |α|²
+              + |β|² = 1.
+            </p>
+          </section>
 
-      <section class="content-section">
-      <div class="info-box" style="background: rgba(255, 71, 87, 0.1); border-left-color: var(--accent);">
-        <h4>⚠️ Prepare to Have Your Mind Blown</h4>
-        <p>
-          This is the weirdest, most counterintuitive aspect of quantum mechanics. 
-          Even physicists who work with this daily find it unsettling.
-        </p>
-      </div>
-
-      <h2>The Central Mystery</h2>
-
-      <div style="background: var(--bg-tertiary); padding: 32px; border-radius: 12px; margin: 32px 0; text-align: center;">
-        <p style="font-size: 1.5rem; font-weight: 600; color: var(--primary); margin-bottom: 16px;">
-          Before you look, the particle has NO definite position.
-        </p>
-        <p style="font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 16px;">
-          After you look, it DOES have a definite position.
-        </p>
-        <p style="font-size: 1.125rem; color: var(--accent);">
-          Your measurement CREATED the reality.
-        </p>
-      </div>
-
-      <h2>What "Measurement" Really Means</h2>
-
-      <p>First, let's destroy the classical intuition:</p>
-
-      <h3>❌ Measurement is NOT:</h3>
-      <ul style="color: var(--text-secondary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li><strong>Reading:</strong> Like reading a thermometer</li>
-        <li><strong>Observing:</strong> Like watching a bird</li>
-        <li><strong>Passive:</strong> Like checking your email</li>
-        <li><strong>Revealing hidden information:</strong> Like opening a box to see what's inside</li>
-      </ul>
-
-      <h3 style="color: var(--primary);">✅ Measurement IS:</h3>
-      <ul style="color: var(--primary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li><strong>A physical interaction</strong> between quantum system and measurement device</li>
-        <li><strong>Irreversible</strong> - you cannot "undo" it</li>
-        <li><strong>State-changing</strong> - the quantum state is destroyed</li>
-        <li><strong>Reality-forcing</strong> - makes the system "pick" a classical outcome</li>
-      </ul>
-
-      <h2>The Double-Slit Experiment (The Ultimate Proof)</h2>
-
-      <p>
-        This experiment is so important, it's worth revisiting with focus on measurement:
-      </p>
-
-      <h3>Setup:</h3>
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <ul style="margin-left: 24px; color: var(--text-secondary);">
-          <li>Shoot electrons one at a time toward two slits</li>
-          <li>Detection screen behind the slits</li>
-        </ul>
-      </div>
-
-      <h3>Case 1: No Measurement (Don't look at which slit)</h3>
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0; border-left: 4px solid var(--primary);">
-        <p style="margin-bottom: 12px;"><strong>What happens:</strong></p>
-        <ul style="margin-left: 24px; color: var(--text-secondary);">
-          <li>Electron goes through BOTH slits in superposition</li>
-          <li>Interferes with itself</li>
-          <li>Creates interference pattern (many bright/dark bands)</li>
-          <li><strong>Result:</strong> Wave-like behavior</li>
-        </ul>
-      </div>
-
-      <h3>Case 2: With Measurement (Detect which slit)</h3>
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0; border-left: 4px solid var(--accent);">
-        <p style="margin-bottom: 12px;"><strong>What happens:</strong></p>
-        <ul style="margin-left: 24px; color: var(--text-secondary);">
-          <li>Place detectors at each slit</li>
-          <li>Electron is FORCED to go through one slit or the other</li>
-          <li>Superposition collapses</li>
-          <li>Creates two bands (particle-like pattern)</li>
-          <li><strong>Result:</strong> Particle-like behavior</li>
-        </ul>
-        <p style="margin-top: 16px; color: var(--accent); font-weight: 600;">
-          The interference pattern DISAPPEARS just because you tried to measure!
-        </p>
-      </div>
-
-      <div class="info-box" style="background: rgba(255, 71, 87, 0.1); border-left-color: var(--accent);">
-        <h4>🤯 The Unsettling Truth</h4>
-        <p>
-          It's not that the electron "was always going through one slit and we just didn't know." 
-          The electron genuinely went through BOTH slits until measurement forced it to "decide."
-        </p>
-      </div>
-
-      <h2>Why Measurement Changes Everything</h2>
-
-      <h3>The Physics Behind It</h3>
-
-      <p>
-        To measure something, you must interact with it. At quantum scales, this interaction cannot be made arbitrarily small.
-      </p>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px;">Example: Measuring an Electron's Position</h4>
-        <p style="margin-bottom: 12px;"><strong>Classical thinking:</strong></p>
-        <p style="color: var(--text-secondary); margin-bottom: 16px;">
-          "Just shine a very dim light on it and look where it is."
-        </p>
-
-        <p style="margin-bottom: 12px;"><strong style="color: var(--primary);">Quantum reality:</strong></p>
-        <ul style="margin-left: 24px; color: var(--text-secondary);">
-          <li>Light is made of photons (quanta)</li>
-          <li>To see the electron, a photon must bounce off it</li>
-          <li>The photon collision KICKS the electron (changes its momentum)</li>
-          <li>You now know where it was, but you've changed where it's going</li>
-          <li>The quantum state is destroyed</li>
-        </ul>
-
-        <p style="margin-top: 16px; font-style: italic; color: var(--text-muted);">
-          This is Heisenberg's Uncertainty Principle in action: measuring position disturbs momentum, and vice versa.
-        </p>
-      </div>
-
-      <h2>Schrödinger's Cat (Finally Explained Correctly)</h2>
-
-      <p>
-        You've probably heard of Schrödinger's cat. Most explanations get it wrong. Here's what it actually teaches:
-      </p>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px;">The Setup:</h4>
-        <ul style="margin-left: 24px; color: var(--text-secondary); margin-bottom: 16px;">
-          <li>Cat in a box with a vial of poison</li>
-          <li>Radioactive atom that has 50% chance of decaying in 1 hour</li>
-          <li>If atom decays → poison releases → cat dies</li>
-          <li>If atom doesn't decay → cat lives</li>
-        </ul>
-
-        <p style="margin-bottom: 12px;"><strong style="color: var(--accent);">❌ Popular (wrong) interpretation:</strong></p>
-        <p style="color: var(--text-secondary); margin-bottom: 16px;">
-          "The cat is both alive and dead until you open the box!"
-        </p>
-
-        <p style="margin-bottom: 12px;"><strong style="color: var(--primary);">✅ What Schrödinger was actually saying:</strong></p>
-        <p style="color: var(--text-secondary);">
-          This is ABSURD. The cat is obviously either alive or dead. Schrödinger created this thought 
-          experiment to show how ridiculous it is to apply quantum superposition to macroscopic objects.
-        </p>
-
-        <p style="margin-top: 16px; color: var(--primary); font-weight: 600;">
-          The real question: Where does quantum behavior end and classical behavior begin? (Still debated!)
-        </p>
-      </div>
-
-      <h2>Decoherence: Why You Don't See Quantum Weirdness</h2>
-
-      <p>
-        If quantum mechanics is fundamental, why don't YOU exist in superposition?
-      </p>
-
-      <div style="background: var(--bg-tertiary); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px; color: var(--primary);">The Answer: Decoherence</h4>
-        <p style="margin-bottom: 12px;">
-          Large objects constantly interact with their environment:
-        </p>
-        <ul style="margin-left: 24px; color: var(--text-secondary);">
-          <li>Air molecules colliding</li>
-          <li>Photons bouncing off</li>
-          <li>Heat radiation</li>
-          <li>Gravitational interactions</li>
-        </ul>
-        <p style="margin-top: 16px;">
-          Each interaction is a "measurement." Superposition collapses almost instantly for macroscopic objects.
-          This is why quantum computers need to be:
-        </p>
-        <ul style="margin-left: 24px; margin-top: 8px; color: var(--text-secondary);">
-          <li>Isolated from vibrations</li>
-          <li>Cooled to near absolute zero</li>
-          <li>Shielded from electromagnetic interference</li>
-        </ul>
-      </div>
-
-      <div class="info-box">
-        <h4>🌿 Nature's Quantum Secret</h4>
-        <p>
-          Fascinatingly, some biological processes (like photosynthesis) seem to exploit quantum coherence 
-          at room temperature—something we can't do in labs! Check out 
-          <a href="../quantum-nature.html" style="color: var(--primary);">Quantum in Nature</a> to learn more.
-        </p>
-      </div>
-
-      <h2>The Measurement Problem</h2>
-
-      <p>
-        Here's the deep philosophical issue physicists still argue about:
-      </p>
-
-      <div style="background: var(--bg-card); padding: 32px; border-radius: 12px; margin: 32px 0; border-left: 4px solid var(--accent);">
-        <p style="font-size: 1.125rem; font-weight: 600; margin-bottom: 16px; color: var(--accent);">
-          What counts as a "measurement"?
-        </p>
-        <ul style="margin-left: 24px; color: var(--text-secondary); line-height: 1.8;">
-          <li>Does it require a conscious observer?</li>
-          <li>Does a camera "measure" without a human looking?</li>
-          <li>Does a rock "measure" a photon bouncing off it?</li>
-          <li>Where exactly does collapse happen?</li>
-        </ul>
-        <p style="margin-top: 16px; color: var(--text-muted); font-style: italic;">
-          No one fully knows. This is called the "measurement problem" and it's still an open question in physics.
-        </p>
-      </div>
-
-      <h2>Different Interpretations</h2>
-
-      <p>
-        Because measurement is so strange, physicists have proposed different interpretations:
-      </p>
-
-      <div style="overflow-x: auto; margin: 32px 0;">
-        <table style="width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 8px; overflow: hidden;">
-          <thead>
-            <tr style="background: var(--bg-tertiary);">
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">Interpretation</th>
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">What It Says</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary);">Copenhagen</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">Measurement causes real collapse. Don't ask what happens before measurement—it's meaningless.</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary);">Many-Worlds</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">No collapse. Every measurement splits the universe into parallel branches. Both outcomes happen.</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary);">Pilot Wave</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">Particles have definite positions guided by a hidden "pilot wave." Collapse is apparent, not real.</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; color: var(--primary);">Objective Collapse</td>
-              <td style="padding: 16px; color: var(--text-secondary);">Collapse is a real physical process triggered by gravity or other mechanisms (still theoretical).</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p style="color: var(--text-muted); font-style: italic; margin-top: 16px;">
-        All interpretations make the same predictions. The math works regardless of interpretation. 
-        Pick whichever helps your intuition—just remember the predictions are what matter for engineering quantum computers.
-      </p>
-
-      <h2>Practical Implications for Quantum Computing</h2>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px; color: var(--primary);">Why This Matters:</h4>
-        <ol style="margin-left: 24px; color: var(--text-secondary); line-height: 1.8;">
-          <li><strong>You can only measure once:</strong> After measurement, quantum advantage is lost</li>
-          <li><strong>Algorithms must be clever:</strong> Design circuits so ONE measurement gives useful information</li>
-          <li><strong>Error correction is hard:</strong> Can't "check" qubits without destroying them</li>
-          <li><strong>Debugging is impossible:</strong> Can't "printf" a quantum state to see what's happening</li>
-          <li><strong>Isolation is critical:</strong> Any environmental interaction = measurement = decoherence</li>
-        </ol>
-      </div>
-
-      <h2>Try It Yourself</h2>
-
-      <p>
-        Go to the <a href="../quirk.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Quantum Playground</a> 
-        and observe measurement effects:
-      </p>
-
-      <ol style="color: var(--text-secondary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li>Apply H gate to |0⟩ (creates superposition)</li>
-        <li>Add measurement immediately after → see collapse to 0 or 1</li>
-        <li>Try H-H without measurement → returns to |0⟩ (interference works)</li>
-        <li>Try H-Measure-H → Can't get back to |0⟩ (measurement destroyed superposition)</li>
-      </ol>
-
-      <div class="info-box">
-        <h4>🎯 Key Takeaways</h4>
-        <ul style="margin-left: 20px; margin-top: 12px;">
-          <li>Measurement is NOT passive observation—it's a physical interaction</li>
-          <li>Before measurement: superposition exists. After: only one outcome</li>
-          <li>The act of measurement FORCES the system to pick a classical value</li>
-          <li>Double-slit experiment proves measurement changes behavior</li>
-          <li>Decoherence explains why macroscopic objects behave classically</li>
-          <li>The "measurement problem" is still philosophically unsettled</li>
-          <li>For quantum computing: can only measure once, must design algorithms carefully</li>
-        </ul>
-      </div>
-
-      <h2>The Philosophical Question</h2>
-
-      <div style="background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(168, 85, 247, 0.1)); border: 2px solid var(--primary); padding: 32px; border-radius: 12px; margin: 32px 0;">
-        <p style="font-size: 1.25rem; font-weight: 600; margin-bottom: 16px;">
-          Does reality exist before we observe it?
-        </p>
-        <p style="font-size: 1.125rem; color: var(--text-secondary);">
-          In quantum mechanics, this isn't just philosophy—it's physics. 
-          And the answer seems to be: <strong>Not in the way you think.</strong>
-        </p>
-      </div>
-
-      <p style="margin-top: 32px;">
-        Now that you understand how measurement works (and why it's so weird), you're ready to dive into 
-        the Bloch sphere and quantum gates. The math will make more sense now that you know the physical meaning.
-      </p>
-
-      <div class="lesson-nav">
-        <a href="phase0-2.html" class="lesson-nav-btn">
-          <span>←</span>
-          <span>Previous: Why Qubit ≠ Faster Bit</span>
-        </a>
-        <a href="phase1-1.html" class="lesson-nav-btn">
-          <span>Next: The Bloch Sphere</span>
-          <span>→</span>
-        </a>
-      </div>
-      </section>
-
-            <!-- Navigation -->
-            <div class="lesson-nav">
-                <a href="phase0-2.html" class="nav-button prev">← Previous: Why Qubit ≠ Faster Bit</a>
-                <a href="../index.html" class="nav-button">Back to Roadmap</a>
-                <a href="phase1-1.html" class="nav-button next">Next: The Bloch Sphere →</a>
+          <section class="lesson-section" aria-labelledby="prediction-heading">
+            <h2 id="prediction-heading">
+              Predict: same state, different question
+            </h2>
+            <div class="compare-grid">
+              <div class="compare-card">
+                <h3>Prepare |0⟩, measure Z</h3>
+                <p>Outcome 0 occurs with probability 1 in the ideal model.</p>
+              </div>
+              <div class="compare-card">
+                <h3>Prepare |0⟩, measure X</h3>
+                <p>Outcomes + and − each occur with probability 1/2.</p>
+              </div>
             </div>
-        </div>
+            <p>
+              Measurement outcomes are not properties of the state alone. They
+              depend on the relationship between the prepared state and the
+              measured observable.
+            </p>
+            <div class="callout">
+              <strong>Experiment:</strong> In the
+              <a href="../quirk.html">playground</a>, compare direct measurement
+              of |0⟩ with H followed by measurement. The H gate converts an
+              X-basis question into the circuit’s Z-basis readout.
+            </div>
+          </section>
+
+          <section class="lesson-section" aria-labelledby="update-heading">
+            <h2 id="update-heading">Explain: outcome, update and repetition</h2>
+            <p>
+              In the ideal projective model, recording outcome 0 updates the
+              qubit to |0⟩; recording 1 updates it to |1⟩. Repeating the same
+              ideal measurement immediately gives the same result. Real
+              measurements can be noisy, incomplete or destructive, and are
+              modeled more generally with quantum operations and POVMs.
+            </p>
+            <p>
+              A single shot does not reveal α and β. Estimating probabilities
+              requires many equivalent preparations and repeated measurements.
+              Measuring in several bases enables state tomography, but
+              tomography describes an ensemble preparation—not the unknowable
+              state of one isolated run.
+            </p>
+            <div class="misconception">
+              <strong>Myth:</strong> “Measurement literally creates reality.”
+              <strong>Careful statement:</strong> measurement produces a
+              recorded outcome and changes the state used for future
+              predictions. Whether this represents physical collapse, branching,
+              an information update or something else depends on interpretation;
+              experiments constrain predictions, not a single agreed
+              metaphysical story.
+            </div>
+          </section>
+
+          <section class="lesson-section" aria-labelledby="decoherence-heading">
+            <h2 id="decoherence-heading">
+              Decoherence is related, but not identical
+            </h2>
+            <p>
+              When a system becomes entangled with uncontrolled environmental
+              degrees of freedom, interference can become inaccessible to the
+              subsystem. That is decoherence. It helps explain why macroscopic
+              superpositions are hard to observe, but it does not by itself
+              settle every version of the measurement problem.
+            </p>
+            <div class="evidence-grid">
+              <div class="evidence-card">
+                <span class="evidence-label established">Established</span>
+                <h3>Operational predictions</h3>
+                <p>
+                  The Born rule, basis-dependent statistics and detector records
+                  are quantitatively testable.
+                </p>
+              </div>
+              <div class="evidence-card">
+                <span class="evidence-label theory">Interpretation</span>
+                <h3>What the update means</h3>
+                <p>
+                  Copenhagen-like, Everettian, relational and other
+                  interpretations organize the same successful formalism
+                  differently.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="lesson-checkpoint"
+            data-quiz
+            data-answer="interaction"
+            data-correct="A measurement is a physical interaction whose apparatus defines an observable and records an outcome."
+            data-incorrect="Conscious attention is not required, and the result is not simply a pre-existing classical bit revealed in every basis."
+          >
+            <h2>Challenge</h2>
+            <p>
+              Which description is interpretation-neutral and experimentally
+              useful?
+            </p>
+            <div class="quiz-options">
+              <label
+                ><input type="radio" name="p03-check" value="consciousness" />
+                Consciousness forces nature to choose</label
+              ><label
+                ><input type="radio" name="p03-check" value="interaction" /> An
+                apparatus couples to the system and records an outcome for a
+                defined observable</label
+              ><label
+                ><input type="radio" name="p03-check" value="hidden" /> Every
+                basis reveals the same hidden classical value</label
+              >
+            </div>
+            <button class="lab-button" type="button" data-action="check">
+              Check answer
+            </button>
+            <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+          </section>
+
+          <section class="source-section" aria-labelledby="sources-heading">
+            <h2 id="sources-heading">Sources and further learning</h2>
+            <ol>
+              <li>
+                <a href="https://plato.stanford.edu/entries/qm-decoherence/"
+                  >Stanford Encyclopedia of Philosophy: The Role of Decoherence
+                  in Quantum Mechanics</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.QuantumCircuit#measure"
+                  >IBM Quantum documentation: QuantumCircuit.measure</a
+                >
+              </li>
+              <li>
+                <a href="https://doi.org/10.1103/RevModPhys.75.715"
+                  >Zurek, “Decoherence, einselection, and the quantum origins of
+                  the classical”</a
+                >
+              </li>
+            </ol>
+          </section>
+        </article>
+        <nav class="lesson-pagination" aria-label="Lesson navigation">
+          <a href="phase0-2.html">← Qubit ≠ faster bit</a
+          ><a class="roadmap-link" href="../index.html#lessons"
+            >Course roadmap</a
+          ><a class="next-link" href="phase1-1.html">Next: Bloch sphere →</a>
+        </nav>
+      </div>
     </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 QbitsOnly. MIT License. Built with HTML/CSS/JS.</p>
-            <p>Analytics: Google Analytics enabled</p>
-        </div>
+    <footer class="lesson-site-footer">
+      <p>QbitsOnly · Learn by predicting, experimenting and explaining.</p>
     </footer>
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7J31XJJQLF"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-7J31XJJQLF');
-    </script>
-</body>
+  </body>
 </html>
-

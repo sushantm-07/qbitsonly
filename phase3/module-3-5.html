@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Module 3.5 explains QAOA with a four-node Max-Cut experiment, exact p=1 simulation, finite shots and a brute-force classical baseline."
+    />
+    <title>3.5 Quantum Approximate Optimization Algorithm | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/phase3.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/phase3-labs.js" defer></script>
+  </head>
+  <body class="p3-page">
+    <a class="p3-skip-link" href="#lesson">Skip to lesson</a>
+    <header class="p3-header">
+      <div class="container p3-header-row">
+        <a class="p3-brand" href="../index.html" aria-label="QbitsOnly home"
+          ><span class="p3-brand-mark" aria-hidden="true">|ψ⟩</span
+          ><span>QbitsOnly</span></a
+        ><button
+          class="p3-nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="phase3-site-nav"
+        >
+          Menu
+        </button>
+        <nav
+          class="p3-site-nav"
+          id="phase3-site-nav"
+          data-phase3-nav
+          aria-label="Primary navigation"
+        >
+          <a href="../index.html">Home</a
+          ><a href="../index.html#lessons">Learning path</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../phase3-coming-soon.html">Phase 3</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="p3-module-strip" aria-label="Phase 3 modules">
+      <div class="container">
+        <ol class="p3-module-list">
+          <li><a href="module-3-0.html">3.0 Hardware</a></li>
+          <li><a href="module-3-1.html">3.1 Noise</a></li>
+          <li><a href="module-3-2.html">3.2 QEC</a></li>
+          <li><a href="module-3-3.html">3.3 Fault tolerance</a></li>
+          <li><a href="module-3-4.html">3.4 VQE</a></li>
+          <li><a href="module-3-5.html" aria-current="page">3.5 QAOA</a></li>
+          <li><a href="module-3-6.html">3.6 QML</a></li>
+          <li><a href="module-3-7.html">3.7 Engineering</a></li>
+          <li><a href="capstone.html">Capstone</a></li>
+        </ol>
+      </div>
+    </nav>
+    <main id="lesson">
+      <header class="p3-module-hero">
+        <div class="container">
+          <p class="p3-module-label">
+            Module 3.5 · Approximate combinatorial search
+          </p>
+          <h1>Quantum Approximate Optimization Algorithm (QAOA)</h1>
+          <p class="p3-lede">
+            QAOA turns a classical cost function into a phase operation,
+            alternates it with a mixer and tunes the angles classically. Its
+            value must be judged against problem-specific classical algorithms,
+            not against guessing.
+          </p>
+        </div>
+      </header>
+      <div class="p3-section">
+        <div class="container p3-content-layout">
+          <article class="p3-content">
+            <section id="problem">
+              <h2>Start with a combinatorial objective</h2>
+              <p>
+                In <strong>Max-Cut</strong>, vertices of a graph are split into
+                two sets. An edge contributes one when its endpoints lie in
+                different sets. For a bitstring <span class="p3-math">z</span>,
+                the cost is:
+              </p>
+              <pre><code>C(z) = Σ(i,j) in edges  [zi ≠ zj]</code></pre>
+              <p>
+                With n vertices there are
+                <span class="p3-math">2ⁿ</span> bitstrings, although a partition
+                and its bitwise complement describe the same cut. At four
+                vertices, exhaustive classical search over all 16 strings is
+                trivial and provides an exact baseline.
+              </p>
+            </section>
+
+            <section id="circuit">
+              <h2>Cost, mixer and parameters</h2>
+              <p>
+                QAOA begins in the uniform state |+⟩<sup>⊗n</sup>. One layer
+                applies:
+              </p>
+              <ol>
+                <li>
+                  A <strong>cost unitary</strong>
+                  <span class="p3-math">e<sup>−iγC</sup></span
+                  >, which gives each bitstring a cost-dependent phase.
+                </li>
+                <li>
+                  A <strong>mixer unitary</strong>
+                  <span class="p3-math">e<sup>−iβΣX</sup></span
+                  >, which moves amplitude among bitstrings.
+                </li>
+              </ol>
+              <p>
+                Repeating the pair p times produces 2p angles. Measurement
+                samples candidate strings. A classical optimizer estimates an
+                objective—often expected cut value—and chooses new angles.
+              </p>
+              <div class="p3-callout">
+                <strong>Interference is the mechanism:</strong> the cost phase
+                alone does not change measurement probabilities. The mixer
+                converts phase differences into amplitude differences.
+              </div>
+            </section>
+
+            <section id="experiment">
+              <h2>Inspect a four-node p = 1 circuit</h2>
+              <p>
+                <strong>Predict:</strong> Toggle the graph into its maximum cut
+                of four crossing edges. Does a high-cost candidate guarantee
+                that arbitrary QAOA angles will sample it frequently?
+              </p>
+              <div class="p3-lab" data-lab="qaoa">
+                <div class="p3-lab-header">
+                  <div>
+                    <h3>Max-Cut: candidate, QAOA and brute force</h3>
+                    <p>
+                      The graph is a square with one diagonal (0–2). Gold edges
+                      cross your selected partition. Displayed bitstrings use
+                      q3q2q1q0 order, with q0 on the right.
+                    </p>
+                  </div>
+                  <span class="p3-lab-badge">Exact 4-qubit simulation</span>
+                </div>
+                <svg
+                  class="p3-graph"
+                  viewBox="0 0 420 300"
+                  role="img"
+                  aria-labelledby="maxcut-title maxcut-desc"
+                >
+                  <title id="maxcut-title">Four-node Max-Cut graph</title>
+                  <desc id="maxcut-desc">
+                    A square graph with edges around the square and a diagonal
+                    from node zero to node two. Node colours show the selected
+                    partition.
+                  </desc>
+                  <line x1="90" y1="65" x2="330" y2="65" data-edge="0-1"></line>
+                  <line
+                    x1="330"
+                    y1="65"
+                    x2="330"
+                    y2="235"
+                    data-edge="1-2"
+                  ></line>
+                  <line
+                    x1="330"
+                    y1="235"
+                    x2="90"
+                    y2="235"
+                    data-edge="2-3"
+                  ></line>
+                  <line x1="90" y1="235" x2="90" y2="65" data-edge="3-0"></line>
+                  <line
+                    x1="90"
+                    y1="65"
+                    x2="330"
+                    y2="235"
+                    data-edge="0-2"
+                  ></line>
+                  <circle cx="90" cy="65" r="27" data-node="0"></circle>
+                  <circle cx="330" cy="65" r="27" data-node="1"></circle>
+                  <circle cx="330" cy="235" r="27" data-node="2"></circle>
+                  <circle cx="90" cy="235" r="27" data-node="3"></circle>
+                  <text x="90" y="65">0</text>
+                  <text x="330" y="65">1</text>
+                  <text x="330" y="235">2</text>
+                  <text x="90" y="235">3</text>
+                </svg>
+                <div
+                  class="p3-node-buttons"
+                  aria-label="Toggle candidate partition"
+                >
+                  <button
+                    class="p3-node-button"
+                    type="button"
+                    data-node-button="0"
+                    aria-pressed="false"
+                  >
+                    Node 0</button
+                  ><button
+                    class="p3-node-button"
+                    type="button"
+                    data-node-button="1"
+                    aria-pressed="false"
+                  >
+                    Node 1</button
+                  ><button
+                    class="p3-node-button"
+                    type="button"
+                    data-node-button="2"
+                    aria-pressed="false"
+                  >
+                    Node 2</button
+                  ><button
+                    class="p3-node-button"
+                    type="button"
+                    data-node-button="3"
+                    aria-pressed="false"
+                  >
+                    Node 3
+                  </button>
+                </div>
+                <div class="p3-controls">
+                  <div class="p3-control">
+                    <label for="qaoa-gamma">Cost angle γ (radians)</label
+                    ><input
+                      id="qaoa-gamma"
+                      data-field="gamma"
+                      type="number"
+                      min="0"
+                      max="6.2832"
+                      step="0.01"
+                      value="0.7"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="qaoa-beta">Mixer angle β (radians)</label
+                    ><input
+                      id="qaoa-beta"
+                      data-field="beta"
+                      type="number"
+                      min="0"
+                      max="3.1416"
+                      step="0.01"
+                      value="0.4"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="qaoa-shots">Shots</label
+                    ><input
+                      id="qaoa-shots"
+                      data-field="shots"
+                      type="number"
+                      min="100"
+                      max="10000"
+                      step="100"
+                      value="2000"
+                    />
+                  </div>
+                </div>
+                <div class="p3-lab-actions">
+                  <button class="p3-button" type="button" data-action="run">
+                    Run p = 1 and compare
+                  </button>
+                </div>
+                <div
+                  class="p3-output"
+                  data-role="output"
+                  tabindex="-1"
+                  aria-live="polite"
+                ></div>
+                <noscript class="p3-noscript"
+                  >Enable JavaScript to run this local experiment.</noscript
+                >
+              </div>
+              <p>
+                <strong>Explain:</strong> the browser evolves all 16 complex
+                amplitudes exactly for one cost and one mixer layer, then uses
+                seeded finite-shot sampling. It separately enumerates every
+                string for the classical optimum.
+              </p>
+              <p>
+                <strong>Challenge:</strong> search for angles with a high
+                expected cut. Then compare the most frequent string, expected
+                value and optimum. Why are these three quantities not
+                interchangeable?
+              </p>
+            </section>
+
+            <section id="quality">
+              <h2>Approximation quality needs a definition</h2>
+              <p>
+                For a maximization problem with positive optimum
+                <span class="p3-math">C*</span>, an expected-value ratio may be
+                written <span class="p3-math">E[C]/C*</span>. A sampled
+                best-so-far solution, probability of sampling an optimum and
+                average cost answer different operational questions. Reporting
+                only the best string after many trials hides sampling cost.
+              </p>
+              <p>
+                Increasing p enlarges the circuit family and can improve the
+                best achievable objective, but also increases depth, parameters,
+                measurements and optimization difficulty. On noisy hardware, a
+                deeper nominally better circuit can perform worse.
+              </p>
+            </section>
+
+            <section id="baseline">
+              <h2>The classical baseline is part of the algorithm study</h2>
+              <p>
+                Brute force is exact but scales exponentially. For larger
+                instances, comparisons should include strong problem-specific
+                heuristics, approximation algorithms, relaxations and equivalent
+                compute budgets. The classical optimizer and parameter search
+                are part of QAOA’s total cost.
+              </p>
+              <div class="p3-callout p3-callout-research">
+                <strong>Active research:</strong> performance depends on graph
+                family, depth, parameter strategy, noise and benchmark protocol.
+                QAOA is not universally superior, “industry ready,” or
+                guaranteed to improve every optimization task.
+              </div>
+            </section>
+
+            <section id="misconception">
+              <h2>Common misconception</h2>
+              <p>
+                <strong
+                  >“QAOA checks all cuts at once, so it finds the best
+                  one.”</strong
+                >
+                The state contains amplitudes for all bitstrings, but
+                measurement returns one. Useful angles must reshape the
+                distribution, and finite depth generally produces an
+                approximation rather than a proof of optimality.
+              </p>
+            </section>
+
+            <section id="self-test">
+              <h2>Self-test</h2>
+              <details class="p3-self-test">
+                <summary>
+                  Why does the cost unitary not by itself change
+                  computational-basis probabilities?
+                </summary>
+                <p>
+                  It multiplies each basis amplitude by a complex phase of unit
+                  magnitude. A mixer or another noncommuting operation is needed
+                  to turn relative phases into probability changes.
+                </p>
+              </details>
+              <details class="p3-self-test">
+                <summary>
+                  Why is brute force still valuable in a four-node quantum
+                  lesson?
+                </summary>
+                <p>
+                  It provides the exact optimum and exposes whether the quantum
+                  distribution is good. At this size, claiming speed or
+                  advantage would be meaningless.
+                </p>
+              </details>
+            </section>
+
+            <section id="sources" class="p3-sources">
+              <h2>Sources and further learning</h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://arxiv.org/abs/1411.4028"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Farhi, Goldstone and Gutmann (2014) — A Quantum Approximate
+                    Optimization Algorithm</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://arxiv.org/abs/1706.02998"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Wang et al. (2018) — QAOA for Max-Cut analysis</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <div class="p3-complete-panel">
+              <h2>Module checkpoint</h2>
+              <p>
+                You are ready when you can distinguish the best sample, expected
+                objective and classical optimum.
+              </p>
+              <button
+                class="p3-button p3-button-secondary"
+                type="button"
+                data-complete-module="3.5"
+                aria-pressed="false"
+              >
+                Mark module complete
+              </button>
+            </div>
+            <nav class="p3-lesson-nav" aria-label="Lesson navigation">
+              <a href="module-3-4.html"><span>Previous</span>3.4 VQE</a
+              ><a href="module-3-6.html"
+                ><span>Next</span>3.6 Quantum machine learning</a
+              >
+            </nav>
+          </article>
+          <aside class="p3-toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#problem">Max-Cut</a></li>
+              <li><a href="#circuit">QAOA circuit</a></li>
+              <li><a href="#experiment">Interactive graph</a></li>
+              <li><a href="#quality">Approximation</a></li>
+              <li><a href="#baseline">Classical baseline</a></li>
+              <li><a href="#self-test">Self-test</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="p3-footer">
+      <div class="container p3-footer-row">
+        <p>Module 3.5 · Quantum Approximate Optimization Algorithm</p>
+        <a href="../phase3-coming-soon.html">Phase 3 overview</a>
+      </div>
+    </footer>
+  </body>
+</html>

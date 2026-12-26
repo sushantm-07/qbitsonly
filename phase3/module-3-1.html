@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Module 3.1 explores bit flips, phase flips, depolarizing and readout noise, decoherence, T1 and T2 with an adjustable browser experiment."
+    />
+    <title>3.1 Noise and Decoherence | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/phase3.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/phase3-labs.js" defer></script>
+  </head>
+  <body class="p3-page">
+    <a class="p3-skip-link" href="#lesson">Skip to lesson</a>
+    <header class="p3-header">
+      <div class="container p3-header-row">
+        <a class="p3-brand" href="../index.html" aria-label="QbitsOnly home"
+          ><span class="p3-brand-mark" aria-hidden="true">|ψ⟩</span
+          ><span>QbitsOnly</span></a
+        ><button
+          class="p3-nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="phase3-site-nav"
+        >
+          Menu
+        </button>
+        <nav
+          class="p3-site-nav"
+          id="phase3-site-nav"
+          data-phase3-nav
+          aria-label="Primary navigation"
+        >
+          <a href="../index.html">Home</a
+          ><a href="../index.html#lessons">Learning path</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../phase3-coming-soon.html">Phase 3</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="p3-module-strip" aria-label="Phase 3 modules">
+      <div class="container">
+        <ol class="p3-module-list">
+          <li><a href="module-3-0.html">3.0 Hardware</a></li>
+          <li><a href="module-3-1.html" aria-current="page">3.1 Noise</a></li>
+          <li><a href="module-3-2.html">3.2 QEC</a></li>
+          <li><a href="module-3-3.html">3.3 Fault tolerance</a></li>
+          <li><a href="module-3-4.html">3.4 VQE</a></li>
+          <li><a href="module-3-5.html">3.5 QAOA</a></li>
+          <li><a href="module-3-6.html">3.6 QML</a></li>
+          <li><a href="module-3-7.html">3.7 Engineering</a></li>
+          <li><a href="capstone.html">Capstone</a></li>
+        </ol>
+      </div>
+    </nav>
+    <main id="lesson">
+      <header class="p3-module-hero">
+        <div class="container">
+          <p class="p3-module-label">Module 3.1 · Fragile information</p>
+          <h1>Noise and Decoherence</h1>
+          <p class="p3-lede">
+            Noise is not one slider in nature. Different processes change
+            populations, phases, correlations and classical readout in different
+            ways—and a measurement basis determines which changes you can see.
+          </p>
+        </div>
+      </header>
+      <div class="p3-section">
+        <div class="container p3-content-layout">
+          <article class="p3-content">
+            <section id="problem">
+              <h2>Why is quantum information fragile?</h2>
+              <p>
+                A qubit is never perfectly isolated. Control fields are finite,
+                material defects fluctuate, neighbouring systems couple, energy
+                leaks to the environment and a detector can mislabel the final
+                state. The useful distinction is not “quantum randomness versus
+                mistakes.” Born-rule randomness is part of the intended
+                computation; noise is an unwanted change to the state, operation
+                or record.
+              </p>
+              <p>
+                A general noise process is a quantum channel. Pauli channels are
+                convenient teaching and modelling tools because they express
+                errors using X, Y and Z operations, but real devices can also
+                show coherent, correlated, non-Markovian and leakage errors.
+              </p>
+            </section>
+
+            <section id="channels">
+              <h2>Four channels with different signatures</h2>
+              <div class="p3-table-wrap">
+                <table class="p3-table">
+                  <thead>
+                    <tr>
+                      <th>Model</th>
+                      <th>Action</th>
+                      <th>One revealing test</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Bit flip</td>
+                      <td>
+                        Apply X with probability <span class="p3-math">p</span>;
+                        exchanges |0⟩ and |1⟩.
+                      </td>
+                      <td>Prepare |0⟩, measure Z.</td>
+                    </tr>
+                    <tr>
+                      <td>Phase flip</td>
+                      <td>
+                        Apply Z with probability <span class="p3-math">p</span>;
+                        changes relative phase.
+                      </td>
+                      <td>Prepare |+⟩, measure X.</td>
+                    </tr>
+                    <tr>
+                      <td>Depolarizing</td>
+                      <td>
+                        Random Pauli errors shrink the Bloch vector toward a
+                        mixed state.
+                      </td>
+                      <td>Test several states and bases.</td>
+                    </tr>
+                    <tr>
+                      <td>Readout error</td>
+                      <td>
+                        The physical/classical record is assigned the wrong
+                        label.
+                      </td>
+                      <td>
+                        Prepare known basis states immediately before
+                        measurement.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                <strong>Gate error</strong> is a performance category rather
+                than one unique channel. It can include over-rotation,
+                under-rotation, phase miscalibration, crosstalk, leakage and
+                incoherent noise during an operation.
+              </p>
+              <div class="p3-callout">
+                <strong>Basis matters:</strong> Z|0⟩ = |0⟩, so a phase flip is
+                invisible when |0⟩ is immediately measured in Z. The same Z
+                turns |+⟩ into |−⟩, which is perfectly visible in an X-basis
+                measurement.
+              </div>
+            </section>
+
+            <section id="experiment">
+              <h2>Predict, then build a diagnostic experiment</h2>
+              <p>
+                <strong>Predict:</strong> Prepare |+⟩ and measure in X. Which
+                control should reduce “+” outcomes most clearly: bit-flip or
+                phase-flip noise? Then switch to |0⟩ measured in Z.
+              </p>
+              <div class="p3-lab" data-lab="noise">
+                <div class="p3-lab-header">
+                  <div>
+                    <h3>Single-qubit Pauli-channel laboratory</h3>
+                    <p>
+                      Apply independent toy channels to a Bloch vector, then
+                      sample one measurement basis.
+                    </p>
+                  </div>
+                  <span class="p3-lab-badge">Simplified model</span>
+                </div>
+                <div class="p3-controls">
+                  <div class="p3-control">
+                    <label for="noise-prepared">Prepared state</label
+                    ><select id="noise-prepared" data-field="prepared">
+                      <option value="plus">|+⟩</option>
+                      <option value="zero">|0⟩</option>
+                    </select>
+                  </div>
+                  <div class="p3-control">
+                    <label for="noise-basis">Measurement basis</label
+                    ><select id="noise-basis" data-field="basis">
+                      <option value="x">X basis (+ / −)</option>
+                      <option value="z">Z basis (0 / 1)</option>
+                    </select>
+                  </div>
+                  <div class="p3-control">
+                    <label for="noise-bit">Bit-flip probability</label
+                    ><input
+                      id="noise-bit"
+                      data-field="bit"
+                      type="number"
+                      min="0"
+                      max="0.5"
+                      step="0.01"
+                      value="0.05"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="noise-phase">Phase-flip probability</label
+                    ><input
+                      id="noise-phase"
+                      data-field="phase"
+                      type="number"
+                      min="0"
+                      max="0.5"
+                      step="0.01"
+                      value="0.12"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="noise-depolarizing"
+                      >Depolarizing probability</label
+                    ><input
+                      id="noise-depolarizing"
+                      data-field="depolarizing"
+                      type="number"
+                      min="0"
+                      max="0.5"
+                      step="0.01"
+                      value="0.04"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="noise-gate">Toy gate-error probability</label
+                    ><input
+                      id="noise-gate"
+                      data-field="gate"
+                      type="number"
+                      min="0"
+                      max="0.25"
+                      step="0.01"
+                      value="0.02"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="noise-readout">Readout-flip probability</label
+                    ><input
+                      id="noise-readout"
+                      data-field="readout"
+                      type="number"
+                      min="0"
+                      max="0.5"
+                      step="0.01"
+                      value="0.03"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="noise-shots">Shots</label
+                    ><input
+                      id="noise-shots"
+                      data-field="shots"
+                      type="number"
+                      min="100"
+                      max="10000"
+                      step="100"
+                      value="2000"
+                    />
+                  </div>
+                </div>
+                <div class="p3-lab-actions">
+                  <button class="p3-button" type="button" data-action="run">
+                    Run channel
+                  </button>
+                </div>
+                <div
+                  class="p3-output"
+                  data-role="output"
+                  tabindex="-1"
+                  aria-live="polite"
+                ></div>
+                <noscript class="p3-noscript"
+                  >Enable JavaScript to run this local experiment.</noscript
+                >
+              </div>
+              <p>
+                <strong>Explain:</strong> for an X-basis test of |+⟩, the ideal
+                expectation is <span class="p3-math">⟨X⟩=1</span>. A phase-flip
+                channel multiplies it by <span class="p3-math">1−2pZ</span>; the
+                lab applies each channel sequentially and readout noise shrinks
+                the measured expectation again.
+              </p>
+              <p>
+                <strong>Challenge:</strong> find two large noise settings that
+                produce no visible change for a chosen state/basis. Does “not
+                visible in this experiment” mean “no physical error occurred”?
+              </p>
+            </section>
+
+            <section id="decoherence">
+              <h2>Decoherence, T1 and T2</h2>
+              <p>
+                <strong>T1</strong> characterizes energy relaxation: an excited
+                population approaches thermal equilibrium over time. In the
+                simplest low-temperature picture, |1⟩ tends toward |0⟩.
+                <strong>T2</strong> characterizes loss of phase coherence
+                between basis components. Phase information can disappear even
+                when populations look unchanged.
+              </p>
+              <p>
+                A Ramsey-style experiment probes dephasing by preparing a
+                superposition, waiting and converting phase back into a
+                population difference. Echo sequences can refocus slowly varying
+                offsets, so reported <span class="p3-math">T2*</span>, echo T2
+                and dynamically decoupled coherence times are not
+                interchangeable.
+              </p>
+              <div class="p3-callout p3-callout-warning">
+                <strong
+                  >Do not read coherence time as “safe circuit length.”</strong
+                >
+                Gate durations, idle time, dynamical decoupling, crosstalk,
+                leakage and error correlations all affect a real computation.
+              </div>
+            </section>
+
+            <section id="distributions">
+              <h2>From channel to distribution</h2>
+              <p>
+                An ideal probability distribution and a noisy one can be
+                compared with total variation distance,
+                <span class="p3-math">TVD = ½ Σx |P(x)−Q(x)|</span>. A distance
+                of zero means identical distributions; one means disjoint
+                support. It is an outcome-level measure, not a complete
+                description of quantum-state error: different states can give
+                the same distribution in one basis.
+              </p>
+              <p>
+                That is why characterization uses multiple preparations and
+                bases. State or process tomography, randomized benchmarking and
+                application-level benchmarks answer different questions and rely
+                on different assumptions.
+              </p>
+            </section>
+
+            <section id="limits">
+              <h2>Common misconception and limitations</h2>
+              <p>
+                <strong>Misconception:</strong> “Noise is just random bit
+                flips.” A coherent over-rotation can accumulate in the same
+                direction, correlated events can affect several qubits, leakage
+                leaves the computational subspace, and drift changes parameters
+                with time. Discrete Pauli errors are valuable abstractions, not
+                a claim that all microscopic errors literally occur as isolated
+                X, Y or Z gates.
+              </p>
+              <p>
+                Noise models help design tests, mitigation and error correction.
+                A model must be validated against the device and task. Tuning a
+                simulator until one histogram looks right does not establish
+                predictive accuracy for other circuits.
+              </p>
+            </section>
+
+            <section id="self-test">
+              <h2>Self-test</h2>
+              <details class="p3-self-test">
+                <summary>
+                  Why does a Z error on |+⟩ become visible in an X-basis
+                  measurement?
+                </summary>
+                <p>
+                  Z changes |+⟩=(|0⟩+|1⟩)/√2 into |−⟩=(|0⟩−|1⟩)/√2. Those states
+                  have identical Z probabilities but opposite deterministic X
+                  outcomes.
+                </p>
+              </details>
+              <details class="p3-self-test">
+                <summary>
+                  Can a perfect Z-basis histogram prove that a qubit retained
+                  phase coherence?
+                </summary>
+                <p>
+                  No. Dephasing can destroy off-diagonal coherence while leaving
+                  Z-basis populations unchanged. Test a complementary basis or
+                  an interference experiment.
+                </p>
+              </details>
+            </section>
+
+            <section id="sources" class="p3-sources">
+              <h2>Sources and further learning</h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/noise-and-errors"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Learning — Noise and errors</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/learning/en/modules/quantum-mechanics/nmr-with-qiskit"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Learning — T1, T2, dephasing and echo
+                    intuition</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/docs/en/guides/local-simulators"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Documentation — local and hardware-aware
+                    simulators</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <div class="p3-complete-panel">
+              <h2>Module checkpoint</h2>
+              <p>
+                You are ready to continue when you can choose a preparation and
+                basis that exposes a bit or phase error.
+              </p>
+              <button
+                class="p3-button p3-button-secondary"
+                type="button"
+                data-complete-module="3.1"
+                aria-pressed="false"
+              >
+                Mark module complete
+              </button>
+            </div>
+            <nav class="p3-lesson-nav" aria-label="Lesson navigation">
+              <a href="module-3-0.html"
+                ><span>Previous</span>3.0 Simulator to hardware</a
+              ><a href="module-3-2.html"
+                ><span>Next</span>3.2 Quantum error correction</a
+              >
+            </nav>
+          </article>
+          <aside class="p3-toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#problem">Fragility</a></li>
+              <li><a href="#channels">Noise channels</a></li>
+              <li><a href="#experiment">Experiment</a></li>
+              <li><a href="#decoherence">T1 and T2</a></li>
+              <li><a href="#distributions">Distributions</a></li>
+              <li><a href="#limits">Limits</a></li>
+              <li><a href="#self-test">Self-test</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="p3-footer">
+      <div class="container p3-footer-row">
+        <p>Module 3.1 · Noise and decoherence</p>
+        <a href="../phase3-coming-soon.html">Phase 3 overview</a>
+      </div>
+    </footer>
+  </body>
+</html>

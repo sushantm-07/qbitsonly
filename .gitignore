@@ -1,7 +1,5 @@
 # Dependencies
 node_modules/
-package-lock.json
-yarn.lock
 
 # Environment variables
 .env
@@ -48,4 +46,3 @@ coverage/
 # Mac
 .DS_Store
 Thumbs.db
-

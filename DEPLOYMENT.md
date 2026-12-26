@@ -1,282 +1,67 @@
-# Deployment Guide for QbitsOnly
+# Deploying QbitsOnly
 
-This guide covers multiple ways to deploy your QbitsOnly quantum learning website to production.
+QbitsOnly is a static site with no build step. The repository is configured for `qbitsonly.com` through `CNAME` and is intended to publish from the root of the `main` branch on GitHub Pages.
 
-## Prerequisites
+Deployment is an external change. Review the diff and run the checks below before pushing; this guide does not assume that every local change is ready for public release.
 
-- Git installed and repository connected to GitHub
-- Domain name configured (qbitsonly.com) if using custom domain
+## Pre-deploy checks
 
-## Deployment Options
-
-### Option 1: GitHub Pages (Recommended - Free & Easy)
-
-1. **Enable GitHub Pages:**
-   - Go to your repository on GitHub
-   - Navigate to Settings → Pages
-   - Under "Source", select "Deploy from a branch"
-   - Select `main` branch and `/ (root)` folder
-   - Click Save
-
-2. **Custom Domain (Optional):**
-   - In the GitHub Pages settings, add your custom domain: `qbitsonly.com`
-   - Update your DNS provider with these records:
-     ```
-     Type: A
-     Name: @
-     Value: 185.199.108.153
-     Value: 185.199.109.153
-     Value: 185.199.110.153
-     Value: 185.199.111.153
-     
-     Type: CNAME
-     Name: www
-     Value: yourusername.github.io
-     ```
-
-3. **HTTPS:**
-   - GitHub Pages automatically provides free SSL certificate
-   - Enable "Enforce HTTPS" in the settings
-
-4. **Deploy:**
-   ```bash
-   git add .
-   git commit -m "Deploy to GitHub Pages"
-   git push origin main
-   ```
-
-Your site will be live at `https://yourusername.github.io/qbitsonly` or your custom domain!
-
----
-
-### Option 2: Netlify (Great for CI/CD)
-
-1. **Sign up** at [netlify.com](https://netlify.com)
-
-2. **Deploy from Git:**
-   - Click "New site from Git"
-   - Connect your GitHub account
-   - Select the `qbitsonly` repository
-   - Build settings (leave empty for static site):
-     - Build command: (leave empty)
-     - Publish directory: `/`
-   - Click "Deploy site"
-
-3. **Custom Domain:**
-   - Go to Site settings → Domain management
-   - Add custom domain: `qbitsonly.com`
-   - Follow the DNS configuration instructions
-
-4. **HTTPS:**
-   - Automatic with Let's Encrypt
-   - Enabled by default
-
-5. **Continuous Deployment:**
-   - Every push to `main` branch automatically deploys
-   - Build previews for pull requests
-
----
-
-### Option 3: Vercel (Fast & Modern)
-
-1. **Sign up** at [vercel.com](https://vercel.com)
-
-2. **Import Project:**
-   - Click "New Project"
-   - Import your Git repository
-   - Framework Preset: Other
-   - No build command needed
-   - Click "Deploy"
-
-3. **Custom Domain:**
-   - Go to Project Settings → Domains
-   - Add `qbitsonly.com`
-   - Update your DNS:
-     ```
-     Type: CNAME
-     Name: @
-     Value: cname.vercel-dns.com
-     ```
-
-4. **Automatic deployments** on every push
-
----
-
-### Option 4: Traditional Web Hosting (cPanel/FTP)
-
-1. **Build the site** (already done - static files)
-
-2. **Upload via FTP:**
-   - Connect to your hosting provider via FTP client (FileZilla, etc.)
-   - Navigate to `public_html` or `www` folder
-   - Upload all files from your project
-
-3. **Alternative - cPanel File Manager:**
-   - Log in to cPanel
-   - Open File Manager
-   - Navigate to `public_html`
-   - Upload all files
-   - Extract if uploaded as .zip
-
-4. **Configure Domain:**
-   - Point your domain to your hosting server's IP
-   - Update nameservers if needed
-
-5. **HTTPS:**
-   - Use Let's Encrypt (usually built into cPanel)
-   - Or purchase SSL certificate from hosting provider
-
----
-
-### Option 5: Amazon S3 + CloudFront
-
-1. **Create S3 Bucket:**
-   ```bash
-   aws s3 mb s3://qbitsonly.com
-   ```
-
-2. **Enable Static Website Hosting:**
-   - Go to S3 bucket → Properties → Static website hosting
-   - Index document: `index.html`
-   - Error document: `index.html`
-
-3. **Upload Files:**
-   ```bash
-   aws s3 sync . s3://qbitsonly.com --exclude ".git/*" --exclude "node_modules/*"
-   ```
-
-4. **Make Public:**
-   - Add bucket policy to allow public read access
-
-5. **CloudFront Distribution:**
-   - Create CloudFront distribution
-   - Origin: Your S3 bucket
-   - Enable HTTPS with AWS Certificate Manager (free)
-
-6. **Configure DNS:**
-   - Point domain to CloudFront distribution
-
----
-
-## Post-Deployment Checklist
-
-- [ ] Test all pages load correctly
-- [ ] Verify all internal links work
-- [ ] Check external links (Quirk simulator, GitHub, etc.)
-- [ ] Test on mobile devices
-- [ ] Verify HTTPS is working
-- [ ] Test Quirk simulator iframe loads
-- [ ] Check Google Search Console submission
-- [ ] Test page load speed (Google PageSpeed Insights)
-- [ ] Verify custom domain works (with and without www)
-- [ ] Test all lessons navigate correctly
-- [ ] Check footer links
-
----
-
-## Performance Optimization
-
-### 1. Enable Compression
-Most hosting platforms enable gzip/brotli automatically. Verify with:
 ```bash
-curl -H "Accept-Encoding: gzip" -I https://qbitsonly.com
+npm ci
+npm test
+git diff --check
+python3 -m http.server 8000
 ```
 
-### 2. Cache Headers
-Add to `.htaccess` (if using Apache):
-```apache
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
-</IfModule>
-```
+Then inspect `http://localhost:8000` at desktop and mobile widths. At minimum, verify:
 
-### 3. CDN for Assets
-- Google Fonts already on CDN
-- Consider Cloudflare for additional caching
+- the mobile menu, skip links, visible focus, and keyboard-only navigation;
+- every lab’s default state, minimum and maximum controls, error feedback, and reset/repeat behavior;
+- the Quirk embed and its fallback link;
+- Phase 3 progress and capstone checklists without entering sensitive information;
+- `404.html`, `privacy.html`, `sitemap.xml`, and `robots.txt`;
+- reduced motion with the operating-system preference enabled.
 
----
+## GitHub Pages
 
-## SEO Setup
+1. Commit the reviewed files to a feature branch and open a pull request.
+2. After review, merge or push to `main`.
+3. In repository **Settings → Pages**, use **Deploy from a branch**, select `main`, and select `/(root)`.
+4. Set the custom domain to `qbitsonly.com` and keep the root `CNAME` file.
+5. Configure DNS using the current values in GitHub’s official custom-domain guide rather than copying stale addresses from this repository.
+6. After certificate provisioning, enable **Enforce HTTPS**.
 
-1. **Google Search Console:**
-   - Add property: `https://qbitsonly.com`
-   - Submit sitemap: `https://qbitsonly.com/sitemap.txt`
+Official references:
 
-2. **Google Analytics (Optional):**
-   - Create GA4 property
-   - Add tracking code to all pages
+- [Configure a Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+- [Manage a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+- [Secure a Pages site with HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)
 
-3. **Meta Tags:**
-   - Already included in all pages
-   - Update Open Graph images if desired
+## Post-deploy verification
 
----
+Run these checks against both the custom domain and the GitHub Pages origin if it remains exposed:
 
-## Monitoring
-
-1. **Uptime Monitoring:**
-   - [UptimeRobot](https://uptimerobot.com) - Free
-   - [Pingdom](https://pingdom.com)
-
-2. **Analytics:**
-   - Google Analytics
-   - [Plausible](https://plausible.io) - Privacy-friendly alternative
-
----
-
-## Quick Deploy Script
-
-Create `deploy.sh`:
 ```bash
-#!/bin/bash
-echo "Deploying QbitsOnly..."
-git add .
-git commit -m "Update content"
-git push origin main
-echo "Deployed! Check your hosting platform for build status."
+curl -I https://qbitsonly.com/
+curl -I https://qbitsonly.com/phase3/module-3-0.html
+curl -I https://qbitsonly.com/does-not-exist
 ```
 
-Make executable:
-```bash
-chmod +x deploy.sh
-```
+Confirm:
 
-Run:
-```bash
-./deploy.sh
-```
+- HTTP redirects to HTTPS and the certificate covers the intended hostname;
+- CSS and JavaScript load without mixed content or console errors;
+- canonical navigation does not escape to an incorrect path;
+- the current sitemap is accepted by search tools;
+- analytics is absent before consent and loads only after an explicit opt-in;
+- no source maps, environment files, editor files, secrets, or private datasets were published.
 
----
+GitHub Pages controls the hosting response headers. If the project later requires a strict response-header Content Security Policy, HSTS tuning, or other custom security headers, use a hosting layer that supports those headers and test the policy in report-only mode before enforcement.
 
-## Troubleshooting
+## Rollback
 
-### Issue: Custom domain not working
-- Wait 24-48 hours for DNS propagation
-- Check DNS records with `dig qbitsonly.com` or online DNS checker
-- Verify nameservers point to hosting provider
+Use a normal Git revert of the release commit and push the reviewed revert. Do not force-push the shared branch. Confirm the Pages deployment workflow completes, then repeat the post-deploy checks.
 
-### Issue: HTTPS showing warning
-- Wait for SSL certificate provisioning (can take a few hours)
-- Verify domain ownership with hosting provider
-- Check that HTTPS is enforced in settings
+## Other static hosts
 
-### Issue: Quirk simulator not loading
-- Check iframe CSP headers
-- Verify external site is accessible
-- Check browser console for errors
-
----
-
-## Support
-
-For deployment issues:
-- GitHub Issues: https://github.com/decode007/qbitsonly/issues
-- Platform-specific documentation linked above
-
----
-
-**Recommended:** Start with **GitHub Pages** for simplicity, then move to **Netlify** or **Vercel** if you need more features (analytics, forms, serverless functions, etc.)
-
+Netlify, Cloudflare Pages, Vercel, object storage plus a CDN, and conventional static hosting can all serve this directory. Preserve the `404.html` behavior, HTTPS redirects, cache HTML conservatively, fingerprint or revalidate CSS/JS changes, and configure security headers at the host. Remove or ignore `CNAME` if the chosen platform does not use it.

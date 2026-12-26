@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Module 3.7 introduces quantum circuit construction, statevector and shot tests, debugging, reproducibility, noise-aware testing and resource checks."
+    />
+    <title>3.7 Quantum Software Engineering | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/phase3.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/phase3-labs.js" defer></script>
+  </head>
+  <body class="p3-page">
+    <a class="p3-skip-link" href="#lesson">Skip to lesson</a>
+    <header class="p3-header">
+      <div class="container p3-header-row">
+        <a class="p3-brand" href="../index.html" aria-label="QbitsOnly home"
+          ><span class="p3-brand-mark" aria-hidden="true">|ψ⟩</span
+          ><span>QbitsOnly</span></a
+        ><button
+          class="p3-nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="phase3-site-nav"
+        >
+          Menu
+        </button>
+        <nav
+          class="p3-site-nav"
+          id="phase3-site-nav"
+          data-phase3-nav
+          aria-label="Primary navigation"
+        >
+          <a href="../index.html">Home</a
+          ><a href="../index.html#lessons">Learning path</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../phase3-coming-soon.html">Phase 3</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="p3-module-strip" aria-label="Phase 3 modules">
+      <div class="container">
+        <ol class="p3-module-list">
+          <li><a href="module-3-0.html">3.0 Hardware</a></li>
+          <li><a href="module-3-1.html">3.1 Noise</a></li>
+          <li><a href="module-3-2.html">3.2 QEC</a></li>
+          <li><a href="module-3-3.html">3.3 Fault tolerance</a></li>
+          <li><a href="module-3-4.html">3.4 VQE</a></li>
+          <li><a href="module-3-5.html">3.5 QAOA</a></li>
+          <li><a href="module-3-6.html">3.6 QML</a></li>
+          <li>
+            <a href="module-3-7.html" aria-current="page">3.7 Engineering</a>
+          </li>
+          <li><a href="capstone.html">Capstone</a></li>
+        </ol>
+      </div>
+    </nav>
+    <main id="lesson">
+      <header class="p3-module-hero">
+        <div class="container">
+          <p class="p3-module-label">Module 3.7 · Build evidence, not demos</p>
+          <h1>Quantum Software Engineering</h1>
+          <p class="p3-lede">
+            Reliable quantum software needs layered tests: exact mathematical
+            checks, statistical measurement checks, noise-aware expectations,
+            compilation/resource budgets and carefully recorded hardware
+            comparisons.
+          </p>
+        </div>
+      </header>
+      <div class="p3-section">
+        <div class="container p3-content-layout">
+          <article class="p3-content">
+            <section id="construction">
+              <h2>Construct circuits with explicit intent</h2>
+              <p>
+                A circuit should state its qubit ordering, initial state,
+                parameters, measurement bases and expected classical-bit
+                mapping. Wrap repeated subcircuits behind clear functions,
+                validate parameter ranges and separate circuit construction from
+                execution configuration.
+              </p>
+              <p>
+                Before optimizing, keep a readable reference implementation. A
+                visually shorter circuit can still be slower on hardware if its
+                gates decompose poorly or violate connectivity.
+              </p>
+            </section>
+
+            <section id="layers">
+              <h2>A practical test pyramid</h2>
+              <div class="p3-table-wrap">
+                <table class="p3-table">
+                  <thead>
+                    <tr>
+                      <th>Layer</th>
+                      <th>Question</th>
+                      <th>Typical evidence</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Static/resource</td>
+                      <td>Does the circuit fit budgets?</td>
+                      <td>Qubits, depth, operation counts, parameters</td>
+                    </tr>
+                    <tr>
+                      <td>Exact statevector</td>
+                      <td>Is ideal unitary logic correct?</td>
+                      <td>Norm, amplitudes, fidelity, expectation values</td>
+                    </tr>
+                    <tr>
+                      <td>Shot simulation</td>
+                      <td>Do sampled outcomes match probabilities?</td>
+                      <td>Seeded counts and statistical tolerance</td>
+                    </tr>
+                    <tr>
+                      <td>Noise-aware simulation</td>
+                      <td>Does the test degrade as expected?</td>
+                      <td>Distribution distance, confidence intervals</td>
+                    </tr>
+                    <tr>
+                      <td>Hardware comparison</td>
+                      <td>Does a calibrated device preserve the signal?</td>
+                      <td>Backend, time, transpiled circuit, job metadata</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="assertions">
+              <h2>Assertions should match the evidence</h2>
+              <p>Exact simulation supports tight deterministic assertions:</p>
+              <pre><code>assert abs(sum(probabilities) - 1.0) &lt; 1e-10
+assert probability("01") == 0.0
+assert circuit_depth &lt;= depth_budget</code></pre>
+              <p>
+                Shot tests are statistical. Requiring exactly 500 zeros from
+                1,000 fair samples is a brittle test. Instead choose a tolerance
+                from the expected variance, or use a goodness-of-fit test with a
+                pre-declared significance level. A passing statistical test does
+                not prove equality; it says the observed difference was not
+                large enough to reject under that test.
+              </p>
+            </section>
+
+            <section id="experiment">
+              <h2>Build, simulate and test a small circuit</h2>
+              <p>
+                <strong>Predict:</strong> The default Bell circuit should
+                support only 00 and 11. What happens to a strict support
+                assertion when even a small readout error is introduced?
+              </p>
+              <div class="p3-lab" data-lab="testing">
+                <div class="p3-lab-header">
+                  <div>
+                    <h3>Validated circuit test bench</h3>
+                    <p>
+                      Use a tiny allow-listed circuit language. The browser
+                      never evaluates the text as code.
+                    </p>
+                  </div>
+                  <span class="p3-lab-badge">Up to 5 qubits</span>
+                </div>
+                <div class="p3-controls">
+                  <div class="p3-control">
+                    <label for="test-qubits">Qubits</label
+                    ><input
+                      id="test-qubits"
+                      data-field="qubits"
+                      type="number"
+                      min="1"
+                      max="5"
+                      step="1"
+                      value="2"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="test-shots">Shots</label
+                    ><input
+                      id="test-shots"
+                      data-field="shots"
+                      type="number"
+                      min="100"
+                      max="10000"
+                      step="100"
+                      value="1000"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="test-seed">Random seed</label
+                    ><input
+                      id="test-seed"
+                      data-field="seed"
+                      type="number"
+                      min="1"
+                      max="4294967295"
+                      step="1"
+                      value="73"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="test-readout">Readout-flip probability</label
+                    ><input
+                      id="test-readout"
+                      data-field="readout"
+                      type="number"
+                      min="0"
+                      max="0.5"
+                      step="0.01"
+                      value="0"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="test-depth">Depth budget</label
+                    ><input
+                      id="test-depth"
+                      data-field="depth-limit"
+                      type="number"
+                      min="1"
+                      max="100"
+                      step="1"
+                      value="3"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="test-cx">CX budget</label
+                    ><input
+                      id="test-cx"
+                      data-field="cx-limit"
+                      type="number"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value="1"
+                    />
+                  </div>
+                  <div class="p3-control">
+                    <label for="test-expected">Expected bitstrings</label
+                    ><input
+                      id="test-expected"
+                      data-field="expected"
+                      type="text"
+                      maxlength="200"
+                      value="00,11"
+                    />
+                    <p class="p3-control-hint">
+                      Comma separated; length must equal the qubit count.
+                      Display order is q[n−1]…q0, with q0 on the right.
+                    </p>
+                  </div>
+                  <div class="p3-control">
+                    <label for="test-program">Circuit instructions</label
+                    ><textarea
+                      id="test-program"
+                      data-field="program"
+                      maxlength="2000"
+                      spellcheck="false"
+                    >
+H 0
+CX 0 1
+M ALL</textarea
+                    >
+                    <p class="p3-control-hint">
+                      Allowed: H q, X q, CX control target, M ALL.
+                    </p>
+                  </div>
+                </div>
+                <div class="p3-lab-actions">
+                  <button class="p3-button" type="button" data-action="run">
+                    Validate and run tests
+                  </button>
+                </div>
+                <div
+                  class="p3-output"
+                  data-role="output"
+                  tabindex="-1"
+                  aria-live="polite"
+                ></div>
+                <noscript class="p3-noscript"
+                  >Enable JavaScript to run this local experiment.</noscript
+                >
+              </div>
+              <p>
+                <strong>Explain:</strong> the lab parses a strict grammar,
+                evolves an exact complex statevector, estimates parallel depth
+                from qubit dependencies, samples with a repeatable seed and
+                optionally flips classical readout bits.
+              </p>
+              <p>
+                <strong>Challenge:</strong> set readout error to 0.02. Replace
+                the brittle “no unexpected sample” assertion in a real test plan
+                with a justified tolerance and enough shots to detect a
+                meaningful regression.
+              </p>
+            </section>
+
+            <section id="debugging">
+              <h2>Debug from smallest invariant outward</h2>
+              <ol>
+                <li>
+                  Check dimensions, qubit/bit order and parameter binding.
+                </li>
+                <li>
+                  Inspect the state after small prefixes in exact simulation.
+                </li>
+                <li>Measure conserved quantities or symmetries.</li>
+                <li>Compare two independent implementations on tiny cases.</li>
+                <li>
+                  Transpile and inspect the mapped circuit before hardware
+                  execution.
+                </li>
+                <li>Introduce one noise mechanism at a time.</li>
+              </ol>
+              <p>
+                Measurement changes the state, so “print debugging” by inserting
+                measurements can alter later behaviour. Use simulator snapshots
+                or prefix circuits where appropriate, and keep those diagnostics
+                out of the production circuit.
+              </p>
+            </section>
+
+            <section id="reproducibility">
+              <h2>Reproducibility is configuration, not just source code</h2>
+              <p>
+                Record software versions, circuit source, parameter values,
+                random seeds, shot counts, simulator method/noise model, backend
+                identity, calibration time, transpiler settings and the
+                transpiled circuit. A seed controls pseudorandom sampling; it
+                does not make hardware noise deterministic.
+              </p>
+              <p>
+                Hardware comparisons should use the same observable and
+                post-processing as simulation. Report uncertainty and avoid
+                choosing only the best run. Device data can drift, so a result
+                without date and calibration context is incomplete.
+              </p>
+            </section>
+
+            <section id="optimization">
+              <h2>Resource measurement before optimization</h2>
+              <p>
+                Track width, depth, total operations, two-qubit gates,
+                measurement groups and expected shots. After transpilation,
+                measure again—the mapped counts are what the processor receives.
+                Optimize only after a test captures intended behaviour, then
+                re-run all exact and statistical checks.
+              </p>
+              <div class="p3-callout p3-callout-warning">
+                <strong>Common misconception:</strong> a circuit that passes an
+                ideal statevector test is not “hardware ready.” Exact
+                correctness is necessary, while noise tolerance, mapping,
+                calibration and execution constraints are separate properties.
+              </div>
+            </section>
+
+            <section id="self-test">
+              <h2>Self-test</h2>
+              <details class="p3-self-test">
+                <summary>
+                  Why should a measurement-based unit test use a seed?
+                </summary>
+                <p>
+                  A seed makes simulator sampling repeatable, which helps
+                  reproduce failures. It should be paired with additional seeds
+                  or statistical analysis so the test does not overfit one
+                  random stream.
+                </p>
+              </details>
+              <details class="p3-self-test">
+                <summary>
+                  When should resource assertions be measured: before or after
+                  transpilation?
+                </summary>
+                <p>
+                  Both. Pre-transpilation metrics protect algorithm-level
+                  structure; post-transpilation metrics reveal device-native
+                  routing and decomposition cost.
+                </p>
+              </details>
+            </section>
+
+            <section id="sources" class="p3-sources">
+              <h2>Sources and further learning</h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.primitives.StatevectorSampler"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Qiskit StatevectorSampler — exact state evolution with
+                    finite-shot sampling</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.QuantumCircuit"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Qiskit QuantumCircuit — depth, size and operation-count
+                    APIs</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/docs/en/guides/local-simulators"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Documentation — simulator choices and
+                    hardware-aware testing</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <div class="p3-complete-panel">
+              <h2>Module checkpoint</h2>
+              <p>
+                You are ready when you can choose different assertions for exact
+                states, finite samples and noisy hardware.
+              </p>
+              <button
+                class="p3-button p3-button-secondary"
+                type="button"
+                data-complete-module="3.7"
+                aria-pressed="false"
+              >
+                Mark module complete
+              </button>
+            </div>
+            <nav class="p3-lesson-nav" aria-label="Lesson navigation">
+              <a href="module-3-6.html"
+                ><span>Previous</span>3.6 Quantum machine learning</a
+              ><a href="capstone.html"><span>Next</span>Phase 3 capstone</a>
+            </nav>
+          </article>
+          <aside class="p3-toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#construction">Construction</a></li>
+              <li><a href="#layers">Test pyramid</a></li>
+              <li><a href="#assertions">Assertions</a></li>
+              <li><a href="#experiment">Circuit test bench</a></li>
+              <li><a href="#debugging">Debugging</a></li>
+              <li><a href="#reproducibility">Reproducibility</a></li>
+              <li><a href="#optimization">Resources</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="p3-footer">
+      <div class="container p3-footer-row">
+        <p>Module 3.7 · Quantum software engineering</p>
+        <a href="../phase3-coming-soon.html">Phase 3 overview</a>
+      </div>
+    </footer>
+  </body>
+</html>

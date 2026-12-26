@@ -1,135 +1,90 @@
-# QbitsOnly - Learn Quantum Computing
+# QbitsOnly
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+QbitsOnly is a free, open-source learning site for quantum computing. It moves from quantum foundations to gates and algorithms, then beyond ideal circuits into noise, error correction, hybrid algorithms, and quantum software engineering.
 
-## 🚀 About
+The site is intentionally a lightweight static project: semantic HTML, CSS, and dependency-free browser JavaScript. No build step, account, or backend is required.
 
-**QbitsOnly** is a free, open-source quantum computing education platform designed for complete beginners. Learn quantum mechanics, qubits, quantum gates, and quantum algorithms through clear explanations and interactive simulations.
+## What learners can do
 
-## ✨ Features
+- Follow Phases 0–3 in order, with clear prerequisites and outcomes.
+- Use the **Predict → Experiment → Explain → Challenge** pattern throughout the lessons.
+- Run local educational simulations for interference, phase, gates, Bell correlations, Grover amplification, noise channels, error correction, VQE, QAOA, quantum kernels, and circuit testing.
+- Compare quantum models with appropriate classical baselines.
+- Read evidence labels that distinguish established results, engineering limits, and active research.
+- Review common misconceptions on the dedicated myth-versus-reality page.
 
-- 📚 **10+ Comprehensive Lessons** - From wave-particle duality to quantum algorithms
-- 🎮 **Interactive Simulator** - Experiment with quantum circuits using Quirk
-- 🎨 **Beautiful Modern UI** - Responsive design that works on all devices
-- 🔬 **Hands-On Learning** - Build real quantum circuits and see results in real-time
-- 🆓 **100% Free** - No paywalls, no ads, completely open source
+Browser simulations are labelled educational models. They do not claim to execute on quantum hardware or demonstrate practical quantum advantage.
 
-## 📖 Learning Path
+## Learning path
 
-### Module 1: Quantum Foundations
-1. Wave-Particle Duality
-2. What is a Qubit?
-3. Superposition Explained
-4. Quantum Measurement
+- **Phase 0 — Foundations:** scientific models, probability, interference, measurement, and quantum phenomena in nature.
+- **Phase 1 — Qubits and circuits:** statevectors, phase, single-qubit gates, entanglement, and a guided circuit lab.
+- **Phase 2 — Algorithms:** Deutsch–Jozsa, Grover search, and Shor period finding, including honest complexity assumptions.
+- **Phase 3 — Beyond the ideal circuit:** hardware constraints, noise, error correction, fault tolerance, VQE, QAOA, QML, software engineering, and a capstone.
 
-### Module 2: Quantum Gates & Circuits
-5. Single-Qubit Gates
-6. Multi-Qubit Gates
-7. Quantum Entanglement
+Start at [qbitsonly.com](https://qbitsonly.com) or open `index.html` from a local server.
 
-### Module 3: Quantum Algorithms
-8. Deutsch-Jozsa Algorithm
-9. Grover's Search Algorithm
-10. Shor's Algorithm
+## Local development
 
-## 🛠️ Technologies Used
+Requirements:
 
-- **HTML5** - Semantic markup
-- **CSS3** - Modern styling with CSS Grid and Flexbox
-- **JavaScript** - Interactive features and animations
-- **Quirk** - Quantum circuit simulator by Craig Gidney
+- Python 3 for the simplest local server.
+- Node.js 18 or newer only for repository validation and formatting.
 
-## 🚀 Getting Started
-
-### Local Development
-
-1. Clone the repository:
 ```bash
 git clone https://github.com/decode007/qbitsonly.git
 cd qbitsonly
+npm ci
+npm start
 ```
 
-2. Open `index.html` in your browser or use a local server:
+Open `http://localhost:8000`.
+
+Run the repository checks before submitting a change:
+
 ```bash
-# Using Python
-python -m http.server 8000
-
-# Using Node.js
-npx serve
-
-# Using PHP
-php -S localhost:8000
+npm test
 ```
 
-3. Navigate to `http://localhost:8000` in your browser
+This checks local links and fragments, page metadata, duplicate IDs, form labels, iframe restrictions, unsafe browser sinks, JavaScript syntax, notebook JSON, accidental credentials, the Phase 3 numerical models, and CSS rules.
 
-## 📂 Project Structure
+## Project structure
 
-```
+```text
 qbitsonly/
-├── index.html              # Landing page
-├── quirk.html             # Quantum simulator playground
-├── css/
-│   └── style.css          # Main stylesheet
-├── js/
-│   └── main.js            # Interactive functionality
-├── lessons/
-│   ├── lesson1.html       # Wave-Particle Duality
-│   ├── lesson2.html       # What is a Qubit?
-│   ├── lesson3.html       # Superposition
-│   └── ...                # More lessons
-├── notebooks/
-│   └── intro_to_qubits.ipynb  # Jupyter notebooks
-└── README.md
+├── index.html                 # Home and complete learning path
+├── myths.html                 # Myth-versus-reality reference
+├── quantum-nature.html        # Evidence-aware quantum nature lesson
+├── phase3-coming-soon.html    # Phase 3 overview (legacy URL retained)
+├── phase3/                    # Eight Phase 3 modules and capstone
+├── lessons/                   # Phases 0–2 lessons
+├── css/                       # Shared and lab-specific styles
+├── js/                        # Shared behavior and simulation engines
+├── notebooks/                 # Executable dependency-free introduction
+├── scripts/                   # Repository validation
+├── privacy.html               # Analytics and local-storage disclosure
+└── EDITORIAL_GUIDE.md         # Scientific and simulation standards
 ```
 
-## 🤝 Contributing
+## Content and code standards
 
-Contributions are welcome! Whether it's:
+- Use established public science and cite authoritative sources.
+- Separate query complexity from wall-clock performance.
+- State assumptions about noise, oracles, state preparation, data loading, and classical comparison.
+- Never imply a browser sample came from physical hardware.
+- Use semantic controls, keyboard-visible focus, reduced-motion support, and text alternatives.
+- Construct dynamic output with safe DOM APIs such as `textContent` and `createElement`; do not evaluate learner input.
 
-- 🐛 Bug fixes
-- ✨ New features
-- 📝 Documentation improvements
-- 🎨 Design enhancements
-- 📚 Additional lessons or examples
+See [EDITORIAL_GUIDE.md](EDITORIAL_GUIDE.md) and [CONTRIBUTING.md](CONTRIBUTING.md) before adding a lesson or simulation.
 
-Please feel free to submit a Pull Request.
+## Deployment
 
-### Contribution Guidelines
+The production domain is configured by `CNAME` for GitHub Pages. See [DEPLOYMENT.md](DEPLOYMENT.md) for the deployment checklist, HTTPS guidance, custom-domain notes, and post-deploy tests.
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+Analytics is optional and consent-aware. See [ANALYTICS_SETUP.md](ANALYTICS_SETUP.md) and [privacy.html](privacy.html).
 
-## 📄 License
+## License and acknowledgements
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+QbitsOnly is released under the [MIT License](LICENSE). The optional circuit playground embeds [Quirk](https://algassert.com/quirk) by Craig Gidney in a restricted iframe. External source links remain the property of their respective authors and publishers.
 
-## 🙏 Acknowledgments
-
-- **Quirk** - Quantum circuit simulator by Craig Gidney (https://algassert.com/quirk)
-- **IBM Quantum** - For making quantum computing accessible
-- **Qiskit** - Open-source quantum computing framework
-- All contributors and quantum computing educators
-
-## 📚 Additional Resources
-
-- [Qiskit Documentation](https://qiskit.org/documentation/)
-- [IBM Quantum Experience](https://quantum-computing.ibm.com/)
-- [Microsoft Quantum Development Kit](https://azure.microsoft.com/en-us/resources/development-kit/quantum-computing/)
-- [Quantum Computing Stack Exchange](https://quantumcomputing.stackexchange.com/)
-
-## 🌟 Show Your Support
-
-If you find this project helpful, please consider giving it a ⭐ on GitHub!
-
-## 📧 Contact
-
-- Website: [qbitsonly.com](https://qbitsonly.com)
-- GitHub: [@decode007](https://github.com/decode007)
-
----
-
-**Built with ❤️ for the quantum computing community**
+Contributions and corrections are welcome through [GitHub issues and pull requests](https://github.com/decode007/qbitsonly).

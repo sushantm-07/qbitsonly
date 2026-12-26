@@ -3,6 +3,7 @@
 ## Brand Identity
 
 ### Logo & Icon
+
 - **Qubit Icon**: Circular gradient (cyan to purple) with orbiting elements
 - **Typography**: "QbitsOnly" in Inter Bold
 - **Theme**: Quantum/Space/Technology
@@ -12,37 +13,38 @@
 ## Color System
 
 ### Primary Colors
+
 ```css
---primary: #00d4ff        /* Electric Cyan - Main brand color */
---primary-light: #33ddff  /* Hover states */
---primary-dark: #0099cc   /* Pressed states */
+--primary: #00d4ff /* Electric Cyan - Main brand color */ --primary-light:
+  #33ddff /* Hover states */ --primary-dark: #0099cc /* Pressed states */;
 ```
 
 ### Secondary Colors
+
 ```css
---secondary: #9b59b6      /* Quantum Purple - Accents */
---accent: #ff6b6b         /* Energy Red - Important highlights */
+--secondary: #9b59b6 /* Quantum Purple - Accents */ --accent: #ff6b6b
+  /* Energy Red - Important highlights */;
 ```
 
 ### Background Colors
+
 ```css
---bg-primary: #0a0e27     /* Deep space - Main background */
---bg-secondary: #121736   /* Slightly lighter - Sections */
---bg-tertiary: #1a1f3a    /* Card headers */
---bg-card: #1e2442        /* Cards and modules */
+--bg-primary: #0a0e27 /* Deep space - Main background */ --bg-secondary: #121736
+  /* Slightly lighter - Sections */ --bg-tertiary: #1a1f3a /* Card headers */
+  --bg-card: #1e2442 /* Cards and modules */;
 ```
 
 ### Text Colors
+
 ```css
---text-primary: #ffffff   /* Headings, important text */
---text-secondary: #b8c5d6 /* Body text, readable */
---text-muted: #6b7a90     /* Labels, metadata */
+--text-primary: #ffffff /* Headings, important text */ --text-secondary: #b8c5d6
+  /* Body text, readable */ --text-muted: #6b7a90 /* Labels, metadata */;
 ```
 
 ### Utility Colors
+
 ```css
---border: #2a3150         /* Subtle borders */
---shadow: rgba(0,0,0,0.3) /* Depth and elevation */
+--border: #2a3150 /* Subtle borders */ --shadow: rgba(0, 0, 0, 0.3) /* Depth and elevation */;
 ```
 
 ---
@@ -50,10 +52,12 @@
 ## Typography
 
 ### Font Families
+
 - **Primary**: Inter (Sans-serif) - Clean, modern, highly readable
 - **Monospace**: JetBrains Mono - Code examples, technical content
 
 ### Font Sizes
+
 ```
 Hero Title:      3.5rem (56px)
 Section Title:   2.5rem (40px)
@@ -65,6 +69,7 @@ Small:           0.875rem (14px)
 ```
 
 ### Font Weights
+
 - Light: 300 (decorative)
 - Regular: 400 (body text)
 - Medium: 500 (emphasis)
@@ -78,6 +83,7 @@ Small:           0.875rem (14px)
 ### Buttons
 
 **Primary Button**
+
 - Background: Linear gradient (cyan to darker cyan)
 - Color: Dark blue
 - Padding: 14px 32px
@@ -86,6 +92,7 @@ Small:           0.875rem (14px)
 - Hover: Lift up 2px, stronger shadow
 
 **Secondary Button**
+
 - Background: Transparent
 - Border: 2px solid cyan
 - Color: Cyan
@@ -94,6 +101,7 @@ Small:           0.875rem (14px)
 ### Cards
 
 **Feature Card**
+
 - Background: Dark card color
 - Padding: 32px
 - Border-radius: 16px
@@ -101,6 +109,7 @@ Small:           0.875rem (14px)
 - Hover: Lift up 8px, cyan border, cyan glow
 
 **Lesson Module Card**
+
 - Background: Card color
 - Header: Tertiary background
 - Border-radius: 16px
@@ -109,24 +118,28 @@ Small:           0.875rem (14px)
 ### Info Boxes
 
 **Standard Info Box**
+
 - Background: rgba(cyan, 0.1)
 - Border-left: 4px solid cyan
 - Padding: 24px
 - Border-radius: 8px
 
 **Warning/Important Box**
+
 - Background: rgba(red, 0.1)
 - Border-left: 4px solid red
 
 ### Navigation
 
 **Header**
+
 - Position: Sticky top
 - Background: rgba(dark, 0.95) + blur
 - Border-bottom: 1px border
 - Backdrop-filter: blur(10px)
 
 **Nav Links**
+
 - Color: Secondary text
 - Hover: Cyan color
 - Active: Cyan underline (slide in from left)
@@ -136,6 +149,7 @@ Small:           0.875rem (14px)
 ## Animation & Motion
 
 ### Transitions
+
 - **Default**: 0.3s ease
 - **Quick**: 0.2s ease
 - **Slow**: 0.6s ease
@@ -143,18 +157,21 @@ Small:           0.875rem (14px)
 ### Keyframe Animations
 
 **Pulse (Qubit Icon)**
+
 ```
 0%, 100%: box-shadow small
 50%: box-shadow large, fade out
 ```
 
 **Float (Quantum Sphere)**
+
 ```
 0%, 100%: translateY(0)
 50%: translateY(-20px)
 ```
 
 **Rotate (Orbits)**
+
 ```
 from: rotate(0deg)
 to: rotate(360deg)
@@ -162,6 +179,7 @@ Duration: 15-35s
 ```
 
 **Fade In (Content)**
+
 ```
 opacity: 0 → 1
 transform: translateY(20px) → translateY(0)
@@ -173,6 +191,7 @@ Duration: 0.6s
 ## Layout System
 
 ### Container
+
 - Max-width: 1200px
 - Padding: 0 24px
 - Margin: 0 auto
@@ -180,18 +199,21 @@ Duration: 0.6s
 ### Grid Systems
 
 **Features Grid**
+
 ```
 grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))
 gap: 32px
 ```
 
 **Lessons Grid**
+
 ```
 grid-template-columns: repeat(auto-fit, minmax(350px, 1fr))
 gap: 32px
 ```
 
 ### Spacing Scale
+
 ```
 8px   - Tiny gaps
 16px  - Small spacing
@@ -215,11 +237,12 @@ Small:       < 480px
 ```
 
 ### Mobile Adaptations
+
 - Grid: 1 column
 - Font sizes: Reduced by ~0.5rem
 - Padding: Reduced by ~40%
 - Stack hero content
-- Hamburger menu (structure ready)
+- Keyboard- and touch-operable responsive navigation with Escape handling
 
 ---
 
@@ -228,6 +251,7 @@ Small:       < 480px
 ### Gradients
 
 **Text Gradient (Headings)**
+
 ```css
 background: linear-gradient(135deg, white, cyan)
 -webkit-background-clip: text
@@ -235,35 +259,41 @@ background: linear-gradient(135deg, white, cyan)
 ```
 
 **Button Gradient**
+
 ```css
-background: linear-gradient(135deg, cyan, dark-cyan)
+background: linear-gradient(135deg, cyan, dark-cyan);
 ```
 
 **Icon Gradient**
+
 ```css
-background: linear-gradient(135deg, cyan, purple)
+background: linear-gradient(135deg, cyan, purple);
 ```
 
 ### Shadows
 
 **Card Hover**
+
 ```css
-box-shadow: 0 12px 40px rgba(cyan, 0.2)
+box-shadow: 0 12px 40px rgba(cyan, 0.2);
 ```
 
 **Button**
+
 ```css
-box-shadow: 0 4px 20px rgba(cyan, 0.3)
+box-shadow: 0 4px 20px rgba(cyan, 0.3);
 ```
 
 **Depth**
+
 ```css
-box-shadow: 0 8px 30px rgba(0,0,0,0.3)
+box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
 ```
 
 ### Blur Effects
+
 ```css
-backdrop-filter: blur(10px)  /* Header */
+backdrop-filter: blur(10px); /* Header */
 ```
 
 ---
@@ -271,6 +301,7 @@ backdrop-filter: blur(10px)  /* Header */
 ## Iconography
 
 ### Emoji System
+
 - 💡 Key concepts/insights
 - 🎯 Takeaways/summaries
 - 🚀 Getting started/launch
@@ -282,6 +313,7 @@ backdrop-filter: blur(10px)  /* Header */
 - → Navigation/next
 
 ### SVG Illustrations
+
 - Quantum sphere with orbits (animated)
 - Pulsing qubit icon
 - Double-slit experiment diagram
@@ -293,22 +325,27 @@ backdrop-filter: blur(10px)  /* Header */
 ## Page Layouts
 
 ### Homepage
+
 1. Hero (full viewport)
+
    - Badge, title, subtitle
    - Two CTA buttons
    - Stats row
    - Quantum sphere visual
 
 2. Features (gray bg)
+
    - 4-column grid
    - Icon, title, description
 
 3. Lessons (dark bg)
+
    - 3 modules as cards
    - Lesson items inside
    - CTA box at end
 
 4. About (gray bg)
+
    - Centered content
    - Feature checklist
 
@@ -317,6 +354,7 @@ backdrop-filter: blur(10px)  /* Header */
    - Links, resources
 
 ### Lesson Pages
+
 1. Header (sticky)
 2. Lesson header (colored bg)
    - Meta tags
@@ -334,11 +372,13 @@ backdrop-filter: blur(10px)  /* Header */
 ## Accessibility
 
 ### Color Contrast
+
 - All text meets WCAG AA standards
 - Cyan on dark: 7:1+ ratio
 - White on dark: 12:1+ ratio
 
 ### Interactive Elements
+
 - Focus indicators
 - ARIA labels on icons
 - Semantic HTML
@@ -350,6 +390,7 @@ backdrop-filter: blur(10px)  /* Header */
 ## Brand Voice
 
 ### Tone
+
 - Friendly but professional
 - Enthusiastic about quantum
 - Clear and educational
@@ -357,6 +398,7 @@ backdrop-filter: blur(10px)  /* Header */
 - Avoiding jargon when possible
 
 ### Content Principles
+
 1. Explain simply first
 2. Build complexity gradually
 3. Use analogies
@@ -368,6 +410,7 @@ backdrop-filter: blur(10px)  /* Header */
 ## Design Patterns
 
 ### Page Structure
+
 ```
 Header (sticky)
 ↓
@@ -379,6 +422,7 @@ Footer
 ```
 
 ### Content Flow
+
 ```
 Introduction
 ↓
@@ -392,6 +436,7 @@ Next Steps/CTA
 ```
 
 ### Interactive Pattern
+
 ```
 Learn Concept
 ↓
@@ -409,6 +454,7 @@ Next Lesson
 ## Implementation Notes
 
 ### CSS Organization
+
 1. Reset & Base
 2. CSS Variables
 3. Typography
@@ -419,6 +465,7 @@ Next Lesson
 8. Animations
 
 ### Performance
+
 - No external images (SVG only)
 - Google Fonts with preconnect
 - Minimal JavaScript
@@ -426,6 +473,7 @@ Next Lesson
 - Lazy loading ready
 
 ### Browser Support
+
 - Chrome/Edge: Full support
 - Firefox: Full support
 - Safari: Full support
@@ -436,6 +484,7 @@ Next Lesson
 ## Future Expansion Ideas
 
 ### Components to Add
+
 - [ ] Progress tracker
 - [ ] Search bar
 - [ ] Video embeds
@@ -445,6 +494,7 @@ Next Lesson
 - [ ] Dark/light toggle
 
 ### Visual Enhancements
+
 - [ ] More animated diagrams
 - [ ] Interactive Bloch sphere
 - [ ] Quantum gate visualizer
@@ -454,4 +504,3 @@ Next Lesson
 ---
 
 This design system ensures consistency, professionalism, and scalability as the site grows! 🎨
-

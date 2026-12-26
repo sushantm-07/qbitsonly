@@ -1,360 +1,252 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="The Bloch sphere - the most important visualization tool in quantum computing. Learn why quantum gates are rotations, not logic." />
-  <title>Phase 1.1: The Bloch Sphere | QbitsOnly</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-</head>
-<body>
-  <header>
-        <nav class="container">
-            <a href="../index.html" style="text-decoration: none; color: inherit;">
-                <h1 class="logo">QbitsOnly</h1>
-            </a>
-            <ul class="nav-links">
-                <li><a href="../index.html#lessons">Roadmap</a></li>
-                <li><a href="../glossary.html">Glossary</a></li>
-                <li><a href="../getting-started.html">Get Started</a></li>
-                <li><a href="../quantum-nature.html">Nature</a></li>
-                <li><a href="../index.html#about">About</a></li>
-            </ul>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore single-qubit states and gates on an interactive Bloch sphere."
+    />
+    <title>Phase 1.1: The Bloch Sphere | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/lesson-labs.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/lesson-labs.js" defer></script>
+  </head>
+  <body data-analytics-id="G-7J31XJJQLF">
+    <a class="skip-link" href="#main-content">Skip to lesson</a>
+    <header class="lesson-site-header">
+      <div class="container">
+        <a class="lesson-brand" href="../index.html">QbitsOnly</a
+        ><button
+          class="mobile-menu-toggle lesson-menu-button"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="lesson-nav"
+        >
+          <span class="lesson-menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav id="lesson-nav" class="lesson-site-nav" aria-label="Primary">
+          <a href="../index.html#lessons">Roadmap</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../quantum-nature.html">Nature</a
+          ><a href="../index.html#about">About</a>
         </nav>
+      </div>
     </header>
-
-    <main class="lesson-content">
-        <div class="container">
-            <div class="lesson-header">
-                <span class="phase-label">Phase 1.1</span>
-                <h1>The Bloch Sphere</h1>
-                <p class="subtitle">The MOST important visualization tool in quantum computing</p>
+    <main id="main-content" class="lesson-shell">
+      <div class="container">
+        <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>Phase 1</span
+          ><span aria-current="page">Bloch sphere</span>
+        </nav>
+        <header class="lesson-hero">
+          <span class="phase-pill">Phase 1 · Lesson 1</span>
+          <h1>The Bloch sphere is a map of one qubit</h1>
+          <p>
+            Turn a pair of complex amplitudes into a direction you can reason
+            about, then see quantum gates as rotations of that direction.
+          </p>
+          <ol class="phase-progress" aria-label="Course phases">
+            <li data-short="Models">Phase 0 · Mental models</li>
+            <li aria-current="step" data-short="Gates">
+              Phase 1 · Qubits and gates
+            </li>
+            <li data-short="Algorithms">Phase 2 · Algorithms</li>
+            <li data-short="Reality">Phase 3 · Real devices</li>
+          </ol>
+        </header>
+        <article class="lesson-article">
+          <section class="lesson-section" aria-labelledby="map-heading">
+            <h2 id="map-heading">From amplitudes to angles</h2>
+            <p>
+              After ignoring an unobservable global phase, every pure
+              single-qubit state can be written as
+            </p>
+            <div
+              class="formula"
+              role="math"
+              aria-label="psi equals cosine theta over two times zero plus e to the i phi sine theta over two times one"
+            >
+              |ψ⟩ = cos(θ/2)|0⟩ + e<sup>iφ</sup> sin(θ/2)|1⟩
             </div>
-
-      <section class="content-section">
-        <h4>🎯 Why This Lesson Matters</h4>
-        <p>
-          The Bloch sphere will be your mental model for EVERYTHING in quantum computing. 
-          Master this, and quantum gates will finally make intuitive sense.
-        </p>
-      </div>
-
-      <h2>Forget Equations (For Now)</h2>
-      <p>
-        Most quantum tutorials drown you in linear algebra immediately. We're doing the opposite.
-      </p>
-      <p>
-        The Bloch sphere gives you <strong>geometric intuition</strong> first. Math comes later, 
-        once you understand what's actually happening.
-      </p>
-
-      <h2>What Exactly is a Qubit?</h2>
-      <p>
-        A qubit is a <strong>controllable two-level quantum system</strong>.
-      </p>
-      
-      <h3>Physical Examples:</h3>
-      <ul style="color: var(--text-secondary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li><strong>Electron spin:</strong> ↑ (up) or ↓ (down)</li>
-        <li><strong>Photon polarization:</strong> ↕ (vertical) or ↔ (horizontal)</li>
-        <li><strong>Superconducting circuits:</strong> Current flowing clockwise or counterclockwise</li>
-        <li><strong>Ion trap:</strong> Ground state or excited state of an ion</li>
-      </ul>
-
-      <div style="overflow-x: auto; margin: 32px 0;">
-        <table style="width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 8px; overflow: hidden;">
-          <thead>
-            <tr style="background: var(--bg-tertiary);">
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">Property</th>
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">Classical Bit</th>
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">Qubit</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary);">States</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">0 or 1</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">State vector |ψ⟩</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary);">Storage</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">Voltage, charge, etc.</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">The state IS the data</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary);">Prepared, not stored</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">N/A</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">System put in specific state</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; color: var(--primary);">Reading</td>
-              <td style="padding: 16px; color: var(--text-secondary);">Read anytime, no change</td>
-              <td style="padding: 16px; color: var(--text-secondary);">Measurement destroys state</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2>The Bloch Sphere: Your Mental Model</h2>
-      
-      <div class="info-box">
-        <h4>💡 Key Idea</h4>
-        <p>
-          <strong>Every pure single-qubit state is a point on a sphere.</strong>
-        </p>
-      </div>
-
-      <div style="background: var(--bg-card); padding: 48px; border-radius: 12px; margin: 32px 0; text-align: center;">
-        <svg width="400" height="400" viewBox="0 0 400 400" style="max-width: 100%; height: auto;">
-          <!-- Sphere -->
-          <circle cx="200" cy="200" r="120" fill="none" stroke="var(--border)" stroke-width="2"/>
-          
-          <!-- Equator -->
-          <ellipse cx="200" cy="200" rx="120" ry="35" fill="none" stroke="var(--border)" stroke-width="1.5" opacity="0.4"/>
-          
-          <!-- Vertical circle (longitude) -->
-          <ellipse cx="200" cy="200" rx="35" ry="120" fill="none" stroke="var(--border)" stroke-width="1.5" opacity="0.4"/>
-          
-          <!-- Z axis (vertical) -->
-          <line x1="200" y1="320" x2="200" y2="80" stroke="var(--text-secondary)" stroke-width="3" marker-end="url(#arrowhead)"/>
-          <defs>
-            <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
-              <path d="M0,0 L0,6 L9,3 z" fill="var(--text-secondary)" />
-            </marker>
-          </defs>
-          
-          <!-- X axis (horizontal) -->
-          <line x1="80" y1="200" x2="320" y2="200" stroke="var(--text-secondary)" stroke-width="2.5" opacity="0.6"/>
-          
-          <!-- Y axis (into page, shown as diagonal) -->
-          <line x1="200" y1="200" x2="270" y2="255" stroke="var(--text-secondary)" stroke-width="2.5" opacity="0.6"/>
-          
-          <!-- State labels -->
-          <text x="200" y="65" fill="var(--primary)" font-size="24" font-weight="bold" text-anchor="middle">|0⟩</text>
-          <text x="200" y="350" fill="var(--primary)" font-size="24" font-weight="bold" text-anchor="middle">|1⟩</text>
-          
-          <!-- Equator labels -->
-          <text x="335" y="205" fill="var(--secondary)" font-size="18" text-anchor="start">|+⟩</text>
-          <text x="60" y="205" fill="var(--secondary)" font-size="18" text-anchor="end">|−⟩</text>
-          <text x="280" y="270" fill="var(--secondary)" font-size="18">|+i⟩</text>
-          
-          <!-- Sample state vector -->
-          <line x1="200" y1="200" x2="250" y2="130" stroke="var(--accent)" stroke-width="4"/>
-          <circle cx="250" cy="130" r="6" fill="var(--accent)"/>
-          <text x="265" y="125" fill="var(--accent)" font-size="16" font-weight="bold">|ψ⟩</text>
-          
-          <!-- Axis labels -->
-          <text x="205" y="70" fill="var(--text-muted)" font-size="14">Z</text>
-          <text x="330" y="200" fill="var(--text-muted)" font-size="14">X</text>
-          <text x="280" y="265" fill="var(--text-muted)" font-size="14">Y</text>
-        </svg>
-        <p style="color: var(--text-muted); margin-top: 24px; font-size: 0.875rem;">
-          The Bloch sphere: Every point on the surface represents a possible qubit state
-        </p>
-      </div>
-
-      <h3>Understanding the Sphere</h3>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 8px; margin: 24px 0;">
-        <p style="margin-bottom: 12px;"><strong style="color: var(--primary);">North Pole (top):</strong> State |0⟩</p>
-        <p style="margin-bottom: 12px;"><strong style="color: var(--primary);">South Pole (bottom):</strong> State |1⟩</p>
-        <p style="margin-bottom: 12px;"><strong style="color: var(--secondary);">Equator:</strong> Equal superposition states</p>
-        <ul style="margin-left: 24px; margin-top: 12px; color: var(--text-secondary);">
-          <li>Right side (X+): |+⟩ = (|0⟩ + |1⟩) / √2</li>
-          <li>Left side (X−): |−⟩ = (|0⟩ − |1⟩) / √2</li>
-          <li>Front (Y+): |+i⟩ = (|0⟩ + i|1⟩) / √2</li>
-          <li>Back (Y−): |−i⟩ = (|0⟩ − i|1⟩) / √2</li>
-        </ul>
-        <p style="margin-top: 16px;"><strong style="color: var(--accent);">Any other point:</strong> A superposition with specific probabilities and phase</p>
-      </div>
-
-      <h2>Superposition is NOT "Mixing" — It's Direction</h2>
-
-      <div class="info-box" style="background: rgba(255, 71, 87, 0.1); border-left-color: var(--accent);">
-        <h4>❌ Wrong Mental Model</h4>
-        <p>"A qubit in superposition contains both 0 and 1 mixed together"</p>
-      </div>
-
-      <div class="info-box" style="background: rgba(0, 240, 255, 0.1); border-left-color: var(--primary);">
-        <h4>✅ Correct Mental Model</h4>
-        <p>"A qubit state is a <strong>direction</strong> on the Bloch sphere"</p>
-      </div>
-
-      <h3>Think of it Like This:</h3>
-      <div style="background: var(--bg-tertiary); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <p style="margin-bottom: 12px;"><strong>Classical bit:</strong> A coin lying flat</p>
-        <ul style="margin-left: 24px; color: var(--text-secondary);">
-          <li>Heads = 0</li>
-          <li>Tails = 1</li>
-          <li>Always one or the other</li>
-        </ul>
-
-        <p style="margin-top: 24px; margin-bottom: 12px;"><strong style="color: var(--primary);">Qubit:</strong> An arrow pointing somewhere on a sphere</p>
-        <ul style="margin-left: 24px; color: var(--text-secondary);">
-          <li>Pointing straight up = |0⟩</li>
-          <li>Pointing straight down = |1⟩</li>
-          <li>Pointing sideways = superposition</li>
-          <li>Angle determines probabilities</li>
-        </ul>
-      </div>
-
-      <h2>Why This Changes Everything</h2>
-
-      <h3>Quantum Gates = Rotations on the Bloch Sphere</h3>
-
-      <p>
-        This is the key insight that makes quantum computing click:
-      </p>
-
-      <div style="background: var(--bg-card); padding: 32px; border-radius: 12px; margin: 32px 0; border-left: 4px solid var(--primary);">
-        <p style="font-size: 1.25rem; font-weight: 600; margin-bottom: 16px; color: var(--primary);">
-          Quantum gates don't produce outputs — they rotate the state vector.
-        </p>
-        <p style="color: var(--text-secondary);">
-          There is no "if-else" logic here. Gates are geometric transformations.
-        </p>
-      </div>
-
-      <h3>Common Single-Qubit Gates</h3>
-
-      <div style="overflow-x: auto; margin: 32px 0;">
-        <table style="width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 8px; overflow: hidden;">
-          <thead>
-            <tr style="background: var(--bg-tertiary);">
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">Gate</th>
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">What It Really Does</th>
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">Bloch Sphere Effect</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary); font-family: var(--font-mono);">X</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">Quantum NOT (flip)</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">Rotate 180° around X axis</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary); font-family: var(--font-mono);">H</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">Hadamard (create superposition)</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">Rotate to equator (|0⟩ → |+⟩)</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary); font-family: var(--font-mono);">Z</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">Phase flip</td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">Rotate 180° around Z axis</td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; color: var(--primary); font-family: var(--font-mono);">Y</td>
-              <td style="padding: 16px; color: var(--text-secondary);">Combined rotation</td>
-              <td style="padding: 16px; color: var(--text-secondary);">Rotate 180° around Y axis</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2>Measurement: Collapsing to Poles</h2>
-
-      <p>When you measure a qubit:</p>
-      <ol style="color: var(--text-secondary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li>The Bloch sphere state <strong>collapses</strong> to either north pole (|0⟩) or south pole (|1⟩)</li>
-        <li>Probability of getting |0⟩ = (projection onto north pole)²</li>
-        <li>After measurement, the quantum state is gone — you have a classical bit</li>
-      </ol>
-
-      <div style="background: var(--bg-tertiary); padding: 32px; border-radius: 12px; margin: 32px 0; text-align: center;">
-        <div style="font-size: 2rem; margin-bottom: 16px;">🎯 → 💥 → ⬆️ or ⬇️</div>
-        <p style="color: var(--text-secondary);">
-          Point on sphere → Measurement → North or South pole<br>
-          <span style="color: var(--text-muted); font-size: 0.875rem;">(Quantum advantage is now lost)</span>
-        </p>
-      </div>
-
-      <h2>Why This Matters for QA Mindset 💡</h2>
-
-      <div class="info-box">
-        <h4>🎯 Key Insight for Testing</h4>
-        <p style="margin-bottom: 12px;">
-          <strong>Gates don't produce outputs — they transform states.</strong>
-        </p>
-        <p>So in quantum testing:</p>
-        <ul style="margin-left: 20px; margin-top: 12px;">
-          <li>You don't test output values</li>
-          <li>You test <strong>state evolution</strong></li>
-          <li>This will matter for QA frameworks (coming in Phase 2)</li>
-        </ul>
-      </div>
-
-      <h2>Try It Yourself!</h2>
-
-      <p>
-        Go to the <a href="../quirk.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Quantum Playground</a> 
-        and try these experiments:
-      </p>
-
-      <ol style="color: var(--text-secondary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li><strong>H gate:</strong> Apply to |0⟩ — watch it move to the equator (50/50 superposition)</li>
-        <li><strong>X gate:</strong> Apply to |0⟩ — watch it flip to |1⟩</li>
-        <li><strong>H-H:</strong> Apply H twice — returns to |0⟩ (rotation cancels out)</li>
-        <li><strong>X-H-X-H:</strong> Complex rotations — see where it ends up</li>
-      </ol>
-
-      <div class="info-box">
-        <h4>🎯 Key Takeaways</h4>
-        <ul style="margin-left: 20px; margin-top: 12px;">
-          <li>The Bloch sphere is your go-to mental model for qubits</li>
-          <li>Every qubit state = a point on the sphere</li>
-          <li>Superposition is a <strong>direction</strong>, not "both values"</li>
-          <li>Quantum gates = <strong>rotations</strong> on the sphere</li>
-          <li>Measurement collapses state to north or south pole</li>
-          <li>There is no "if-else" — only geometry</li>
-        </ul>
-      </div>
-
-      <h2>Next: Quantum Gates as Rotations</h2>
-      <p>
-        Now that you understand the Bloch sphere, let's dive deeper into how specific gates work 
-        and why thinking geometrically is the key to quantum intuition.
-      </p>
-
-      <div class="lesson-nav">
-        <a href="phase0-3.html" class="lesson-nav-btn">
-          <span>←</span>
-          <span>Previous: Measurement Creates Reality</span>
-        </a>
-        <a href="phase1-2.html" class="lesson-nav-btn">
-          <span>Next: Quantum Gates = Rotations</span>
-          <span>→</span>
-        </a>
-      </div>
-      </section>
-
-            <!-- Navigation -->
-            <div class="lesson-nav">
-                <a href="phase0-3.html" class="nav-button prev">← Previous: Measurement Creates Reality</a>
-                <a href="../index.html" class="nav-button">Back to Roadmap</a>
-                <a href="phase1-2.html" class="nav-button next">Next: Quantum Gates = Rotations →</a>
+            <p>
+              The polar angle θ controls the Z-basis probabilities. The azimuth
+              φ is relative phase. North is |0⟩, south is |1⟩, and the equator
+              contains equal-probability states such as |+⟩ and |−⟩.
+            </p>
+            <div class="limit-note">
+              <strong>Scope:</strong> the sphere maps pure states on its
+              surface. Mixed single-qubit states sit inside the Bloch ball.
+              Multi-qubit states need a much larger state space and cannot be
+              represented by one sphere.
             </div>
-        </div>
+          </section>
+
+          <section
+            class="lab-panel"
+            data-lab="bloch"
+            aria-labelledby="bloch-lab-heading"
+          >
+            <span class="lab-badge">Interactive statevector model</span>
+            <h2 id="bloch-lab-heading">Predict → Experiment: rotate a qubit</h2>
+            <p>
+              <strong>Predict:</strong> Starting from |0⟩, where will X, H and Z
+              move the state? Apply gates in different orders.
+            </p>
+            <noscript
+              ><p class="lab-note">
+                JavaScript is required to apply gates; the written explanation
+                and initial state remain available.
+              </p></noscript
+            >
+            <div
+              class="lab-controls"
+              role="group"
+              aria-label="Quantum gate controls"
+            >
+              <button class="gate-button" type="button" data-gate="X">X</button
+              ><button class="gate-button" type="button" data-gate="Y">Y</button
+              ><button class="gate-button" type="button" data-gate="Z">Z</button
+              ><button class="gate-button" type="button" data-gate="H">H</button
+              ><button class="gate-button" type="button" data-gate="S">S</button
+              ><button class="lab-button" type="button" data-gate="RESET">
+                Reset |0⟩
+              </button>
+            </div>
+            <canvas
+              class="lab-canvas compact"
+              width="820"
+              height="300"
+              role="img"
+              aria-label="Projected Bloch sphere showing the current single-qubit state direction"
+              >Your browser does not support canvas. The state and probabilities
+              remain available below.</canvas
+            >
+            <p class="lab-readout" aria-live="polite">
+              State: <span data-output="state">1|0⟩ + 0|1⟩</span>
+            </p>
+            <div class="probability-bars" aria-live="polite">
+              <div class="probability-row">
+                <span>P(0)</span
+                ><span class="probability-track"
+                  ><span class="probability-fill" data-bar="p0"></span></span
+                ><span data-output="p0">100%</span>
+              </div>
+              <div class="probability-row">
+                <span>P(1)</span
+                ><span class="probability-track"
+                  ><span class="probability-fill" data-bar="p1"></span></span
+                ><span data-output="p1">0%</span>
+              </div>
+            </div>
+            <p class="lab-note">
+              Ideal pure-state linear-algebra model. It has no device noise,
+              timing or hardware connectivity.
+            </p>
+          </section>
+
+          <section class="lesson-section" aria-labelledby="explain-heading">
+            <h2 id="explain-heading">
+              Explain: rotations can hide from one measurement
+            </h2>
+            <p>
+              X rotates by π around the x-axis and swaps |0⟩ with |1⟩. Z rotates
+              around z: it leaves Z-basis probabilities unchanged but changes
+              relative phase. H exchanges the Z and X axes; it maps |0⟩ to |+⟩
+              and |+⟩ back to |0⟩.
+            </p>
+            <div class="misconception">
+              <strong>Common misconception:</strong> “If probabilities did not
+              change, the gate did nothing.” Apply H, then Z, then H. The Z gate
+              changes phase on the equator; the last H converts that phase
+              difference into a bit flip.
+            </div>
+            <h3>Try the same circuit in Qiskit 2.x</h3>
+            <pre><code>from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+
+qc = QuantumCircuit(1)
+qc.h(0)
+qc.z(0)
+qc.h(0)
+
+state = Statevector.from_instruction(qc)
+print(state.probabilities_dict())  # {'1': 1.0}</code></pre>
+            <p>
+              This local statevector calculation is exact and ideal; it is not a
+              hardware run.
+            </p>
+          </section>
+
+          <section
+            class="lesson-checkpoint"
+            data-quiz
+            data-answer="phase"
+            data-correct="Z changes the relative phase. Z-basis probabilities stay fixed until another gate converts phase into population."
+            data-incorrect="Z does not swap |0⟩ and |1⟩; it changes the sign of the |1⟩ amplitude."
+          >
+            <h2>Challenge</h2>
+            <p>
+              Why can Z matter even when P(0) and P(1) do not change
+              immediately?
+            </p>
+            <div class="quiz-options">
+              <label
+                ><input type="radio" name="p11-check" value="phase" /> It
+                changes relative phase, which later interference can
+                reveal</label
+              ><label
+                ><input type="radio" name="p11-check" value="swap" /> It
+                secretly swaps the outcomes</label
+              ><label
+                ><input type="radio" name="p11-check" value="none" /> It never
+                matters</label
+              >
+            </div>
+            <button class="lab-button" type="button" data-action="check">
+              Check answer
+            </button>
+            <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+          </section>
+
+          <section class="source-section" aria-labelledby="sources-heading">
+            <h2 id="sources-heading">Sources and further learning</h2>
+            <ol>
+              <li>
+                <a
+                  href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/single-systems"
+                  >IBM Quantum Learning: Single systems</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.quantum_info.Statevector"
+                  >Qiskit documentation: Statevector</a
+                >
+              </li>
+              <li>
+                <a href="https://doi.org/10.1017/CBO9780511976667"
+                  >Nielsen and Chuang, Quantum Computation and Quantum
+                  Information, Ch. 1</a
+                >
+              </li>
+            </ol>
+          </section>
+        </article>
+        <nav class="lesson-pagination" aria-label="Lesson navigation">
+          <a href="phase0-3.html">← Measurement</a
+          ><a class="roadmap-link" href="../index.html#lessons"
+            >Course roadmap</a
+          ><a class="next-link" href="phase1-2.html">Next: Gates and phase →</a>
+        </nav>
+      </div>
     </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 QbitsOnly. MIT License. Built with HTML/CSS/JS.</p>
-            <p>Analytics: Google Analytics enabled</p>
-        </div>
+    <footer class="lesson-site-footer">
+      <p>QbitsOnly · Learn by predicting, experimenting and explaining.</p>
     </footer>
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7J31XJJQLF"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-7J31XJJQLF');
-    </script>
-</body>
+  </body>
 </html>
-

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Module 3.6 introduces quantum data encoding, feature maps, kernels, variational classifiers and honest classical baselines with a small classifier demo."
+    />
+    <title>3.6 Quantum Machine Learning | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/phase3.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/phase3-labs.js" defer></script>
+  </head>
+  <body class="p3-page">
+    <a class="p3-skip-link" href="#lesson">Skip to lesson</a>
+    <header class="p3-header">
+      <div class="container p3-header-row">
+        <a class="p3-brand" href="../index.html" aria-label="QbitsOnly home"
+          ><span class="p3-brand-mark" aria-hidden="true">|ψ⟩</span
+          ><span>QbitsOnly</span></a
+        ><button
+          class="p3-nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="phase3-site-nav"
+        >
+          Menu
+        </button>
+        <nav
+          class="p3-site-nav"
+          id="phase3-site-nav"
+          data-phase3-nav
+          aria-label="Primary navigation"
+        >
+          <a href="../index.html">Home</a
+          ><a href="../index.html#lessons">Learning path</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../phase3-coming-soon.html">Phase 3</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="p3-module-strip" aria-label="Phase 3 modules">
+      <div class="container">
+        <ol class="p3-module-list">
+          <li><a href="module-3-0.html">3.0 Hardware</a></li>
+          <li><a href="module-3-1.html">3.1 Noise</a></li>
+          <li><a href="module-3-2.html">3.2 QEC</a></li>
+          <li><a href="module-3-3.html">3.3 Fault tolerance</a></li>
+          <li><a href="module-3-4.html">3.4 VQE</a></li>
+          <li><a href="module-3-5.html">3.5 QAOA</a></li>
+          <li><a href="module-3-6.html" aria-current="page">3.6 QML</a></li>
+          <li><a href="module-3-7.html">3.7 Engineering</a></li>
+          <li><a href="capstone.html">Capstone</a></li>
+        </ol>
+      </div>
+    </nav>
+    <main id="lesson">
+      <header class="p3-module-hero">
+        <div class="container">
+          <p class="p3-module-label">Module 3.6 · Learning from encoded data</p>
+          <h1>Quantum Machine Learning</h1>
+          <p class="p3-lede">
+            Quantum machine learning studies models in which data, model
+            evaluation or optimization uses quantum systems. The central
+            question is not whether a circuit looks novel, but whether the whole
+            learning pipeline is accurate, trainable and competitive.
+          </p>
+        </div>
+      </header>
+      <div class="p3-section">
+        <div class="container p3-content-layout">
+          <article class="p3-content">
+            <section id="comparison">
+              <h2>Classical ML versus QML</h2>
+              <p>
+                Classical supervised learning chooses a function from examples
+                and evaluates it on unseen data. QML keeps the same statistical
+                responsibilities—training/validation separation, losses,
+                regularization, uncertainty and baselines—while using a quantum
+                state or circuit for part of the model.
+              </p>
+              <div class="p3-compare">
+                <div>
+                  <h3>Classical pipeline</h3>
+                  <p>
+                    Encode data as numbers, compute features or kernels, fit
+                    parameters and evaluate generalization on classical
+                    hardware.
+                  </p>
+                </div>
+                <div>
+                  <h3>Hybrid quantum pipeline</h3>
+                  <p>
+                    Encode data in a circuit, estimate features, kernels or
+                    expectations with measurements, then perform substantial
+                    training and evaluation classically.
+                  </p>
+                </div>
+              </div>
+              <p>
+                A quantum model is not exempt from data leakage, overfitting or
+                weak benchmarks. Equal data splits, tuning budgets,
+                preprocessing and total runtime are needed for a fair
+                comparison.
+              </p>
+            </section>
+
+            <section id="encoding">
+              <h2>Classical data must enter the circuit</h2>
+              <p>
+                A <strong>feature map</strong> sends an input vector x to a
+                state |φ(x)⟩. Common encodings use rotation angles, basis states
+                or amplitudes. Each choice embeds assumptions about which inputs
+                should look similar.
+              </p>
+              <p>
+                Data loading has a cost. If an algorithm assumes a large
+                classical vector is already available as a quantum state, the
+                preparation method and required memory cannot be omitted from an
+                end-to-end complexity claim. Re-uploading data across circuit
+                layers increases expressivity but also depth.
+              </p>
+            </section>
+
+            <section id="kernels">
+              <h2>Quantum kernels</h2>
+              <p>
+                A kernel measures similarity without explicitly listing every
+                feature. A quantum-state kernel can use:
+              </p>
+              <pre><code>k(x, x′) = |⟨φ(x)|φ(x′)⟩|²</code></pre>
+              <p>
+                A circuit estimates the overlap, building a kernel matrix for a
+                classical kernel method. A high-dimensional Hilbert space alone
+                is not an advantage: classical kernels can also represent very
+                high or infinite-dimensional features. The map must be useful
+                for the data and hard enough to estimate classically to justify
+                quantum resources.
+              </p>
+            </section>
+
+            <section id="vqc">
+              <h2>Variational quantum classifiers</h2>
+              <p>
+                A variational classifier combines data-encoding gates with
+                trainable parameters θ. Repeated measurements estimate a score
+                such as <span class="p3-math">⟨Z⟩</span>; a classical optimizer
+                adjusts θ to reduce a training loss. Parameter-shift rules or
+                other gradient methods may estimate derivatives using additional
+                circuit executions.
+              </p>
+              <p>
+                Training can be difficult when noise or circuit structure makes
+                gradients too small, a phenomenon associated with barren
+                plateaus in some settings. Expressivity, trainability and
+                generalization are different properties.
+              </p>
+            </section>
+
+            <section id="experiment">
+              <h2>Compare a tiny feature-map classifier</h2>
+              <p>
+                <strong>Predict:</strong> On a small two-cluster dataset, should
+                a two-qubit kernel automatically beat a nearest-centroid model?
+                What evidence would you need beyond one query point?
+              </p>
+              <div class="p3-lab" data-lab="qml">
+                <div class="p3-lab-header">
+                  <div>
+                    <h3>Two-qubit kernel versus classical centroid</h3>
+                    <p>
+                      Eight fixed points form two small clusters. Choose a query
+                      in the square [−1,1]².
+                    </p>
+                  </div>
+                  <span class="p3-lab-badge">Exact browser simulation</span>
+                </div>
+                <div class="p3-controls">
+                  <div class="p3-control">
+                    <label for="qml-x">Feature x</label
+                    ><input
+                      id="qml-x"
+                      data-field="x"
+                      type="range"
+                      min="-1"
+                      max="1"
+                      step="0.01"
+                      value="0.45"
+                    />
+                    <p class="p3-control-hint">−1 to 1</p>
+                  </div>
+                  <div class="p3-control">
+                    <label for="qml-y">Feature y</label
+                    ><input
+                      id="qml-y"
+                      data-field="y"
+                      type="range"
+                      min="-1"
+                      max="1"
+                      step="0.01"
+                      value="0.35"
+                    />
+                    <p class="p3-control-hint">−1 to 1</p>
+                  </div>
+                </div>
+                <div class="p3-lab-actions">
+                  <button class="p3-button" type="button" data-action="run">
+                    Classify and compare
+                  </button>
+                </div>
+                <div
+                  class="p3-output"
+                  data-role="output"
+                  tabindex="-1"
+                  aria-live="polite"
+                ></div>
+                <noscript class="p3-noscript"
+                  >Enable JavaScript to run this local experiment.</noscript
+                >
+              </div>
+              <p>
+                <strong>Explain:</strong> the lab exactly constructs a
+                normalized two-qubit rotation feature state with an
+                input-dependent ZZ phase and computes squared overlaps. It
+                averages kernel similarity by class. The baseline predicts the
+                nearest class centroid. Leave-one-out scores are shown for both.
+              </p>
+              <p>
+                <strong>Challenge:</strong> find a location where the models
+                disagree. Does that establish which is better? Design a held-out
+                test that would answer more reliably.
+              </p>
+            </section>
+
+            <section id="measurement">
+              <h2>Training and measurement costs</h2>
+              <p>
+                On hardware, each overlap or expectation is estimated from
+                shots. A kernel matrix for m examples contains on the order of
+                <span class="p3-math">m²</span> pairwise entries before
+                exploiting symmetry or approximation. Variational training
+                multiplies circuit evaluations by parameters, batches, optimizer
+                steps and gradient strategy.
+              </p>
+              <p>
+                Noise can bias kernel entries and model outputs. Error
+                mitigation may increase sampling cost. Report accuracy together
+                with the number of circuit executions, shots, qubits, depth,
+                classical preprocessing and training time.
+              </p>
+            </section>
+
+            <section id="limits">
+              <h2>Limitations and responsible claims</h2>
+              <ul>
+                <li>
+                  <strong>Data loading:</strong> state preparation can erase a
+                  theoretical speedup.
+                </li>
+                <li>
+                  <strong>Trainability:</strong> useful gradients are not
+                  guaranteed.
+                </li>
+                <li>
+                  <strong>Generalization:</strong> fitting a training set does
+                  not prove unseen performance.
+                </li>
+                <li>
+                  <strong>Classical simulation:</strong> small or structured
+                  circuits may be inexpensive classically.
+                </li>
+                <li>
+                  <strong>Baseline strength:</strong> one weak classifier is not
+                  evidence of quantum advantage.
+                </li>
+              </ul>
+              <div class="p3-callout p3-callout-research">
+                <strong>Active research:</strong> there are constructed settings
+                with theoretical quantum benefits, but practical advantage is
+                problem- and access-model-dependent. Quantum neural networks are
+                not inherently faster or more accurate than classical ones.
+              </div>
+            </section>
+
+            <section id="self-test">
+              <h2>Self-test</h2>
+              <details class="p3-self-test">
+                <summary>
+                  Why is “the feature space has 2ⁿ dimensions” insufficient
+                  evidence of an ML speedup?
+                </summary>
+                <p>
+                  Classical kernels can also work implicitly in huge feature
+                  spaces. You must show efficient data access, useful
+                  generalization, hard-to-simulate kernel evaluation and an
+                  end-to-end improvement over strong baselines.
+                </p>
+              </details>
+              <details class="p3-self-test">
+                <summary>
+                  What is a fair first baseline for a new QML classifier?
+                </summary>
+                <p>
+                  Use well-tuned classical models appropriate to the dataset,
+                  with identical splits and preprocessing, and report total
+                  training/inference cost—not just prediction accuracy.
+                </p>
+              </details>
+            </section>
+
+            <section id="sources" class="p3-sources">
+              <h2>Sources and further learning</h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/learning/en/courses/quantum-machine-learning/introduction"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Learning — QML introduction and limitations</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/learning/en/courses/quantum-machine-learning/quantum-kernel-methods"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Learning — quantum kernel methods</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/learning/en/courses/quantum-machine-learning/qvc-qnn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Learning — variational quantum classifiers</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.nature.com/articles/s41586-019-0980-2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Havlíček et al. (2019) — supervised learning with
+                    quantum-enhanced feature spaces</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.nature.com/articles/s41467-021-22539-9"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Huang et al. (2021) — power of data in quantum machine
+                    learning</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <div class="p3-complete-panel">
+              <h2>Module checkpoint</h2>
+              <p>
+                You are ready when you can explain why encoding cost and
+                classical baselines belong in every QML claim.
+              </p>
+              <button
+                class="p3-button p3-button-secondary"
+                type="button"
+                data-complete-module="3.6"
+                aria-pressed="false"
+              >
+                Mark module complete
+              </button>
+            </div>
+            <nav class="p3-lesson-nav" aria-label="Lesson navigation">
+              <a href="module-3-5.html"><span>Previous</span>3.5 QAOA</a
+              ><a href="module-3-7.html"
+                ><span>Next</span>3.7 Quantum software engineering</a
+              >
+            </nav>
+          </article>
+          <aside class="p3-toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#comparison">Classical vs QML</a></li>
+              <li><a href="#encoding">Data encoding</a></li>
+              <li><a href="#kernels">Kernels</a></li>
+              <li><a href="#vqc">Variational classifiers</a></li>
+              <li><a href="#experiment">Classifier lab</a></li>
+              <li><a href="#measurement">Measurement cost</a></li>
+              <li><a href="#limits">Limitations</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="p3-footer">
+      <div class="container p3-footer-row">
+        <p>Module 3.6 · Quantum machine learning</p>
+        <a href="../phase3-coming-soon.html">Phase 3 overview</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Module 3.0 explains shots, circuit depth, connectivity, transpilation, calibration and why ideal simulations differ from real quantum processors."
+    />
+    <title>3.0 From Simulator to Real Hardware | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/phase3.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/phase3-labs.js" defer></script>
+  </head>
+  <body class="p3-page">
+    <a class="p3-skip-link" href="#lesson">Skip to lesson</a>
+    <header class="p3-header">
+      <div class="container p3-header-row">
+        <a class="p3-brand" href="../index.html" aria-label="QbitsOnly home"
+          ><span class="p3-brand-mark" aria-hidden="true">|ψ⟩</span
+          ><span>QbitsOnly</span></a
+        ><button
+          class="p3-nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="phase3-site-nav"
+        >
+          Menu
+        </button>
+        <nav
+          class="p3-site-nav"
+          id="phase3-site-nav"
+          data-phase3-nav
+          aria-label="Primary navigation"
+        >
+          <a href="../index.html">Home</a
+          ><a href="../index.html#lessons">Learning path</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../phase3-coming-soon.html">Phase 3</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="p3-module-strip" aria-label="Phase 3 modules">
+      <div class="container">
+        <ol class="p3-module-list">
+          <li>
+            <a href="module-3-0.html" aria-current="page">3.0 Hardware</a>
+          </li>
+          <li><a href="module-3-1.html">3.1 Noise</a></li>
+          <li><a href="module-3-2.html">3.2 QEC</a></li>
+          <li><a href="module-3-3.html">3.3 Fault tolerance</a></li>
+          <li><a href="module-3-4.html">3.4 VQE</a></li>
+          <li><a href="module-3-5.html">3.5 QAOA</a></li>
+          <li><a href="module-3-6.html">3.6 QML</a></li>
+          <li><a href="module-3-7.html">3.7 Engineering</a></li>
+          <li><a href="capstone.html">Capstone</a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <main id="lesson">
+      <header class="p3-module-hero">
+        <div class="container">
+          <p class="p3-module-label">Module 3.0 · Hardware reality</p>
+          <h1>From Simulator to Real Quantum Hardware</h1>
+          <p class="p3-lede">
+            An ideal statevector answers “what does this mathematical circuit
+            do?” A real processor also answers “what can this calibrated device
+            execute today, and what evidence do finite measurements provide?”
+          </p>
+        </div>
+      </header>
+      <div class="p3-section">
+        <div class="container p3-content-layout">
+          <article class="p3-content">
+            <section id="problem">
+              <h2>What problem are we trying to understand?</h2>
+              <p>
+                A Bell circuit is only two gates on paper: apply H to one qubit,
+                then CX. An ideal simulator produces only
+                <span class="p3-math">00</span> and
+                <span class="p3-math">11</span>, each with probability one half.
+                A processor may also report <span class="p3-math">01</span> and
+                <span class="p3-math">10</span>. That does not make quantum
+                theory optional; it means the implemented operations,
+                environment and measurement are imperfect.
+              </p>
+              <div class="p3-compare">
+                <div>
+                  <h3>Ideal mathematical model</h3>
+                  <ul>
+                    <li>Exact gates on freely connected qubits</li>
+                    <li>No unwanted environment</li>
+                    <li>Statevector probabilities available directly</li>
+                    <li>Repeatable except for requested sampling</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3>Real execution</h3>
+                  <ul>
+                    <li>Native gates and limited connectivity</li>
+                    <li>Time-dependent calibration and noise</li>
+                    <li>Classical records from finite shots</li>
+                    <li>Queues, job limits and control constraints</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section id="shots">
+              <h2>Shots turn probabilities into evidence</h2>
+              <p>
+                Quantum theory predicts a probability distribution. A
+                <strong>shot</strong> is one circuit preparation, execution and
+                measurement. If an outcome has probability
+                <span class="p3-math">p</span>, its observed frequency from
+                <span class="p3-math">N</span> independent shots fluctuates with
+                standard deviation approximately
+                <span class="p3-math">√(p(1−p)/N)</span>. Four times as many
+                shots roughly halves this sampling uncertainty; it does not
+                remove hardware bias.
+              </p>
+              <div class="p3-callout">
+                <strong>Classical comparison:</strong> polling a fair coin 100
+                times need not produce exactly 50 heads. More samples narrow
+                statistical uncertainty, while a bent coin remains biased.
+              </div>
+            </section>
+
+            <section id="experiment">
+              <h2>Predict, then compare ideal and noisy samples</h2>
+              <p>
+                <strong>Predict:</strong> If shots increase from 100 to 10,000
+                while the noise mix stays fixed, which changes more: random
+                bar-to-bar fluctuation or the systematic distance from the ideal
+                distribution?
+              </p>
+              <div class="p3-lab" data-lab="ideal-noisy">
+                <div class="p3-lab-header">
+                  <div>
+                    <h3>Bell outcomes: ideal versus toy noise</h3>
+                    <p>
+                      Sample the same ideal distribution and a simplified
+                      uniformly mixed version.
+                    </p>
+                  </div>
+                  <span class="p3-lab-badge">Client-only lab</span>
+                </div>
+                <div class="p3-controls">
+                  <div class="p3-control">
+                    <label for="hardware-shots">Shots</label
+                    ><input
+                      id="hardware-shots"
+                      data-field="shots"
+                      type="number"
+                      min="100"
+                      max="10000"
+                      step="100"
+                      value="1000"
+                    />
+                    <p class="p3-control-hint">100–10,000</p>
+                  </div>
+                  <div class="p3-control">
+                    <label for="hardware-noise">Toy noise mixture</label
+                    ><input
+                      id="hardware-noise"
+                      data-field="noise"
+                      type="number"
+                      min="0"
+                      max="0.5"
+                      step="0.01"
+                      value="0.12"
+                    />
+                    <p class="p3-control-hint">
+                      0 means ideal; 0.5 is strong uniform mixing.
+                    </p>
+                  </div>
+                  <div class="p3-control">
+                    <label for="hardware-seed">Sampling seed</label
+                    ><input
+                      id="hardware-seed"
+                      data-field="seed"
+                      type="number"
+                      min="1"
+                      max="4294967295"
+                      step="1"
+                      value="42"
+                    />
+                    <p class="p3-control-hint">
+                      Reuse a seed for reproducible samples.
+                    </p>
+                  </div>
+                </div>
+                <div class="p3-lab-actions">
+                  <button class="p3-button" type="button" data-action="run">
+                    Run both models
+                  </button>
+                </div>
+                <div
+                  class="p3-output"
+                  data-role="output"
+                  tabindex="-1"
+                  aria-live="polite"
+                ></div>
+                <noscript class="p3-noscript"
+                  >Enable JavaScript to run this local experiment. The written
+                  lesson remains available.</noscript
+                >
+              </div>
+              <p>
+                <strong>Explain:</strong> the lab uses a deliberately simple
+                convex mixture,
+                <span class="p3-math">Pnoisy=(1−λ)Pideal+λ/4</span>. It is
+                useful for separating shot noise from systematic degradation,
+                but it is not a calibrated device model.
+              </p>
+              <p>
+                <strong>Challenge:</strong> run 100 and 10,000 shots using the
+                same noise level. Then set noise to zero. Which mismatch
+                survives more shots?
+              </p>
+            </section>
+
+            <section id="resources">
+              <h2>Depth, gate count and connectivity</h2>
+              <p>
+                Gate count is the number of operations.
+                <strong>Circuit depth</strong> is the number of sequential
+                layers on the critical path when independent gates may run in
+                parallel. Longer depth usually leaves more opportunities for
+                decoherence and operation error, although duration and error
+                type matter more than a bare integer.
+              </p>
+              <p>
+                Hardware exposes a <strong>coupling map</strong>: not every pair
+                can necessarily interact directly. If a logical CX joins
+                non-neighbours, a compiler may route information through SWAP
+                operations. Each SWAP itself needs native two-qubit gates,
+                increasing depth and error exposure.
+              </p>
+              <div class="p3-table-wrap">
+                <table class="p3-table">
+                  <thead>
+                    <tr>
+                      <th>Resource</th>
+                      <th>What it tells you</th>
+                      <th>What it misses</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Gate count</td>
+                      <td>How many operations appear</td>
+                      <td>Parallelism and gate-specific fidelity</td>
+                    </tr>
+                    <tr>
+                      <td>Depth</td>
+                      <td>Sequential critical path</td>
+                      <td>Actual duration and idle errors</td>
+                    </tr>
+                    <tr>
+                      <td>Two-qubit count</td>
+                      <td>Use of typically difficult interactions</td>
+                      <td>Which pairs and which native gates</td>
+                    </tr>
+                    <tr>
+                      <td>Width</td>
+                      <td>Physical qubits used</td>
+                      <td>Quality, leakage and connectivity</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="transpilation">
+              <h2>Transpilation changes implementation, not intent</h2>
+              <p>
+                A transpiler maps an abstract circuit to a processor’s native
+                instructions and topology. It may decompose gates, choose a
+                physical-qubit layout, route interactions, cancel redundant
+                operations and schedule timing. Multiple valid mappings can have
+                different depth and noise sensitivity.
+              </p>
+              <p>
+                <strong>Calibration</strong> estimates current frequencies,
+                pulse parameters, operation errors, readout assignment and
+                coherence properties. These values drift, so a backend result is
+                tied to a device, time, compilation and run configuration. A
+                scientifically useful record includes all four.
+              </p>
+              <div class="p3-callout p3-callout-warning">
+                <strong>Execution constraints:</strong> cloud systems can limit
+                shots, circuit size, instruction count, runtime and concurrent
+                jobs. Queues and access policy affect when a job runs, not the
+                circuit’s physics.
+              </div>
+            </section>
+
+            <section id="limits">
+              <h2>Common misconception and real relevance</h2>
+              <p>
+                <strong>Misconception:</strong> “The simulator is the correct
+                result and hardware is simply wrong.” An ideal simulator is the
+                correct answer to an idealized model. Hardware data are
+                observations from a different, imperfect physical process. A
+                noise model can bridge them only to the extent that it captures
+                the relevant errors.
+              </p>
+              <p>
+                Small simulators are essential for unit tests, expected
+                distributions and debugging. Hardware runs test compilation
+                assumptions, calibration sensitivity and whether a signal
+                survives a device’s noise. Neither alone establishes a useful
+                computational advantage; that requires an end-to-end comparison
+                with strong classical methods.
+              </p>
+            </section>
+
+            <section id="self-test">
+              <h2>Self-test</h2>
+              <details class="p3-self-test">
+                <summary>
+                  A 50/50 circuit gives 530 zeros in 1,000 ideal simulated
+                  shots. Is the simulator noisy?
+                </summary>
+                <p>
+                  Not necessarily. Finite random sampling naturally fluctuates.
+                  The standard deviation of the zero count is about
+                  <span class="p3-math">√(1000×0.5×0.5)≈15.8</span>; 530 is
+                  fewer than two standard deviations from 500.
+                </p>
+              </details>
+              <details class="p3-self-test">
+                <summary>
+                  Why can transpilation increase a two-qubit circuit’s gate
+                  count?
+                </summary>
+                <p>
+                  The chosen physical qubits may not be directly connected, and
+                  the abstract gates may not be native. Routing and
+                  decomposition introduce additional operations.
+                </p>
+              </details>
+            </section>
+
+            <section id="sources" class="p3-sources">
+              <h2>Sources and further learning</h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/docs/en/guides/local-simulators"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Documentation — local simulators and
+                    hardware-aware testing</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.QuantumCircuit"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Qiskit QuantumCircuit — depth, size and circuit
+                    properties</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/docs/en/guides/composer"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Composer — original and transpiled circuit
+                    views</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/docs/en/guides/job-limits"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Documentation — job and instruction limits</a
+                  >
+                </li>
+              </ul>
+            </section>
+
+            <div class="p3-complete-panel">
+              <h2>Module checkpoint</h2>
+              <p>
+                You are ready to continue when you can distinguish sampling
+                error, implementation noise and compilation overhead.
+              </p>
+              <button
+                class="p3-button p3-button-secondary"
+                type="button"
+                data-complete-module="3.0"
+                aria-pressed="false"
+              >
+                Mark module complete
+              </button>
+            </div>
+            <nav class="p3-lesson-nav" aria-label="Lesson navigation">
+              <a href="../phase3-coming-soon.html"
+                ><span>Previous</span>Phase 3 overview</a
+              ><a href="module-3-1.html"
+                ><span>Next</span>3.1 Noise and decoherence</a
+              >
+            </nav>
+          </article>
+          <aside class="p3-toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#problem">Simulator vs hardware</a></li>
+              <li><a href="#shots">Shots</a></li>
+              <li><a href="#experiment">Experiment</a></li>
+              <li><a href="#resources">Circuit resources</a></li>
+              <li><a href="#transpilation">Transpilation</a></li>
+              <li><a href="#limits">Limits</a></li>
+              <li><a href="#self-test">Self-test</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="p3-footer">
+      <div class="container p3-footer-row">
+        <p>Module 3.0 · From simulator to real hardware</p>
+        <a href="../phase3-coming-soon.html">Phase 3 overview</a>
+      </div>
+    </footer>
+  </body>
+</html>

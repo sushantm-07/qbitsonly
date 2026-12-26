@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Eight common quantum computing myths corrected with careful explanations and small examples."
+    />
+    <meta name="theme-color" content="#090d22" />
+    <link rel="canonical" href="https://qbitsonly.com/myths.html" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Quantum Myth vs Reality | QbitsOnly</title>
+  </head>
+  <body data-analytics-id="G-7J31XJJQLF">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header>
+      <div class="container">
+        <a class="logo" href="index.html" aria-label="QbitsOnly home"
+          ><span class="qubit-icon" aria-hidden="true"></span
+          ><span>QbitsOnly</span></a
+        >
+        <button
+          class="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a><a href="index.html#lessons">Lessons</a
+          ><a href="quirk.html">Playground</a
+          ><a href="myths.html" aria-current="page">Myths</a
+          ><a href="glossary.html">Glossary</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container">
+          <p class="eyebrow">Quantum Myth vs Reality</p>
+          <h1 id="page-title">Keep the wonder. Lose the exaggeration.</h1>
+          <p>
+            Quantum computing is surprising enough without magical claims. Open
+            each example, make a prediction, and compare the popular story with
+            what the physics and computation actually say.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="myths-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 class="section-title" id="myths-title">
+              Eight claims worth checking
+            </h2>
+            <p class="section-subtitle">
+              These corrections describe established theory and current
+              engineering knowledge. They do not assume that today’s hardware
+              provides a practical advantage.
+            </p>
+          </div>
+
+          <div class="myths-grid">
+            <article class="myth-card">
+              <span class="myth-label">Myth</span>
+              <h2>
+                A quantum computer tries every answer and reads them all at
+                once.
+              </h2>
+              <span class="reality-label">Reality</span>
+              <p>
+                A state can contain amplitudes for many basis states, but one
+                ordinary measurement does not reveal every amplitude. A useful
+                algorithm arranges interference so desired outcomes become more
+                likely or a global property can be inferred with fewer queries.
+              </p>
+              <details>
+                <summary>See a two-path example</summary>
+                <p>
+                  An H gate can create (|0⟩ + |1⟩)/√2. A second H does not “read
+                  both answers”; it recombines the amplitudes. The |1⟩ paths
+                  cancel and the |0⟩ paths reinforce, returning |0⟩ ideally.
+                </p>
+              </details>
+            </article>
+
+            <article class="myth-card">
+              <span class="myth-label">Myth</span>
+              <h2>Entanglement sends information faster than light.</h2>
+              <span class="reality-label">Reality</span>
+              <p>
+                Entangled measurements can have correlations that no local
+                classical model reproduces. However, each party’s local outcome
+                is random, so neither party can choose a result to encode a
+                message. Comparing correlations still needs ordinary
+                communication.
+              </p>
+              <details>
+                <summary>Run an ideal correlation trial</summary>
+                <div class="mini-demo">
+                  <p>
+                    This toy samples the same Z-basis outcomes as an ideal Bell
+                    state (|00⟩ + |11⟩)/√2. It is a classical demonstration of
+                    the distribution, not a quantum simulation.
+                  </p>
+                  <button
+                    class="btn btn-secondary"
+                    type="button"
+                    data-bell-demo
+                    aria-controls="bell-output"
+                  >
+                    Run one trial
+                  </button>
+                  <p class="demo-output" id="bell-output" aria-live="polite">
+                    No trial yet.
+                  </p>
+                </div>
+              </details>
+            </article>
+
+            <article class="myth-card">
+              <span class="myth-label">Myth</span>
+              <h2>Quantum computers will replace classical computers.</h2>
+              <span class="reality-label">Reality</span>
+              <p>
+                Quantum processors are specialized accelerators for particular
+                computational structures. Classical computers are still needed
+                for input preparation, control, compilation, error correction,
+                optimization loops, output analysis, and ordinary workloads.
+              </p>
+              <details>
+                <summary>See the hybrid workflow</summary>
+                <p>
+                  A variational algorithm typically uses a classical optimizer
+                  to choose circuit parameters, a quantum processor to estimate
+                  expectation values, and classical software to decide the next
+                  parameters. Neither processor replaces the other.
+                </p>
+              </details>
+            </article>
+
+            <article class="myth-card">
+              <span class="myth-label">Myth</span>
+              <h2>
+                More physical qubits automatically mean a better computer.
+              </h2>
+              <span class="reality-label">Reality</span>
+              <p>
+                Qubit count is only one metric. Gate and readout errors,
+                coherence, connectivity, speed, calibration stability, supported
+                operations, and compiler quality determine which circuits can
+                run reliably. Fault tolerance also depends on logical—not just
+                physical—qubits.
+              </p>
+              <details>
+                <summary>Compare two imaginary devices</summary>
+                <p>
+                  A 1,000-qubit device with high errors and sparse connections
+                  may fail on a circuit that a smaller, better-connected and
+                  lower-error device can execute. A fair comparison needs a
+                  workload and a quality metric.
+                </p>
+              </details>
+            </article>
+
+            <article class="myth-card">
+              <span class="myth-label">Myth</span>
+              <h2>
+                Every optimization problem benefits from quantum computing.
+              </h2>
+              <span class="reality-label">Reality</span>
+              <p>
+                No general theorem makes quantum optimization superior.
+                Performance depends on problem structure, data encoding, circuit
+                depth, noise, parameter training, approximation quality, and
+                strong classical heuristics. A claimed benefit needs an
+                end-to-end baseline.
+              </p>
+              <details>
+                <summary>Ask the baseline question</summary>
+                <p>
+                  If a small Max-Cut demo finds a good partition, compare it
+                  with brute force for tiny graphs and with a capable classical
+                  approximation method for larger ones. Finding a solution is
+                  not the same as proving an advantage.
+                </p>
+              </details>
+            </article>
+
+            <article class="myth-card">
+              <span class="myth-label">Myth</span>
+              <h2>
+                Quantum machine learning is automatically faster or more
+                accurate.
+              </h2>
+              <span class="reality-label">Reality</span>
+              <p>
+                Quantum kernels and variational classifiers are active research
+                topics. Potential performance depends on how data are loaded,
+                the feature map, trainability, noise, sample complexity, and the
+                classical comparison. There is no automatic advantage from
+                adding a quantum circuit.
+              </p>
+              <details>
+                <summary>Spot a hidden cost</summary>
+                <p>
+                  If loading an N-dimensional classical data set into quantum
+                  states dominates the runtime, a fast quantum subroutine may
+                  not make the full pipeline faster. End-to-end accounting must
+                  include preparation and measurement.
+                </p>
+              </details>
+            </article>
+
+            <article class="myth-card">
+              <span class="myth-label">Myth</span>
+              <h2>
+                Measurement is simply a conscious observer looking at a
+                particle.
+              </h2>
+              <span class="reality-label">Reality</span>
+              <p>
+                In quantum theory, measurement is a physical interaction that
+                correlates a system with a device or environment and yields a
+                classical record. Human awareness is not part of the circuit
+                model. Different interpretations describe the state update
+                differently.
+              </p>
+              <details>
+                <summary>Change the measurement basis</summary>
+                <p>
+                  Measuring |+⟩ in the Z basis gives 0 or 1 with equal
+                  probability. Applying H first and then measuring Z is
+                  equivalent to measuring in the X basis and gives the + outcome
+                  with certainty ideally. The apparatus and basis matter—not
+                  whether someone watches.
+                </p>
+              </details>
+            </article>
+
+            <article class="myth-card">
+              <span class="myth-label">Myth</span>
+              <h2>Quantum error correction protects data by copying qubits.</h2>
+              <span class="reality-label">Reality</span>
+              <p>
+                An unknown quantum state cannot be cloned perfectly.
+                Error-correcting codes instead encode one logical state across
+                an entangled set of physical qubits. Syndrome measurements
+                reveal information about likely errors without directly
+                revealing the protected logical amplitudes.
+              </p>
+              <details>
+                <summary>Start with the repetition-code intuition</summary>
+                <p>
+                  The three-qubit bit-flip code maps α|0⟩ + β|1⟩ to α|000⟩ +
+                  β|111⟩. Parity checks can locate one bit flip, but this simple
+                  code alone does not correct arbitrary phase errors.
+                </p>
+              </details>
+            </article>
+          </div>
+
+          <div class="lab-callout">
+            <div>
+              <h3>Turn a correction into an experiment</h3>
+              <p>
+                Use the circuit Playground to compare H–H with H–Z–H, or prepare
+                a Bell state and inspect repeated measurement outcomes.
+              </p>
+            </div>
+            <a class="btn btn-primary" href="quirk.html">Open the Playground</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="references-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 class="section-title" id="references-title">
+              Continue with trusted resources
+            </h2>
+            <p class="section-subtitle">
+              For deeper study, use sources that state their assumptions and
+              separate simulated, experimental, and theoretical results.
+            </p>
+          </div>
+          <div class="features-grid">
+            <article class="feature-card">
+              <h3>QbitsOnly lessons</h3>
+              <p>
+                Follow each idea from an intuition check to a small circuit and
+                mathematical explanation.
+              </p>
+              <p><a href="index.html#lessons">View the course map →</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>IBM Quantum Learning</h3>
+              <p>
+                Review formal circuit, measurement, and algorithm material in
+                IBM’s maintained learning catalog.
+              </p>
+              <p>
+                <a
+                  href="https://quantum.cloud.ibm.com/learning"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Open IBM Quantum Learning →</a
+                >
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>NIST post-quantum cryptography</h3>
+              <p>
+                For the real migration response to future cryptographic risk,
+                use NIST’s standards and project material.
+              </p>
+              <p>
+                <a
+                  href="https://csrc.nist.gov/projects/post-quantum-cryptography"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Open the NIST project →</a
+                >
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <p>&copy; 2026 QbitsOnly · Open source and free to use</p>
+          <div class="footer-links">
+            <a href="index.html">Home</a><a href="glossary.html">Glossary</a
+            ><a href="privacy.html">Privacy</a
+            ><button
+              class="privacy-choice-button"
+              type="button"
+              data-open-privacy-choices
+            >
+              Privacy choices
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="js/main.js"></script>
+  </body>
+</html>

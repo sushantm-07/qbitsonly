@@ -1,278 +1,296 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Destroy your classical assumptions before learning quantum mechanics. What you MUST unlearn." />
-  <title>Phase 0.1: Destroy Your Assumptions | QbitsOnly</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-</head>
-<body>
-  <header>
-        <nav class="container">
-            <a href="../index.html" style="text-decoration: none; color: inherit;">
-                <h1 class="logo">QbitsOnly</h1>
-            </a>
-            <ul class="nav-links">
-                <li><a href="../index.html#lessons">Roadmap</a></li>
-                <li><a href="../glossary.html">Glossary</a></li>
-                <li><a href="../getting-started.html">Get Started</a></li>
-                <li><a href="../quantum-nature.html">Nature</a></li>
-                <li><a href="../index.html#about">About</a></li>
-            </ul>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Distinguish coherent quantum superposition from ordinary classical uncertainty using measurement bases and relative phase."
+    />
+    <title>Phase 0.1: Superposition or Mixture? | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/lesson-labs.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/lesson-labs.js" defer></script>
+  </head>
+  <body data-analytics-id="G-7J31XJJQLF">
+    <a class="skip-link" href="#main-content">Skip to lesson</a>
+    <header class="lesson-site-header">
+      <div class="container">
+        <a class="lesson-brand" href="../index.html">QbitsOnly</a
+        ><button
+          class="mobile-menu-toggle lesson-menu-button"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="lesson-nav"
+        >
+          <span class="lesson-menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav id="lesson-nav" class="lesson-site-nav" aria-label="Primary">
+          <a href="../index.html#lessons">Roadmap</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../quantum-nature.html">Nature</a
+          ><a href="../index.html#about">About</a>
         </nav>
+      </div>
     </header>
+    <main id="main-content" class="lesson-shell">
+      <div class="container">
+        <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>Phase 0</span
+          ><span aria-current="page">Superposition or mixture?</span>
+        </nav>
+        <header class="lesson-hero">
+          <span class="phase-pill">Phase 0 · Lesson 1</span>
+          <h1>Superposition is not ordinary uncertainty</h1>
+          <p>
+            Two preparations can both look 50/50 in one measurement and still be
+            physically different. Relative phase—and the interference it
+            enables—is the difference.
+          </p>
+          <ol class="phase-progress" aria-label="Course phases">
+            <li aria-current="step" data-short="Models">
+              Phase 0 · Mental models
+            </li>
+            <li data-short="Gates">Phase 1 · Qubits and gates</li>
+            <li data-short="Algorithms">Phase 2 · Algorithms</li>
+            <li data-short="Reality">Phase 3 · Real devices</li>
+          </ol>
+        </header>
 
-    <main class="lesson-content">
-        <div class="container">
-            <div class="lesson-header">
-                <span class="phase-label">Phase 0.1</span>
-                <h1>Destroy Your Assumptions</h1>
-                <p class="subtitle">What you MUST unlearn before learning anything quantum</p>
+        <article class="lesson-article">
+          <section class="lesson-section" aria-labelledby="problem-heading">
+            <h2 id="problem-heading">
+              The same coin-flip statistics, two different states
+            </h2>
+            <p>
+              Imagine a source that sends either |0⟩ or |1⟩ at random. That is a
+              <strong>classical mixture</strong>: each run has one of two
+              preparations, but we do not know which. Now compare the pure qubit
+              state
+            </p>
+            <div
+              class="formula"
+              role="math"
+              aria-label="psi equals zero plus e to the i phi times one, divided by square root two"
+            >
+              |ψ⟩ = (|0⟩ + e<sup>iφ</sup>|1⟩) / √2
             </div>
-
-      <section class="content-section">
-      <div class="info-box" style="background: rgba(255, 107, 107, 0.1); border-left-color: var(--accent);">
-        <h4>⚠️ Critical Warning</h4>
-        <p>
-          If you skip this lesson, you'll waste MONTHS asking questions like:
-          <em>"But where is the bit actually stored?"</em>
-        </p>
-        <p style="margin-top: 12px;">
-          <strong>These questions have no meaning in quantum mechanics.</strong>
-        </p>
-      </div>
-
-      <h2>Goal: Mental Model Reset</h2>
-      <p>
-        Your brain is wired for classical physics. That makes sense—you live in a classical world. 
-        But quantum mechanics operates under fundamentally different rules.
-      </p>
-      <p>
-        Before we can build quantum intuition, we need to <strong>destroy your classical assumptions</strong>.
-      </p>
-
-      <h2>❌ What You MUST Unlearn</h2>
-
-      <h3>1. Information is stored in "things"</h3>
-      
-      <div style="overflow-x: auto; margin: 32px 0;">
-        <table style="width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 8px; overflow: hidden;">
-          <thead>
-            <tr style="background: var(--bg-tertiary);">
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">Classical View</th>
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">Quantum Reality</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">
-                • Voltage in a wire<br>
-                • Charge in a capacitor<br>
-                • Bits in memory<br>
-                • Information stored IN something
-              </td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary);">
-                • Information is the STATE of a system<br>
-                • Not stored in a physical location<br>
-                • A qubit does not CONTAIN data<br>
-                • <strong>A qubit IS the data</strong>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="info-box">
-        <h4>💡 The Shift</h4>
-        <p>
-          Stop asking: <em>"Where is it?"</em><br>
-          Start asking: <em>"What state is the system in?"</em>
-        </p>
-      </div>
-
-      <h3>2. Measurement is passive</h3>
-
-      <p><strong>Classical thinking:</strong></p>
-      <ul style="color: var(--text-secondary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li>Read memory → memory unchanged</li>
-        <li>Check temperature → thermometer doesn't affect it</li>
-        <li>Observation is passive</li>
-      </ul>
-
-      <p><strong>Quantum reality:</strong></p>
-      <ul style="color: var(--primary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li>Measure → <strong>state collapses</strong></li>
-        <li>Measurement <strong>creates</strong> the classical outcome</li>
-        <li>Before measurement, there is <strong>no classical answer</strong></li>
-      </ul>
-
-      <div class="info-box" style="background: rgba(255, 107, 107, 0.1); border-left-color: var(--accent);">
-        <h4>🤯 Mind-Bender</h4>
-        <p>
-          Measurement is not:<br>
-          ❌ Reading<br>
-          ❌ Copying<br>
-          ❌ Observing
-        </p>
-        <p style="margin-top: 12px;">
-          It is:<br>
-          ✅ <strong>An irreversible physical interaction</strong>
-        </p>
-      </div>
-
-      <h3>3. Probability = ignorance</h3>
-
-      <p><strong>Classical probability:</strong></p>
-      <pre style="background: var(--bg-tertiary); padding: 16px; border-radius: 8px; margin: 16px 0;"><code>A coin is flipped.
-Before you look: 50% heads, 50% tails
-
-But the coin IS ALREADY heads or tails.
-You just don't know yet.</code></pre>
-
-      <p><strong>Quantum probability:</strong></p>
-      <pre style="background: var(--bg-card); padding: 16px; border-radius: 8px; margin: 16px 0; border-left: 4px solid var(--primary);"><code>A qubit is prepared in superposition.
-Before measurement: 50% |0⟩, 50% |1⟩
-
-The outcome DOES NOT EXIST before measurement.
-It's not that you don't know—it DOESN'T HAVE A VALUE.</code></pre>
-
-      <div class="info-box">
-        <h4>🎯 This is THE hardest shift</h4>
-        <p>
-          Quantum probability is not about what you don't know.<br>
-          It's about what <strong>doesn't exist yet</strong>.
-        </p>
-      </div>
-
-      <h2>✅ What You Must LEARN Instead</h2>
-
-      <h3>1. Quantum state ≠ value</h3>
-
-      <p>A quantum state does NOT tell you:</p>
-      <ul style="color: var(--text-muted); margin-left: 24px; margin-bottom: 16px; line-height: 1.8;">
-        <li><strike>"What is stored?"</strike></li>
-        <li><strike>"What's the value?"</strike></li>
-      </ul>
-
-      <p>A quantum state DOES tell you:</p>
-      <ul style="color: var(--primary); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li>✅ "What can happen?"</li>
-        <li>✅ "With what probability?"</li>
-        <li>✅ "Under which measurement?"</li>
-      </ul>
-
-      <h3>2. Superposition ≠ "both 0 and 1"</h3>
-
-      <p style="color: var(--accent); font-size: 1.125rem; font-weight: 600; margin-bottom: 16px;">
-        ❌ Wrong: "The qubit is both 0 and 1 at the same time"
-      </p>
-
-      <p style="color: var(--primary); font-size: 1.125rem; font-weight: 600; margin-bottom: 16px;">
-        ✅ Correct: "The qubit is in a DIRECTION, not a value"
-      </p>
-
-      <p>Think of it like this:</p>
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 8px; margin: 24px 0;">
-        <p style="margin-bottom: 12px;"><strong>Classical bit:</strong> A coin lying flat (heads or tails)</p>
-        <p><strong>Quantum qubit:</strong> A spinning coin in 3D space</p>
-        <ul style="margin-top: 12px; margin-left: 24px; color: var(--text-secondary);">
-          <li>North pole = |0⟩</li>
-          <li>South pole = |1⟩</li>
-          <li>Anywhere else = superposition</li>
-        </ul>
-      </div>
-
-      <p>Values (0 or 1) only appear when you <strong>measure</strong> (stop the spin).</p>
-
-      <h3>3. Collapse is physical</h3>
-
-      <p>
-        Measurement doesn't reveal a hidden value.<br>
-        Measurement <strong>forces the system to pick</strong> a classical outcome.
-      </p>
-
-      <div style="background: var(--bg-tertiary); padding: 32px; border-radius: 12px; margin: 32px 0; text-align: center;">
-        <div style="font-size: 2rem; margin-bottom: 16px;">📊 → 💥 → 0️⃣ or 1️⃣</div>
-        <p style="color: var(--text-secondary);">
-          Superposition → Measurement → Classical outcome<br>
-          <span style="color: var(--text-muted); font-size: 0.875rem;">(No going back)</span>
-        </p>
-      </div>
-
-      <h2>Why This Matters</h2>
-
-      <p>
-        If you learn quantum mechanics without resetting your classical intuition, you'll:
-      </p>
-      <ul style="color: var(--accent); margin-left: 24px; margin-bottom: 24px; line-height: 1.8;">
-        <li>Constantly ask meaningless questions</li>
-        <li>Get confused by perfectly clear explanations</li>
-        <li>Think quantum computing is "just probability"</li>
-        <li>Miss the entire point</li>
-      </ul>
-
-      <p>
-        But if you <strong>destroy your classical assumptions first</strong>, quantum mechanics will actually make sense.
-      </p>
-
-      <div class="info-box">
-        <h4>🎯 Key Takeaways</h4>
-        <ul style="margin-left: 20px; margin-top: 12px;">
-          <li>Information is not stored "in" something—it IS the state</li>
-          <li>Measurement is a physical interaction, not observation</li>
-          <li>Quantum probability is about non-existent outcomes, not ignorance</li>
-          <li>A quantum state describes possibilities, not values</li>
-          <li>Superposition is a direction, not "both at once"</li>
-        </ul>
-      </div>
-
-      <h2>Next: Why a Qubit ≠ a Faster Bit</h2>
-      <p>
-        Now that you've unlearned classical thinking, we can properly explain what a qubit actually is—
-        and why it's not just "a bit that can be 0 and 1 simultaneously."
-      </p>
-
-      <div class="lesson-nav">
-        <a href="../index.html#lessons" class="lesson-nav-btn">
-          <span>←</span>
-          <span>Back to Lessons</span>
-        </a>
-        <a href="phase0-2.html" class="lesson-nav-btn">
-          <span>Next: Why a Qubit ≠ Faster Bit</span>
-          <span>→</span>
-        </a>
-      </div>
-      </section>
-
-            <!-- Navigation -->
-            <div class="lesson-nav">
-                <a href="phase0-0.html" class="nav-button prev">← Previous: Wave-Particle Duality</a>
-                <a href="../index.html" class="nav-button">Back to Roadmap</a>
-                <a href="phase0-2.html" class="nav-button next">Next: Why Qubit ≠ Faster Bit →</a>
+            <p>
+              This is a <strong>coherent superposition</strong>. A Z-basis
+              measurement gives 0 or 1 with equal probability for both
+              preparations. A different measurement basis can reveal their
+              difference.
+            </p>
+            <div class="misconception">
+              <strong>Common misconception:</strong> “A qubit stores both
+              classical answers for later reading.” Measurement does not reveal
+              a list of hidden answers. It samples an outcome distribution
+              determined by amplitudes, relative phases and the chosen
+              measurement.
             </div>
-        </div>
+          </section>
+
+          <section
+            class="lab-panel"
+            data-lab="state-compare"
+            aria-labelledby="compare-lab-heading"
+          >
+            <span class="lab-badge">Interactive model</span>
+            <h2 id="compare-lab-heading">
+              Predict → Experiment: mixture versus coherent state
+            </h2>
+            <p>
+              <strong>Predict:</strong> In which basis can the phase φ affect
+              the result?
+            </p>
+            <div class="lab-controls">
+              <label class="lab-control"
+                >Relative phase: <output data-output="phase">0°</output
+                ><input
+                  data-control="phase"
+                  type="range"
+                  min="0"
+                  max="360"
+                  value="0"
+                  step="15" /></label
+              ><label class="lab-control"
+                >Measurement basis<select data-control="basis">
+                  <option value="Z">Z: |0⟩ / |1⟩</option>
+                  <option value="X">X: |+⟩ / |−⟩</option>
+                </select></label
+              ><button class="lab-button" type="button" data-action="sample">
+                Sample 200 shots
+              </button>
+            </div>
+            <noscript
+              ><p class="lab-note">
+                JavaScript is required to change the controls; the explanation
+                and default values remain available.
+              </p></noscript
+            >
+            <div class="result-grid">
+              <div class="result-card">
+                <h3>Coherent superposition</h3>
+                <div class="probability-bars">
+                  <div class="probability-row">
+                    <span>outcome <span data-outcome-label="zero">0</span></span
+                    ><span class="probability-track"
+                      ><span
+                        class="probability-fill"
+                        data-bar="coherent-0"
+                      ></span></span
+                    ><span data-value="coherent-0">50%</span>
+                  </div>
+                  <div class="probability-row">
+                    <span>outcome <span data-outcome-label="one">1</span></span
+                    ><span class="probability-track"
+                      ><span
+                        class="probability-fill"
+                        data-bar="coherent-1"
+                      ></span></span
+                    ><span data-value="coherent-1">50%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="result-card">
+                <h3>50/50 classical mixture</h3>
+                <div class="probability-bars">
+                  <div class="probability-row">
+                    <span>outcome <span data-outcome-label="zero">0</span></span
+                    ><span class="probability-track"
+                      ><span
+                        class="probability-fill"
+                        data-bar="mixture-0"
+                      ></span></span
+                    ><span data-value="mixture-0">50%</span>
+                  </div>
+                  <div class="probability-row">
+                    <span>outcome <span data-outcome-label="one">1</span></span
+                    ><span class="probability-track"
+                      ><span
+                        class="probability-fill"
+                        data-bar="mixture-1"
+                      ></span></span
+                    ><span data-value="mixture-1">50%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="lab-readout" data-readout aria-live="polite"></p>
+            <p class="lab-readout" data-sample-readout aria-live="polite">
+              Run the shot experiment to see finite-sample variation.
+            </p>
+            <p class="lab-note">
+              Ideal single-qubit probability model. “Shots” are
+              browser-generated samples, not jobs sent to a quantum processor.
+            </p>
+          </section>
+
+          <section class="lesson-section" aria-labelledby="explain-heading">
+            <h2 id="explain-heading">
+              Explain: measurement basis is part of the question
+            </h2>
+            <p>
+              The X-basis states are |+⟩ = (|0⟩ + |1⟩)/√2 and |−⟩ = (|0⟩ −
+              |1⟩)/√2. When φ = 0, the coherent state is exactly |+⟩, so an X
+              measurement is deterministic. When φ = 180°, it is |−⟩. The
+              mixture remains 50/50 because it has no stable relative phase to
+              turn into interference.
+            </p>
+            <div class="compare-grid">
+              <div class="compare-card">
+                <h3>Classical uncertainty</h3>
+                <p>
+                  Probabilities describe which preparation occurred. Combining
+                  alternatives does not create phase-dependent cancellation.
+                </p>
+              </div>
+              <div class="compare-card">
+                <h3>Quantum coherence</h3>
+                <p>
+                  Complex amplitudes have relative phase. Later gates can
+                  recombine them constructively or destructively.
+                </p>
+              </div>
+            </div>
+            <div class="limit-note">
+              <strong>Practical limit:</strong> noise and uncontrolled coupling
+              to the environment reduce coherence. This process is decoherence;
+              it can make a coherent preparation behave more like a mixture.
+            </div>
+          </section>
+
+          <section
+            class="lesson-checkpoint"
+            data-quiz
+            data-answer="x"
+            data-correct="The X basis converts relative phase into a measurable probability difference."
+            data-incorrect="The Z basis sees 50/50 for both preparations, so it cannot distinguish them in this example."
+          >
+            <h2>Challenge</h2>
+            <p>
+              You receive either |+⟩ or a 50/50 mixture of |0⟩ and |1⟩. Which
+              measurement best distinguishes them?
+            </p>
+            <div class="quiz-options">
+              <label
+                ><input type="radio" name="p01-check" value="z" /> Z-basis
+                measurement</label
+              ><label
+                ><input type="radio" name="p01-check" value="x" /> X-basis
+                measurement</label
+              ><label
+                ><input type="radio" name="p01-check" value="none" /> No
+                measurement can</label
+              >
+            </div>
+            <button class="lab-button" type="button" data-action="check">
+              Check answer
+            </button>
+            <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+          </section>
+
+          <section class="source-section" aria-labelledby="sources-heading">
+            <h2 id="sources-heading">Sources and further learning</h2>
+            <ol>
+              <li>
+                <a
+                  href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information"
+                  >IBM Quantum Learning: Quantum information and single
+                  systems</a
+                >
+              </li>
+              <li>
+                <a href="https://plato.stanford.edu/entries/qt-issues/"
+                  >Stanford Encyclopedia of Philosophy: Philosophical Issues in
+                  Quantum Theory</a
+                >
+              </li>
+              <li>
+                <a href="https://doi.org/10.1017/CBO9780511976667"
+                  >Nielsen and Chuang, Quantum Computation and Quantum
+                  Information</a
+                >
+              </li>
+            </ol>
+          </section>
+        </article>
+        <nav class="lesson-pagination" aria-label="Lesson navigation">
+          <a href="phase0-0.html">← Wave–particle duality</a
+          ><a class="roadmap-link" href="../index.html#lessons"
+            >Course roadmap</a
+          ><a class="next-link" href="phase0-2.html"
+            >Next: A qubit is not a faster bit →</a
+          >
+        </nav>
+      </div>
     </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 QbitsOnly. MIT License. Built with HTML/CSS/JS.</p>
-            <p>Analytics: Google Analytics enabled</p>
-        </div>
+    <footer class="lesson-site-footer">
+      <p>QbitsOnly · Learn by predicting, experimenting and explaining.</p>
     </footer>
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7J31XJJQLF"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-7J31XJJQLF');
-    </script>
-</body>
+  </body>
 </html>
-

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Module 3.4 teaches VQE through eigenvalues, Hamiltonians, ansatz circuits, expectation values and a verifiable one-qubit energy experiment."
+    />
+    <title>3.4 Variational Quantum Eigensolver | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/phase3.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/phase3-labs.js" defer></script>
+  </head>
+  <body class="p3-page">
+    <a class="p3-skip-link" href="#lesson">Skip to lesson</a>
+    <header class="p3-header">
+      <div class="container p3-header-row">
+        <a class="p3-brand" href="../index.html" aria-label="QbitsOnly home"
+          ><span class="p3-brand-mark" aria-hidden="true">|ψ⟩</span
+          ><span>QbitsOnly</span></a
+        ><button
+          class="p3-nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="phase3-site-nav"
+        >
+          Menu
+        </button>
+        <nav
+          class="p3-site-nav"
+          id="phase3-site-nav"
+          data-phase3-nav
+          aria-label="Primary navigation"
+        >
+          <a href="../index.html">Home</a
+          ><a href="../index.html#lessons">Learning path</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../phase3-coming-soon.html">Phase 3</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="p3-module-strip" aria-label="Phase 3 modules">
+      <div class="container">
+        <ol class="p3-module-list">
+          <li><a href="module-3-0.html">3.0 Hardware</a></li>
+          <li><a href="module-3-1.html">3.1 Noise</a></li>
+          <li><a href="module-3-2.html">3.2 QEC</a></li>
+          <li><a href="module-3-3.html">3.3 Fault tolerance</a></li>
+          <li><a href="module-3-4.html" aria-current="page">3.4 VQE</a></li>
+          <li><a href="module-3-5.html">3.5 QAOA</a></li>
+          <li><a href="module-3-6.html">3.6 QML</a></li>
+          <li><a href="module-3-7.html">3.7 Engineering</a></li>
+          <li><a href="capstone.html">Capstone</a></li>
+        </ol>
+      </div>
+    </nav>
+    <main id="lesson">
+      <header class="p3-module-hero">
+        <div class="container">
+          <p class="p3-module-label">Module 3.4 · Hybrid energy search</p>
+          <h1>Variational Quantum Eigensolver (VQE)</h1>
+          <p class="p3-lede">
+            VQE prepares a parameterized trial state on a quantum processor,
+            estimates its energy and lets a classical optimizer choose the next
+            parameters. The variational principle supplies both the target and a
+            check.
+          </p>
+        </div>
+      </header>
+      <div class="p3-section">
+        <div class="container p3-content-layout">
+          <article class="p3-content">
+            <section id="problem">
+              <h2>What problem is VQE trying to solve?</h2>
+              <p>
+                An operator <span class="p3-math">H</span> has an eigenstate |E⟩
+                when <span class="p3-math">H|E⟩=E|E⟩</span>. For a physical
+                Hamiltonian, eigenvalues are allowed energies. The smallest,
+                <span class="p3-math">E0</span>, is the ground-state energy.
+              </p>
+              <p>
+                The <strong>variational principle</strong> says any normalized
+                trial state has expectation energy at least the ground value:
+              </p>
+              <pre><code>E(θ) = ⟨ψ(θ)|H|ψ(θ)⟩ ≥ E0</code></pre>
+              <p>
+                So minimizing the measured expectation over a family of trial
+                states can approximate the ground energy. The result is limited
+                by what the ansatz can represent, measurement error, sampling
+                and optimizer behaviour.
+              </p>
+            </section>
+
+            <section id="pieces">
+              <h2>The pieces of the hybrid loop</h2>
+              <ol>
+                <li>
+                  <strong>Hamiltonian:</strong> express the observable as a
+                  weighted sum of measurable Pauli terms.
+                </li>
+                <li>
+                  <strong>Ansatz:</strong> choose a parameterized circuit |ψ(θ)⟩
+                  that can represent useful trial states.
+                </li>
+                <li>
+                  <strong>Measurement:</strong> estimate each required
+                  expectation value from circuit executions.
+                </li>
+                <li>
+                  <strong>Classical optimizer:</strong> use the energy estimates
+                  to propose new θ.
+                </li>
+                <li>
+                  <strong>Stopping rule:</strong> stop under a stated
+                  convergence or evaluation budget.
+                </li>
+              </ol>
+              <div class="p3-callout">
+                <strong>Classical comparison:</strong> for a small matrix,
+                diagonalizing H directly gives the exact eigenvalues and is the
+                correct baseline. VQE is interesting only when the full problem,
+                measurement and optimization costs compare favourably with
+                strong classical methods.
+              </div>
+            </section>
+
+            <section id="toy">
+              <h2>A one-qubit model you can verify</h2>
+              <p>
+                This lesson uses the educational Hamiltonian
+                <span class="p3-math">H=−Z−0.5X</span> and ansatz
+                <span class="p3-math">|ψ(θ)⟩=Ry(θ)|0⟩</span>. For this state,
+                <span class="p3-math">⟨Z⟩=cos θ</span> and
+                <span class="p3-math">⟨X⟩=sin θ</span>, giving:
+              </p>
+              <pre><code>E(θ) = −cos θ − 0.5 sin θ</code></pre>
+              <p>
+                The exact eigenvalues of this two-by-two Hamiltonian are
+                <span class="p3-math">±√1.25</span>. That lets us audit the
+                optimizer rather than trusting a plot.
+              </p>
+            </section>
+
+            <section id="experiment">
+              <h2>Predict, measure and optimize</h2>
+              <p>
+                <strong>Predict:</strong> At θ=0°, which term contributes to the
+                energy? Should the optimum be exactly 0°, 90°, or somewhere
+                between?
+              </p>
+              <div class="p3-lab" data-lab="vqe">
+                <div class="p3-lab-header">
+                  <div>
+                    <h3>Toy one-qubit VQE energy explorer</h3>
+                    <p>
+                      Move θ, estimate X and Z with finite shots, then run a
+                      one-degree classical grid search.
+                    </p>
+                  </div>
+                  <span class="p3-lab-badge">Not molecular chemistry</span>
+                </div>
+                <div class="p3-controls">
+                  <div class="p3-control">
+                    <label for="vqe-theta">Ansatz angle θ (degrees)</label
+                    ><input
+                      id="vqe-theta"
+                      data-field="theta"
+                      type="range"
+                      min="0"
+                      max="360"
+                      step="1"
+                      value="0"
+                    />
+                    <p class="p3-control-hint">0° to 360°</p>
+                  </div>
+                  <div class="p3-control">
+                    <label for="vqe-shots">Shots per Pauli term</label
+                    ><input
+                      id="vqe-shots"
+                      data-field="shots"
+                      type="number"
+                      min="100"
+                      max="20000"
+                      step="100"
+                      value="2000"
+                    />
+                  </div>
+                </div>
+                <div class="p3-lab-actions">
+                  <button class="p3-button" type="button" data-action="measure">
+                    Estimate with shots</button
+                  ><button
+                    class="p3-button p3-button-secondary"
+                    type="button"
+                    data-action="optimize"
+                  >
+                    Run grid optimizer
+                  </button>
+                </div>
+                <svg
+                  class="p3-energy-plot"
+                  data-role="energy-plot"
+                  viewBox="0 0 600 260"
+                  role="img"
+                  aria-labelledby="vqe-plot-title vqe-plot-desc"
+                >
+                  <title id="vqe-plot-title">
+                    Energy as a function of ansatz angle
+                  </title>
+                  <desc id="vqe-plot-desc">
+                    A curve for minus cosine theta minus one half sine theta,
+                    with a marker at the selected angle.
+                  </desc>
+                  <path d=""></path>
+                  <circle cx="28" cy="130" r="7"></circle>
+                </svg>
+                <div
+                  class="p3-output"
+                  data-role="output"
+                  tabindex="-1"
+                  aria-live="polite"
+                ></div>
+                <noscript class="p3-noscript"
+                  >Enable JavaScript to run this local experiment.</noscript
+                >
+              </div>
+              <p>
+                <strong>Explain:</strong> X and Z do not commute, so their
+                expectations are estimated from separate measurement settings.
+                The grid optimizer uses exact browser arithmetic to expose the
+                landscape; the “measure” button samples each term to show the
+                noisy objective a practical optimizer would see.
+              </p>
+              <p>
+                <strong>Challenge:</strong> lower shots to 100 and measure near
+                the optimum. Could a noisy estimate fall below the exact ground
+                energy? Why would that not violate the variational principle?
+              </p>
+            </section>
+
+            <section id="ansatz">
+              <h2>The ansatz is both a tool and a restriction</h2>
+              <p>
+                A shallow hardware-efficient ansatz may fit device connectivity
+                but suffer from noise or difficult optimization. A
+                chemistry-inspired ansatz may encode relevant structure but
+                require deeper circuits. If the true ground state is not in the
+                ansatz family, even perfect measurements and optimization cannot
+                reach it; this is approximation error.
+              </p>
+              <p>
+                Too much expressivity can also create trainability problems such
+                as small gradients over broad regions. Initialization, symmetry
+                constraints, parameter sharing and optimizer choice matter. “The
+                optimizer converged” means it stopped by a rule, not that it
+                found the global ground state.
+              </p>
+            </section>
+
+            <section id="chemistry">
+              <h2>Connection to quantum chemistry—and the limit</h2>
+              <p>
+                Electronic-structure calculations map a molecular Hamiltonian
+                into qubit operators after choosing an orbital basis, active
+                space, fermion-to-qubit transform and other approximations. VQE
+                then estimates a trial-state energy. Every modelling choice
+                changes accuracy and resource cost.
+              </p>
+              <div class="p3-callout p3-callout-research">
+                <strong>Active research:</strong> VQE motivated important
+                experiments and methods, but current quantum hardware does not
+                routinely outperform mature classical chemistry across
+                practically important workloads. Claims must name the molecule,
+                basis, accuracy, total runtime and classical comparison.
+              </div>
+            </section>
+
+            <section id="misconception">
+              <h2>Common misconception</h2>
+              <p>
+                <strong
+                  >“The quantum computer performs the optimization.”</strong
+                >
+                In standard VQE, a quantum processor prepares states and
+                estimates expectation values. A classical routine selects
+                parameters. Both sides contribute cost, and repeated circuit
+                executions can dominate.
+              </p>
+            </section>
+
+            <section id="self-test">
+              <h2>Self-test</h2>
+              <details class="p3-self-test">
+                <summary>
+                  Why can VQE estimate an energy without measuring H in one
+                  shot?
+                </summary>
+                <p>
+                  H is decomposed into terms such as Pauli strings. Compatible
+                  terms can be grouped; repeated circuits estimate each group,
+                  and the weighted expectations are added.
+                </p>
+              </details>
+              <details class="p3-self-test">
+                <summary>
+                  If an ansatz cannot express the true ground state, can a
+                  better optimizer fix it?
+                </summary>
+                <p>
+                  No. Optimization can only search states reachable by that
+                  ansatz. You must change the model or circuit family to remove
+                  representation error.
+                </p>
+              </details>
+            </section>
+
+            <section id="sources" class="p3-sources">
+              <h2>Sources and further learning</h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://www.nature.com/articles/ncomms5213"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Peruzzo et al. (2014) — A variational eigenvalue solver on
+                    a photonic quantum processor</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://quantum.cloud.ibm.com/learning/en/courses/variational-algorithm-design"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IBM Quantum Learning — variational algorithm design</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://iopscience.iop.org/article/10.1088/1367-2630/18/2/023023"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >McClean et al. (2016) — theory of variational hybrid
+                    quantum-classical algorithms</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <div class="p3-complete-panel">
+              <h2>Module checkpoint</h2>
+              <p>
+                You are ready when you can separate ansatz error, shot noise and
+                optimizer error in a VQE result.
+              </p>
+              <button
+                class="p3-button p3-button-secondary"
+                type="button"
+                data-complete-module="3.4"
+                aria-pressed="false"
+              >
+                Mark module complete
+              </button>
+            </div>
+            <nav class="p3-lesson-nav" aria-label="Lesson navigation">
+              <a href="module-3-3.html"
+                ><span>Previous</span>3.3 Fault tolerance</a
+              ><a href="module-3-5.html"><span>Next</span>3.5 QAOA</a>
+            </nav>
+          </article>
+          <aside class="p3-toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#problem">Eigenvalues</a></li>
+              <li><a href="#pieces">Hybrid loop</a></li>
+              <li><a href="#toy">Toy Hamiltonian</a></li>
+              <li><a href="#experiment">Energy explorer</a></li>
+              <li><a href="#ansatz">Ansatz</a></li>
+              <li><a href="#chemistry">Chemistry</a></li>
+              <li><a href="#self-test">Self-test</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="p3-footer">
+      <div class="container p3-footer-row">
+        <p>Module 3.4 · Variational Quantum Eigensolver</p>
+        <a href="../phase3-coming-soon.html">Phase 3 overview</a>
+      </div>
+    </footer>
+  </body>
+</html>

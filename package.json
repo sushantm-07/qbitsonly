@@ -1,13 +1,16 @@
 {
   "name": "qbitsonly",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Learn quantum computing from scratch - free interactive quantum education platform",
   "main": "index.html",
   "scripts": {
-    "start": "python -m http.server 8000",
-    "serve": "npx serve .",
+    "start": "python3 -m http.server 8000",
+    "validate": "node scripts/validate-site.mjs",
     "lint:css": "stylelint 'css/**/*.css'",
-    "format": "prettier --write '**/*.{html,css,js,md}'"
+    "format": "prettier --write '**/*.{html,css,js,md,mjs,json}'",
+    "format:check": "prettier --check '**/*.{html,css,js,md,mjs,json}'",
+    "test:models": "node scripts/test-models.mjs",
+    "test": "npm run validate && npm run test:models && npm run lint:css"
   },
   "repository": {
     "type": "git",
@@ -29,8 +32,7 @@
   },
   "homepage": "https://qbitsonly.com",
   "devDependencies": {
-    "prettier": "^3.1.1",
-    "stylelint": "^16.1.0"
+    "prettier": "3.1.1",
+    "stylelint": "16.1.0"
   }
 }
-

@@ -1,243 +1,325 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Quantum computing terminology glossary - clear definitions for qubits, superposition, entanglement, and more." />
-  <title>Quantum Glossary | QbitsOnly</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-</head>
-<body>
-  <header>
-    <div class="container">
-      <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">
-        <div class="qubit-icon"></div>
-        <h1>QbitsOnly</h1>
-      </a>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="index.html#lessons">Lessons</a>
-        <a href="quirk.html">Playground</a>
-        <a href="glossary.html" class="active">Glossary</a>
-        <a href="index.html#about">About</a>
-      </nav>
-    </div>
-  </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A careful beginner glossary for qubits, amplitudes, phase, measurement, entanglement, circuits, algorithms, noise, and quantum hardware."
+    />
+    <meta name="theme-color" content="#090d22" />
+    <link rel="canonical" href="https://qbitsonly.com/glossary.html" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Quantum Computing Glossary | QbitsOnly</title>
+  </head>
+  <body data-analytics-id="G-7J31XJJQLF">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <div class="container">
+        <a class="logo" href="index.html" aria-label="QbitsOnly home"
+          ><span class="qubit-icon" aria-hidden="true"></span
+          ><span>QbitsOnly</span></a
+        >
+        <button
+          class="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a><a href="index.html#lessons">Lessons</a
+          ><a href="quirk.html">Playground</a><a href="myths.html">Myths</a
+          ><a href="glossary.html" aria-current="page">Glossary</a>
+        </nav>
+      </div>
+    </header>
 
-  <div class="lesson-header">
-    <div class="container">
-      <h1>Quantum Computing Glossary</h1>
-      <p style="font-size: 1.25rem; color: var(--text-secondary); margin-top: 16px;">
-        Quick reference for key quantum terms and concepts
-      </p>
-    </div>
-  </div>
-
-  <main>
-    <div class="lesson-content">
-      <div class="info-box">
-        <h4>💡 How to Use This Glossary</h4>
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">Quick reference</p>
+        <h1 id="page-title">Quantum Computing Glossary</h1>
         <p>
-          These definitions assume you've completed Phase 0 (Mental Model Reset). 
-          If terms still don't make sense, go back and destroy your classical assumptions first!
+          Precise, beginner-friendly definitions with links back to the lessons
+          that build each idea through examples.
         </p>
       </div>
+    </section>
 
-      <h2 id="q">Q</h2>
-      
-      <h3>Qubit</h3>
-      <p>
-        A <strong>quantum bit</strong>—the fundamental unit of quantum information. Unlike a classical bit 
-        (which is 0 or 1), a qubit can exist in superposition of both states. Physically implemented using 
-        two-level quantum systems like electron spin, photon polarization, or superconducting circuits.
-      </p>
-      <p style="color: var(--text-muted); margin-top: 8px;">
-        📖 See: <a href="lessons/lesson2.html" style="color: var(--primary);">Lesson 2: What is a Qubit?</a>
-      </p>
+    <main id="main-content">
+      <article class="lesson-content">
+        <nav class="button-row" aria-label="Glossary letters">
+          <a class="btn btn-secondary" href="#a">A</a
+          ><a class="btn btn-secondary" href="#b">B</a
+          ><a class="btn btn-secondary" href="#c">C</a
+          ><a class="btn btn-secondary" href="#d">D</a
+          ><a class="btn btn-secondary" href="#e">E</a
+          ><a class="btn btn-secondary" href="#i">I</a
+          ><a class="btn btn-secondary" href="#m">M</a
+          ><a class="btn btn-secondary" href="#o">O</a
+          ><a class="btn btn-secondary" href="#p">P</a
+          ><a class="btn btn-secondary" href="#q">Q</a
+          ><a class="btn btn-secondary" href="#s">S</a
+          ><a class="btn btn-secondary" href="#t">T</a>
+        </nav>
 
-      <h3>Quantum State</h3>
-      <p>
-        The complete description of a quantum system. For a single qubit: |ψ⟩ = α|0⟩ + β|1⟩. 
-        It describes <em>what can happen</em>, not <em>what is stored</em>. The state determines 
-        probabilities of measurement outcomes.
-      </p>
-
-      <h3>Quantum Gate</h3>
-      <p>
-        An operation that transforms a quantum state. Unlike classical logic gates, quantum gates are 
-        <strong>rotations on the Bloch sphere</strong>. Common gates: H (Hadamard), X (NOT), Z (phase flip), 
-        CNOT (controlled-NOT).
-      </p>
-      <p style="color: var(--text-muted); margin-top: 8px;">
-        📖 See: <a href="lessons/phase1-2.html" style="color: var(--primary);">Phase 1: Quantum Gates = Rotations</a>
-      </p>
-
-      <h2 id="s">S</h2>
-
-      <h3>Superposition</h3>
-      <p>
-        A quantum state that is a combination of multiple basis states simultaneously. 
-        <strong>NOT</strong> "the qubit is both 0 and 1"—rather, it's in a <em>direction</em> on the 
-        Bloch sphere. When measured, it collapses to one outcome probabilistically.
-      </p>
-      <p style="color: var(--accent); font-weight: 500; margin-top: 8px;">
-        ⚠️ Common misconception: Superposition ≠ classical probability. The outcome doesn't exist before measurement.
-      </p>
-      <p style="color: var(--text-muted); margin-top: 8px;">
-        📖 See: <a href="lessons/lesson3.html" style="color: var(--primary);">Lesson 3: Superposition Explained</a>
-      </p>
-
-      <h3>State Vector</h3>
-      <p>
-        The mathematical representation of a quantum state as a complex vector. For n qubits, the state vector 
-        has 2<sup>n</sup> complex amplitudes that sum to 1 (when squared).
-      </p>
-
-      <h2 id="m">M</h2>
-
-      <h3>Measurement</h3>
-      <p>
-        An <strong>irreversible physical interaction</strong> that forces a quantum system to collapse from 
-        superposition into a classical outcome. Measurement is NOT passive observation—it fundamentally changes 
-        the state.
-      </p>
-      <p style="color: var(--text-muted); margin-top: 8px;">
-        📖 See: <a href="lessons/phase0-3.html" style="color: var(--primary);">Phase 0: Measurement Creates Reality</a>
-      </p>
-
-      <h2 id="e">E</h2>
-
-      <h3>Entanglement</h3>
-      <p>
-        A quantum correlation where the joint state of multiple qubits is well-defined, but individual qubits 
-        are not. Measuring one entangled qubit instantly affects the measurement statistics of the other, 
-        regardless of distance.
-      </p>
-      <p style="color: var(--accent); font-weight: 500; margin-top: 8px;">
-        ⚠️ Does NOT enable faster-than-light communication (no information is transmitted).
-      </p>
-      <p style="color: var(--text-muted); margin-top: 8px;">
-        📖 See: <a href="lessons/phase1-3.html" style="color: var(--primary);">Phase 1: Entanglement Without Mysticism</a>
-      </p>
-
-      <h2 id="b">B</h2>
-
-      <h3>Bloch Sphere</h3>
-      <p>
-        A geometric representation where every pure single-qubit state corresponds to a point on a sphere's surface. 
-        North pole = |0⟩, South pole = |1⟩, equator = superposition states. Quantum gates are rotations on this sphere.
-      </p>
-      <p style="color: var(--text-muted); margin-top: 8px;">
-        📖 See: <a href="lessons/phase1-1.html" style="color: var(--primary);">Phase 1: The Bloch Sphere</a>
-      </p>
-
-      <h3>Bell State</h3>
-      <p>
-        One of four maximally entangled two-qubit states. Example: (|00⟩ + |11⟩)/√2. 
-        Used to demonstrate quantum correlations and as building blocks for quantum protocols.
-      </p>
-
-      <h2 id="c">C</h2>
-
-      <h3>Collapse</h3>
-      <p>
-        The transition from a superposition state to a definite classical outcome upon measurement. 
-        The state "collapses" to one of the basis states with probability determined by the amplitudes.
-      </p>
-
-      <h3>Circuit</h3>
-      <p>
-        A sequence of quantum gates applied to qubits, followed by measurements. Quantum algorithms are 
-        expressed as circuits. Unlike classical circuits, quantum circuits are reversible (until measurement).
-      </p>
-
-      <h3>Classical Bit</h3>
-      <p>
-        The fundamental unit of classical information. Always in a definite state: 0 or 1. 
-        Can be copied, read without disturbance, and exists in a fixed value.
-      </p>
-
-      <h2 id="a">A</h2>
-
-      <h3>Amplitude</h3>
-      <p>
-        A complex number in a quantum state's superposition. The <em>probability</em> of measuring an outcome 
-        is |amplitude|². Amplitudes can interfere constructively or destructively—key to quantum algorithms.
-      </p>
-
-      <h2 id="i">I</h2>
-
-      <h3>Interference</h3>
-      <p>
-        When quantum amplitudes combine, they can cancel (destructive interference) or reinforce (constructive interference). 
-        This is how quantum algorithms work: amplify correct answers, cancel wrong answers.
-      </p>
-
-      <h2 id="o">O</h2>
-
-      <h3>Oracle</h3>
-      <p>
-        A black-box quantum gate that encodes a problem's solution. Used in algorithms like Deutsch-Jozsa and Grover's 
-        to demonstrate quantum advantage without specifying implementation details.
-      </p>
-
-      <h2 id="d">D</h2>
-
-      <h3>Decoherence</h3>
-      <p>
-        Loss of quantum properties due to environmental interaction. Qubits lose superposition and behave classically. 
-        This is why quantum computers need extreme cooling and isolation.
-      </p>
-
-      <h2 id="h">H</h2>
-
-      <h3>Hadamard Gate (H)</h3>
-      <p>
-        The most important single-qubit gate. Creates equal superposition from |0⟩ or |1⟩. 
-        H|0⟩ = (|0⟩ + |1⟩)/√2. Essential for most quantum algorithms.
-      </p>
-
-      <h2 id="p">P</h2>
-
-      <h3>Phase</h3>
-      <p>
-        The complex angle of a quantum amplitude. Two states with same probabilities but different phases 
-        behave differently in interference. Phase is global (invisible to measurement) or relative (affects interference).
-      </p>
-
-      <div class="info-box" style="margin-top: 64px;">
-        <h4>📚 Missing a Term?</h4>
+        <h2 id="a">A</h2>
+        <h3>Amplitude</h3>
         <p>
-          This glossary covers the essentials. As you progress through lessons, more advanced terms 
-          (like fidelity, tomography, variational circuits) will be introduced in context.
+          A complex number associated with a possible basis-state outcome. The
+          Born rule gives that outcome’s probability as the squared magnitude of
+          its amplitude. Because amplitudes have phase, they can reinforce or
+          cancel before measurement.
         </p>
-      </div>
 
-      <div style="margin-top: 48px; text-align: center;">
-        <a href="index.html#lessons" class="btn btn-primary">Start Learning</a>
-        <a href="getting-started.html" class="btn btn-secondary" style="margin-left: 16px;">Getting Started Guide</a>
-      </div>
-    </div>
-  </main>
+        <h2 id="b">B</h2>
+        <h3>Bell state</h3>
+        <p>
+          One of four maximally entangled two-qubit states. For example, (|00⟩ +
+          |11⟩)/√2 produces perfectly matching outcomes when both qubits are
+          measured in the Z basis. Bell-test correlations can rule out local
+          hidden-variable models, but they cannot send a controllable
+          faster-than-light message.
+        </p>
+        <p>
+          Related lesson:
+          <a href="lessons/phase1-3.html">Entanglement Without Mysticism</a>.
+        </p>
 
-  <footer>
-    <div class="container">
-      <div class="footer-bottom">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-          <p>&copy; 2025 QbitsOnly | Open Source & Free to Use</p>
-          <div style="display: flex; align-items: center; gap: 16px; color: var(--text-muted); font-size: 0.875rem;">
-            <span>Static Site • No Backend</span>
+        <h3>Bloch sphere</h3>
+        <p>
+          A geometric representation of pure single-qubit states, apart from an
+          unobservable global phase. The poles represent |0⟩ and |1⟩; equatorial
+          points are equal-magnitude superpositions with different relative
+          phases. A mixed state lies inside the sphere.
+        </p>
+        <p>
+          Related lesson: <a href="lessons/phase1-1.html">The Bloch Sphere</a>.
+        </p>
+
+        <h2 id="c">C</h2>
+        <h3>Circuit</h3>
+        <p>
+          A model in which quantum state preparations, gates, measurements, and
+          sometimes classically controlled operations are arranged in time.
+          Ideal circuit diagrams omit many device-level control details.
+        </p>
+
+        <h3>Classical mixture</h3>
+        <p>
+          A probabilistic ensemble of states—for example, a system that is |0⟩
+          half the time and |1⟩ half the time. It can share Z-basis measurement
+          probabilities with |+⟩, but unlike |+⟩ it has no relative phase that
+          an H gate can reveal through interference.
+        </p>
+        <p>
+          Related lesson:
+          <a href="lessons/phase0-2.html">Why a Qubit Is Not a Faster Bit</a>.
+        </p>
+
+        <h3>Coherence</h3>
+        <p>
+          The phase relationships between components of a quantum state that
+          allow interference. Environmental interactions and imperfect control
+          can reduce coherence.
+        </p>
+
+        <h2 id="d">D</h2>
+        <h3>Decoherence</h3>
+        <p>
+          Loss of accessible coherence when a quantum system becomes correlated
+          with uncontrolled degrees of freedom in its environment. Decoherence
+          suppresses interference in the system of interest; it is not simply
+          “the qubit becomes classical” at one universal instant.
+        </p>
+
+        <h2 id="e">E</h2>
+        <h3>Entanglement</h3>
+        <p>
+          A property of a composite state that cannot be written as an
+          independent state for each subsystem. Entanglement enables
+          nonclassical correlations and is a resource in many protocols, but it
+          does not by itself enable faster-than-light communication.
+        </p>
+        <p>
+          Related lesson:
+          <a href="lessons/phase1-3.html">Entanglement Without Mysticism</a>.
+        </p>
+
+        <h2 id="i">I</h2>
+        <h3>Interference</h3>
+        <p>
+          The addition of quantum amplitudes along alternative paths. Matching
+          phases can reinforce an outcome; opposing phases can cancel it.
+          Quantum algorithms must structure this interference so useful
+          information becomes more likely to appear in measurement.
+        </p>
+
+        <h2 id="m">M</h2>
+        <h3>Measurement</h3>
+        <p>
+          A physical process described by a set of possible classical outcomes
+          and operators that determine their probabilities and state updates.
+          The result depends on the state and measurement basis. Measurement
+          does not require human consciousness, and the interpretation of the
+          state update is not settled by circuit notation alone.
+        </p>
+        <p>
+          Related lesson:
+          <a href="lessons/phase0-3.html">Measurement and Outcomes</a>.
+        </p>
+
+        <h3>Mixed state</h3>
+        <p>
+          A quantum state represented by a density operator that is not a
+          projector onto one pure state. Mixed states can describe classical
+          uncertainty over preparations or a subsystem entangled with an
+          environment.
+        </p>
+
+        <h2 id="o">O</h2>
+        <h3>Oracle</h3>
+        <p>
+          A problem-dependent operation treated as a black box in a
+          query-complexity model. Oracle algorithms count how many times that
+          operation is queried. A query advantage does not automatically include
+          the real cost of constructing the oracle, loading data, error
+          correction, or reading results.
+        </p>
+
+        <h2 id="p">P</h2>
+        <h3>Phase</h3>
+        <p>
+          The angular part of a complex amplitude. Multiplying an entire
+          isolated state by one global phase does not change its measurement
+          predictions, while relative phase between components can change later
+          interference.
+        </p>
+        <p>
+          Related lesson:
+          <a href="lessons/phase1-2.html">Quantum Gates as Rotations</a>.
+        </p>
+
+        <h3>Pure state</h3>
+        <p>
+          A state described by one normalized state vector, up to global phase.
+          Not every subsystem of a pure entangled state is itself in a pure
+          state.
+        </p>
+
+        <h2 id="q">Q</h2>
+        <h3>Quantum advantage</h3>
+        <p>
+          An advantage of a quantum method over a specified classical baseline
+          for a defined task and cost metric. Theoretical complexity advantage,
+          experimental sampling advantage, and practical end-to-end value are
+          different claims and require different evidence.
+        </p>
+
+        <h3>Quantum gate</h3>
+        <p>
+          In the ideal circuit model, a reversible linear operation represented
+          by a unitary matrix. Single-qubit gates act like rotations on the
+          Bloch sphere; multi-qubit gates can create entanglement. Physical
+          implementations are noisy control processes that approximate these
+          ideal operations.
+        </p>
+        <p>
+          Related lesson:
+          <a href="lessons/phase1-2.html">Quantum Gates as Rotations</a>.
+        </p>
+
+        <h3>Quantum state</h3>
+        <p>
+          The mathematical object used to predict outcome probabilities for
+          possible measurements. For a pure qubit, |ψ⟩ = α|0⟩ + β|1⟩ with |α|² +
+          |β|² = 1. A state is not a list of simultaneously readable classical
+          values.
+        </p>
+
+        <h3>Qubit</h3>
+        <p>
+          A two-level quantum system used as a unit of quantum information. A
+          pure qubit can be a coherent combination α|0⟩ + β|1⟩. Measurement in
+          the computational basis produces one classical bit, with probabilities
+          |α|² and |β|².
+        </p>
+        <p>
+          Related lesson:
+          <a href="lessons/phase0-2.html">Why a Qubit Is Not a Faster Bit</a>.
+        </p>
+
+        <h2 id="s">S</h2>
+        <h3>Shot</h3>
+        <p>
+          One execution and measurement of a circuit. Repeating a circuit for
+          many shots estimates an outcome distribution. More shots reduce
+          sampling uncertainty but do not remove systematic device errors.
+        </p>
+
+        <h3>State vector</h3>
+        <p>
+          A normalized complex vector representing a pure state. An n-qubit
+          state vector has 2<sup>n</sup> amplitudes, although a physical
+          measurement cannot simply print that full vector.
+        </p>
+
+        <h3>Superposition</h3>
+        <p>
+          A linear combination of basis states with coherent amplitudes. Calling
+          a qubit “both 0 and 1” hides the crucial role of phase and can be
+          misleading; a specified measurement still produces one outcome per
+          shot.
+        </p>
+        <p>
+          Related lessons: <a href="lessons/phase0-2.html">Qubit vs Bit</a> and
+          <a href="lessons/phase1-1.html">The Bloch Sphere</a>.
+        </p>
+
+        <h2 id="t">T</h2>
+        <h3>Transpilation</h3>
+        <p>
+          The process of rewriting a circuit into operations, qubit connections,
+          and timing constraints supported by a target backend while trying to
+          preserve its behavior and reduce cost or error exposure.
+        </p>
+
+        <div class="cta-box">
+          <div>
+            <h2>Use the terms in context</h2>
+            <p>
+              A definition becomes useful when you can predict an experiment
+              with it.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="index.html#lessons"
+            >Explore the lessons</a
+          >
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <p>&copy; 2026 QbitsOnly · Open source and free to use</p>
+          <div class="footer-links">
+            <a href="index.html">Home</a><a href="myths.html">Myth vs Reality</a
+            ><a href="privacy.html">Privacy</a
+            ><button
+              class="privacy-choice-button"
+              type="button"
+              data-open-privacy-choices
+            >
+              Privacy choices
+            </button>
           </div>
         </div>
       </div>
-    </div>
-  </footer>
-
-  <script src="js/main.js"></script>
-</body>
+    </footer>
+    <script src="js/main.js"></script>
+  </body>
 </html>
-

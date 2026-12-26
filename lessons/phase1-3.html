@@ -1,441 +1,291 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Understanding multi-qubit gates and entanglement - practical guide for building quantum algorithms." />
-  <title>Phase 1.3: Entanglement Without Mysticism | QbitsOnly</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-</head>
-<body>
-  <header>
-        <nav class="container">
-            <a href="../index.html" style="text-decoration: none; color: inherit;">
-                <h1 class="logo">QbitsOnly</h1>
-            </a>
-            <ul class="nav-links">
-                <li><a href="../index.html#lessons">Roadmap</a></li>
-                <li><a href="../glossary.html">Glossary</a></li>
-                <li><a href="../getting-started.html">Get Started</a></li>
-                <li><a href="../quantum-nature.html">Nature</a></li>
-                <li><a href="../index.html#about">About</a></li>
-            </ul>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Create a Bell state, compare measurement bases and understand entanglement without faster-than-light signalling."
+    />
+    <title>Phase 1.3: Bell States and Correlations | QbitsOnly</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/lesson-labs.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/lesson-labs.js" defer></script>
+  </head>
+  <body data-analytics-id="G-7J31XJJQLF">
+    <a class="skip-link" href="#main-content">Skip to lesson</a>
+    <header class="lesson-site-header">
+      <div class="container">
+        <a class="lesson-brand" href="../index.html">QbitsOnly</a
+        ><button
+          class="mobile-menu-toggle lesson-menu-button"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="lesson-nav"
+        >
+          <span class="lesson-menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav id="lesson-nav" class="lesson-site-nav" aria-label="Primary">
+          <a href="../index.html#lessons">Roadmap</a
+          ><a href="../quirk.html">Playground</a
+          ><a href="../glossary.html">Glossary</a
+          ><a href="../quantum-nature.html">Nature</a
+          ><a href="../index.html#about">About</a>
         </nav>
+      </div>
     </header>
-
-    <main class="lesson-content">
-        <div class="container">
-            <div class="lesson-header">
-                <span class="phase-label">Phase 1.3</span>
-                <h1>Entanglement Without Mysticism</h1>
-                <p class="subtitle">Practical guide to multi-qubit gates and why entanglement matters</p>
-            </div>
-
-      <section class="content-section">
-        <h4>🎯 Goal: Make This Usable</h4>
-        <p>
-          Forget the philosophy. We're learning this so you can <strong>build quantum algorithms</strong>. 
-          This lesson focuses on: What entanglement is, why you need it, and how to use it.
-        </p>
-      </div>
-
-      <h2>The Problem: Single Qubits Aren't Enough</h2>
-
-      <p>
-        With single-qubit gates (X, H, Z), each qubit operates independently:
-      </p>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <p style="margin-bottom: 12px;"><strong>2 independent qubits:</strong></p>
-        <ul style="margin-left: 24px; color: var(--text-secondary);">
-          <li>Qubit 0: Can be |0⟩, |1⟩, or superposition</li>
-          <li>Qubit 1: Can be |0⟩, |1⟩, or superposition</li>
-          <li>They don't affect each other</li>
-        </ul>
-        <p style="margin-top: 16px; color: var(--accent); font-weight: 600;">
-          Problem: No way to create correlations between qubits!
-        </p>
-      </div>
-
-      <p style="font-size: 1.125rem; color: var(--primary); font-weight: 600; margin: 24px 0;">
-        Multi-qubit gates let qubits talk to each other. That's where the real power comes from.
-      </p>
-
-      <h2>The CNOT Gate: Your Most Important Tool</h2>
-
-      <div style="background: var(--bg-card); padding: 32px; border-radius: 12px; margin: 32px 0; border-left: 4px solid var(--primary);">
-        <h3 style="margin-top: 0; color: var(--primary);">CNOT (Controlled-NOT)</h3>
-        
-        <p style="margin-bottom: 16px;"><strong>What it does:</strong></p>
-        <p style="color: var(--text-secondary); margin-bottom: 16px;">
-          "If control qubit is |1⟩, flip the target qubit. Otherwise, do nothing."
-        </p>
-
-        <div style="background: var(--bg-tertiary); padding: 24px; border-radius: 8px; margin: 24px 0;">
-          <p style="margin-bottom: 12px;"><strong>Truth Table (Classical View):</strong></p>
-          <pre style="background: var(--bg-card); padding: 16px; border-radius: 8px;"><code>Control | Target | After CNOT
---------|--------|------------
-   0    |   0    |    0, 0
-   0    |   1    |    0, 1  (nothing happens)
-   1    |   0    |    1, 1  (target flipped!)
-   1    |   1    |    1, 0  (target flipped!)</code></pre>
-        </div>
-
-        <p style="margin-bottom: 12px;"><strong>In Qiskit:</strong></p>
-        <pre style="background: var(--bg-tertiary); padding: 16px; border-radius: 8px;"><code>qc.cx(0, 1)  # CNOT with control=qubit 0, target=qubit 1</code></pre>
-
-        <p style="margin-top: 16px; color: var(--primary); font-weight: 600;">
-          🎮 Try it: <a href="../quirk.html" style="color: var(--primary);">Playground</a> → Add CNOT between 2 qubits
-        </p>
-      </div>
-
-      <h2>Creating Entanglement (The Useful Part)</h2>
-
-      <p>Here's the circuit that creates the most famous entangled state:</p>
-
-      <div style="background: var(--bg-card); padding: 32px; border-radius: 12px; margin: 32px 0; border-left: 4px solid var(--secondary);">
-        <h3 style="margin-top: 0; color: var(--secondary);">Bell State Circuit</h3>
-        
-        <pre style="background: var(--bg-tertiary); padding: 24px; border-radius: 8px; margin: 24px 0;"><code>Qubit 0:  |0⟩ ── H ──●──
-                     │
-Qubit 1:  |0⟩ ───────X──
-
-Result: (|00⟩ + |11⟩) / √2</code></pre>
-
-        <p style="margin-bottom: 16px;"><strong>Step by step:</strong></p>
-        <ol style="margin-left: 24px; color: var(--text-secondary); line-height: 1.8;">
-          <li><strong>Start:</strong> |00⟩ (both qubits at |0⟩)</li>
-          <li><strong>Apply H to qubit 0:</strong> (|0⟩ + |1⟩)/√2 ⊗ |0⟩ = (|00⟩ + |10⟩)/√2</li>
-          <li><strong>Apply CNOT:</strong> (|00⟩ + |11⟩)/√2 ← Entangled!</li>
-        </ol>
-
-        <p style="margin-top: 24px;"><strong>In Qiskit:</strong></p>
-        <pre style="background: var(--bg-tertiary); padding: 16px; border-radius: 8px;"><code>from qiskit import QuantumCircuit
-
-qc = QuantumCircuit(2)  # 2 qubits
-qc.h(0)                 # Hadamard on qubit 0
-qc.cx(0, 1)             # CNOT: 0 controls, 1 is target
-
-# Now qubits are entangled!
-qc.measure_all()
-# Run this: you'll ALWAYS get 00 or 11, never 01 or 10!</code></pre>
-      </div>
-
-      <h2>What Does "Entangled" Actually Mean?</h2>
-
-      <div class="info-box">
-        <h4>🎯 Practical Definition (No Mysticism)</h4>
-        <p style="margin-bottom: 12px;">
-          <strong>Entanglement means:</strong> You can describe the <em>pair</em> precisely, 
-          but neither qubit individually has a definite state.
-        </p>
-        <p>
-          <strong>In the Bell state:</strong>
-        </p>
-        <ul style="margin-left: 20px; margin-top: 8px;">
-          <li>The pair is definitely in state (|00⟩ + |11⟩)/√2</li>
-          <li>Qubit 0 alone? Not |0⟩ or |1⟩ — undefined</li>
-          <li>Qubit 1 alone? Not |0⟩ or |1⟩ — undefined</li>
-          <li>But they're 100% correlated!</li>
-        </ul>
-      </div>
-
-      <h3>The Useful Consequence:</h3>
-
-      <div style="background: var(--bg-tertiary); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <p style="margin-bottom: 16px;"><strong>Measure the Bell state:</strong></p>
-        <ul style="margin-left: 24px; color: var(--text-secondary);">
-          <li>50% chance: Both measure |0⟩</li>
-          <li>50% chance: Both measure |1⟩</li>
-          <li><strong>0% chance: One is |0⟩ and other is |1⟩</strong></li>
-        </ul>
-        <p style="margin-top: 16px; color: var(--primary); font-weight: 600;">
-          The qubits are perfectly correlated — that's what makes them useful!
-        </p>
-      </div>
-
-      <h2>Why You Need Entanglement (The Practical Reason)</h2>
-
-      <p>Without entanglement, quantum computers are just weird classical computers. Here's why:</p>
-
-      <div style="overflow-x: auto; margin: 32px 0;">
-        <table style="width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 8px; overflow: hidden;">
-          <thead>
-            <tr style="background: var(--bg-tertiary);">
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">Without Entanglement</th>
-              <th style="padding: 16px; text-align: left; border-bottom: 1px solid var(--border);">With Entanglement</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">
-                Each qubit acts independently<br>
-                Can be simulated efficiently on classical computer
-              </td>
-              <td style="padding: 16px; border-bottom: 1px solid var(--border); color: var(--primary);">
-                Qubits are correlated<br>
-                Exponentially hard to simulate classically
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 16px; color: var(--text-secondary);">
-                N qubits = N separate superpositions<br>
-                Grows linearly
-              </td>
-              <td style="padding: 16px; color: var(--primary);">
-                N entangled qubits = 2^N correlated states<br>
-                Grows exponentially
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p style="font-size: 1.125rem; color: var(--accent); font-weight: 600; margin: 24px 0;">
-        Entanglement is what makes quantum computers actually "quantum" — it's where the exponential power comes from.
-      </p>
-
-      <h2>Common Multi-Qubit Gates</h2>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px;">CNOT (Controlled-NOT)</h4>
-        <p style="color: var(--text-secondary); margin-bottom: 12px;">Most common. Flip target if control is |1⟩.</p>
-        <p><strong>Used in:</strong> Creating entanglement, error correction, most algorithms</p>
-        <pre style="background: var(--bg-tertiary); padding: 12px; border-radius: 4px; margin-top: 8px;"><code>qc.cx(control, target)</code></pre>
-      </div>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px;">SWAP</h4>
-        <p style="color: var(--text-secondary); margin-bottom: 12px;">Swap the states of two qubits.</p>
-        <p><strong>Used in:</strong> Routing qubits, quantum communication</p>
-        <pre style="background: var(--bg-tertiary); padding: 12px; border-radius: 4px; margin-top: 8px;"><code>qc.swap(0, 1)  # Swap qubits 0 and 1</code></pre>
-      </div>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px;">Toffoli (CCNOT / Controlled-Controlled-NOT)</h4>
-        <p style="color: var(--text-secondary); margin-bottom: 12px;">Flip target if BOTH controls are |1⟩.</p>
-        <p><strong>Used in:</strong> Reversible computing, Shor's algorithm</p>
-        <pre style="background: var(--bg-tertiary); padding: 12px; border-radius: 4px; margin-top: 8px;"><code>qc.ccx(control1, control2, target)</code></pre>
-      </div>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px;">CZ (Controlled-Z)</h4>
-        <p style="color: var(--text-secondary); margin-bottom: 12px;">Apply Z gate to target if control is |1⟩.</p>
-        <p><strong>Used in:</strong> Phase operations, some optimization algorithms</p>
-        <pre style="background: var(--bg-tertiary); padding: 12px; border-radius: 4px; margin-top: 8px;"><code>qc.cz(control, target)</code></pre>
-      </div>
-
-      <h2>Real Algorithm Example: Grover's Entanglement</h2>
-
-      <p>Here's how Grover's search algorithm uses entanglement (simplified):</p>
-
-      <pre style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;"><code>from qiskit import QuantumCircuit
-
-# 2-qubit search (find state |11⟩)
-qc = QuantumCircuit(2, 2)
-
-# Step 1: Create equal superposition of ALL states
-qc.h(0)
-qc.h(1)
-# Now: (|00⟩ + |01⟩ + |10⟩ + |11⟩) / 2
-
-# Step 2: Mark the target state (|11⟩) using entanglement
-qc.cz(0, 1)  # Controlled-Z: adds phase to |11⟩
-# Now: (|00⟩ + |01⟩ + |10⟩ - |11⟩) / 2  ← Notice the minus!
-
-# Step 3: Amplify the marked state (diffusion)
-qc.h(0)
-qc.h(1)
-qc.z(0)
-qc.z(1)
-qc.cz(0, 1)
-qc.h(0)
-qc.h(1)
-
-# Measure
-qc.measure([0,1], [0,1])
-
-# Result: High probability of measuring |11⟩!</code></pre>
-
-      <p style="margin-top: 24px; color: var(--text-secondary);">
-        The entanglement (via CZ gate) creates correlations that let us "mark" and amplify the correct answer.
-      </p>
-
-      <h2>How to Think About Entanglement (Practical Mindset)</h2>
-
-      <div class="info-box">
-        <h4>💡 Engineer's Mental Model</h4>
-        <p style="margin-bottom: 12px;"><strong>Don't think:</strong> "Spooky action at a distance" or "qubits communicate faster than light"</p>
-        <p style="margin-bottom: 12px;"><strong>Do think:</strong> "Entanglement creates correlations that let me encode exponentially large state spaces in linear hardware"</p>
-        <p style="margin-top: 12px;">
-          <strong>Practical use:</strong> Multi-qubit gates let you build algorithms that explore many solutions simultaneously.
-        </p>
-      </div>
-
-      <h2>Building Blocks for Algorithms</h2>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px;">Pattern 1: Create Superposition Across Multiple Qubits</h4>
-        <pre style="background: var(--bg-tertiary); padding: 16px; border-radius: 8px;"><code># N qubits → 2^N states in superposition
-for i in range(n):
-    qc.h(i)</code></pre>
-        <p style="margin-top: 12px; color: var(--text-secondary);">
-          <strong>Used in:</strong> Start of Grover, Shor, Deutsch-Jozsa
-        </p>
-      </div>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px;">Pattern 2: Entangle to Create Correlations</h4>
-        <pre style="background: var(--bg-tertiary); padding: 16px; border-radius: 8px;"><code># Bell state (basic entanglement)
-qc.h(0)
-qc.cx(0, 1)</code></pre>
-        <p style="margin-top: 12px; color: var(--text-secondary);">
-          <strong>Used in:</strong> Teleportation, superdense coding, error correction
-        </p>
-      </div>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px;">Pattern 3: Controlled Operations for Logic</h4>
-        <pre style="background: var(--bg-tertiary); padding: 16px; border-radius: 8px;"><code># Apply operation only when condition met
-qc.cx(condition_qubit, result_qubit)
-# or
-qc.ccx(cond1, cond2, result)  # AND logic</code></pre>
-        <p style="margin-top: 12px; color: var(--text-secondary);">
-          <strong>Used in:</strong> Oracles, arithmetic, phase estimation
-        </p>
-      </div>
-
-      <h2>Practice: Build These Circuits</h2>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px;">🎯 Exercise 1: Bell State</h4>
-        <p style="margin-bottom: 12px;">Create (|00⟩ + |11⟩)/√2 and verify the correlation:</p>
-        <pre style="background: var(--bg-tertiary); padding: 16px; border-radius: 8px;"><code>qc = QuantumCircuit(2, 2)
-qc.h(0)
-qc.cx(0, 1)
-qc.measure_all()
-
-# Run 1000 times
-# Expected: ~500 times 00, ~500 times 11, 0 times 01 or 10</code></pre>
-      </div>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px;">🎯 Exercise 2: 3-Qubit Entanglement (GHZ State)</h4>
-        <p style="margin-bottom: 12px;">Entangle 3 qubits:</p>
-        <pre style="background: var(--bg-tertiary); padding: 16px; border-radius: 8px;"><code>qc = QuantumCircuit(3, 3)
-qc.h(0)
-qc.cx(0, 1)
-qc.cx(0, 2)  # or qc.cx(1, 2)
-
-# Result: (|000⟩ + |111⟩)/√2
-# All three qubits correlated!</code></pre>
-      </div>
-
-      <div style="background: var(--bg-card); padding: 24px; border-radius: 12px; margin: 24px 0;">
-        <h4 style="margin-bottom: 16px;">🎯 Exercise 3: SWAP Without SWAP Gate</h4>
-        <p style="margin-bottom: 12px;">Build SWAP using 3 CNOTs:</p>
-        <pre style="background: var(--bg-tertiary); padding: 16px; border-radius: 8px;"><code>qc.cx(0, 1)
-qc.cx(1, 0)
-qc.cx(0, 1)
-# Swaps the states of qubits 0 and 1!</code></pre>
-      </div>
-
-      <h2>When Entanglement Matters</h2>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <h4 style="color: var(--primary);">✅ Need Entanglement</h4>
-          <ul style="margin-top: 12px; font-size: 0.9rem;">
-            <li>Grover's search</li>
-            <li>Shor's factoring</li>
-            <li>Quantum error correction</li>
-            <li>Variational algorithms (VQE, QAOA)</li>
-            <li>Quantum teleportation</li>
-          </ul>
-        </div>
-
-        <div class="feature-card">
-          <h4 style="color: var(--accent);">❌ Don't Need Entanglement</h4>
-          <ul style="margin-top: 12px; font-size: 0.9rem;">
-            <li>Single-qubit operations only</li>
-            <li>Classical simulations</li>
-            <li>Some simple quantum walks</li>
-          </ul>
-          <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-muted);">
-            (Without entanglement, no quantum advantage)
+    <main id="main-content" class="lesson-shell">
+      <div class="container">
+        <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>Phase 1</span
+          ><span aria-current="page">Bell states</span>
+        </nav>
+        <header class="lesson-hero">
+          <span class="phase-pill">Phase 1 · Lesson 3</span>
+          <h1>Entanglement is correlation beyond separate states</h1>
+          <p>
+            A Bell pair cannot be described by assigning an independent pure
+            state to each qubit. Its correlations depend on both measurement
+            choices, while each side alone still looks random.
           </p>
-        </div>
-      </div>
-
-      <h2>Common Mistakes to Avoid</h2>
-
-      <div class="info-box" style="background: rgba(255, 71, 87, 0.1); border-left-color: var(--accent);">
-        <h4>❌ Mistake: "Entanglement means faster communication"</h4>
-        <p><strong style="color: var(--primary);">Reality:</strong> You can't send information using entanglement. Measuring one qubit doesn't "tell" the other anything. The correlations only appear when you compare measurements.</p>
-      </div>
-
-      <div class="info-box" style="background: rgba(255, 71, 87, 0.1); border-left-color: var(--accent); margin-top: 16px;">
-        <h4>❌ Mistake: "More entanglement = better algorithm"</h4>
-        <p><strong style="color: var(--primary);">Reality:</strong> You need the <em>right</em> entanglement for your problem. Random entanglement doesn't help. Algorithms carefully construct specific correlation patterns.</p>
-      </div>
-
-      <div class="info-box">
-        <h4>🎯 Key Takeaways</h4>
-        <ul style="margin-left: 20px; margin-top: 12px;">
-          <li><strong>Multi-qubit gates</strong> create correlations between qubits</li>
-          <li><strong>CNOT</strong> is your most important tool for entanglement</li>
-          <li><strong>Entanglement</strong> = joint state defined, individual states undefined</li>
-          <li>Creates exponential state spaces with linear hardware</li>
-          <li>Essential for: Grover, Shor, error correction, VQE</li>
-          <li>Build it: H + CNOT = Bell state (basic entanglement)</li>
-          <li>Not mystical—just correlated quantum states you can engineer</li>
-        </ul>
-      </div>
-
-      <h2>Next: Building Real Algorithms</h2>
-      <p>
-        Now you have all the tools: superposition (H gate), single-qubit operations (X, Z), and entanglement (CNOT). 
-        In Phase 2, we'll combine these to build actual quantum algorithms like Deutsch-Jozsa and Grover's search!
-      </p>
-
-      <div class="lesson-nav">
-        <a href="phase1-2.html" class="lesson-nav-btn">
-          <span>←</span>
-          <span>Previous: Quantum Gates = Rotations</span>
-        </a>
-        <a href="../index.html#lessons" class="lesson-nav-btn">
-          <span>Explore Phase 2</span>
-          <span>→</span>
-        </a>
-      </section>
-
-            <!-- Navigation -->
-            <div class="lesson-nav">
-                <a href="phase1-2.html" class="nav-button prev">← Previous: Quantum Gates = Rotations</a>
-                <a href="../index.html" class="nav-button">Back to Roadmap</a>
-                <a href="phase1-lab.html" class="nav-button next">Next: Lab - Measurement Timing →</a>
+          <ol class="phase-progress" aria-label="Course phases">
+            <li data-short="Models">Phase 0 · Mental models</li>
+            <li aria-current="step" data-short="Gates">
+              Phase 1 · Qubits and gates
+            </li>
+            <li data-short="Algorithms">Phase 2 · Algorithms</li>
+            <li data-short="Reality">Phase 3 · Real devices</li>
+          </ol>
+        </header>
+        <article class="lesson-article">
+          <section class="lesson-section" aria-labelledby="create-heading">
+            <h2 id="create-heading">Create the Bell state |Φ⁺⟩</h2>
+            <div
+              class="circuit-line"
+              aria-label="Two-qubit circuit: Hadamard on qubit zero followed by controlled X from qubit zero to qubit one"
+            >
+              <span>|00⟩</span><span class="circuit-wire"></span
+              ><span class="circuit-gate">H₀</span
+              ><span class="circuit-wire"></span
+              ><span class="circuit-gate">CX₀→₁</span>
             </div>
-        </div>
+            <div
+              class="formula"
+              role="math"
+              aria-label="Phi plus equals zero zero plus one one divided by square root two"
+            >
+              |Φ⁺⟩ = (|00⟩ + |11⟩) / √2
+            </div>
+            <p>
+              In the Z basis, the only ideal outcomes are 00 and 11, each with
+              probability 1/2. But correlation in one basis is not enough to
+              establish entanglement: the classical mixture “half 00, half 11”
+              has the same Z statistics. Measurements in other bases reveal
+              coherent Bell correlations.
+            </p>
+          </section>
+
+          <section
+            class="lab-panel"
+            data-lab="bell"
+            aria-labelledby="bell-lab-heading"
+          >
+            <span class="lab-badge">Interactive Bell model</span>
+            <h2 id="bell-lab-heading">
+              Predict → Experiment: choose both bases
+            </h2>
+            <noscript>
+              <p class="lab-note">
+                JavaScript is required to change bases or sample; the
+                explanation and default values remain available.
+              </p>
+            </noscript>
+            <p>
+              Angles label measurement axes in the X–Z plane.
+              <strong>Predict:</strong> will Alice’s local 50/50 distribution
+              change when Bob changes basis?
+            </p>
+            <div class="lab-controls">
+              <label class="lab-control"
+                >Alice’s basis<select data-control="alice-basis">
+                  <option value="0">Z (0°)</option>
+                  <option value="90">X (90°)</option>
+                  <option value="45">Diagonal (+45°)</option>
+                  <option value="-45">Diagonal (−45°)</option>
+                </select></label
+              ><label class="lab-control"
+                >Bob’s basis<select data-control="bob-basis">
+                  <option value="0">Z (0°)</option>
+                  <option value="90">X (90°)</option>
+                  <option value="45">Diagonal (+45°)</option>
+                  <option value="-45">Diagonal (−45°)</option>
+                </select></label
+              ><button class="lab-button" type="button" data-action="sample">
+                Sample 256 pairs
+              </button>
+            </div>
+            <div class="probability-bars">
+              <div class="probability-row">
+                <span>same</span
+                ><span class="probability-track"
+                  ><span class="probability-fill" data-bar="same"></span></span
+                ><span data-value="same">100%</span>
+              </div>
+              <div class="probability-row">
+                <span>different</span
+                ><span class="probability-track"
+                  ><span
+                    class="probability-fill"
+                    data-bar="different"
+                  ></span></span
+                ><span data-value="different">0%</span>
+              </div>
+            </div>
+            <p class="lab-readout" data-readout aria-live="polite"></p>
+            <p class="lab-readout" data-sample-readout aria-live="polite">
+              Run the shot model to see joint counts.
+            </p>
+            <p class="lab-note">
+              Ideal |Φ⁺⟩ correlation model in one plane. Random samples are
+              generated locally in the browser; no remote particles or hardware
+              are involved.
+            </p>
+          </section>
+
+          <section class="lesson-section" aria-labelledby="explain-heading">
+            <h2 id="explain-heading">
+              Explain: joint structure, random local results
+            </h2>
+            <p>
+              For the axes in this lab, the ideal correlation is
+              E(θ<sub>A</sub>, θ<sub>B</sub>) = cos(θ<sub>A</sub> −
+              θ<sub>B</sub>). Matching axes give matching results. Rotating one
+              basis changes the joint distribution.
+            </p>
+            <p>
+              Crucially, Alice’s individual result is always 50/50, regardless
+              of Bob’s setting, and vice versa. Only after ordinary classical
+              communication can they compare records and estimate a correlation.
+              Entanglement therefore does <strong>not</strong> transmit a
+              controllable message faster than light.
+            </p>
+            <div class="misconception">
+              <strong>Myth:</strong> “Measuring Alice sends Bob the answer
+              instantly.” <strong>Reality:</strong> neither person controls a
+              random local outcome, and neither local distribution reveals the
+              other person’s basis. Quantum theory predicts non-classical
+              correlations without a signalling channel.
+            </div>
+            <h3>Prepare and sample a Bell pair in Qiskit 2.x</h3>
+            <pre><code>from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorSampler
+
+bell = QuantumCircuit(2)
+bell.h(0)
+bell.cx(0, 1)
+bell.measure_all()
+
+sampler = StatevectorSampler(seed=11)
+result = sampler.run([bell], shots=1024).result()[0]
+print(result.data.meas.get_counts())  # only 00 and 11 ideally</code></pre>
+          </section>
+
+          <section class="lesson-section" aria-labelledby="bell-heading">
+            <h2 id="bell-heading">What Bell experiments establish</h2>
+            <p>
+              Bell inequalities bound correlations produced by broad classes of
+              local hidden-variable models. Experiments have violated those
+              bounds while closing major loopholes, agreeing with quantum
+              predictions. The result rules out those local models; it does not
+              provide a faster-than-light communication protocol.
+            </p>
+            <div class="evidence-grid">
+              <div class="evidence-card">
+                <span class="evidence-label established">Established</span>
+                <h3>Bell-inequality violations</h3>
+                <p>
+                  Observed correlations conflict with local hidden-variable
+                  bounds under the experiment’s assumptions.
+                </p>
+              </div>
+              <div class="evidence-card">
+                <span class="evidence-label theory">Information limit</span>
+                <h3>No-signalling</h3>
+                <p>
+                  Local outcome probabilities do not depend on the distant
+                  choice, so usable messages still require a classical channel.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="lesson-checkpoint"
+            data-quiz
+            data-answer="compare"
+            data-correct="Each local record is random. The basis-dependent pattern appears only after the records are compared."
+            data-incorrect="Entanglement changes joint correlations, not the local 50/50 marginals used to send a message."
+          >
+            <h2>Challenge</h2>
+            <p>Where is the Bell-pair information visible?</p>
+            <div class="quiz-options">
+              <label
+                ><input type="radio" name="p13-check" value="alice" /> In
+                Alice’s outcomes alone</label
+              ><label
+                ><input type="radio" name="p13-check" value="bob" /> In Bob’s
+                outcomes alone</label
+              ><label
+                ><input type="radio" name="p13-check" value="compare" /> In
+                correlations after the two records are classically
+                compared</label
+              >
+            </div>
+            <button class="lab-button" type="button" data-action="check">
+              Check answer
+            </button>
+            <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+          </section>
+
+          <section class="source-section" aria-labelledby="sources-heading">
+            <h2 id="sources-heading">Sources and further learning</h2>
+            <ol>
+              <li>
+                <a href="https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195"
+                  >Bell, “On the Einstein Podolsky Rosen Paradox”</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.nobelprize.org/prizes/physics/2022/press-release/"
+                  >Nobel Prize in Physics 2022: entangled photons and Bell
+                  inequalities</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/entanglement-in-action"
+                  >IBM Quantum Learning: Entanglement in action</a
+                >
+              </li>
+            </ol>
+          </section>
+        </article>
+        <nav class="lesson-pagination" aria-label="Lesson navigation">
+          <a href="phase1-2.html">← Gates and phase</a
+          ><a class="roadmap-link" href="../index.html#lessons"
+            >Course roadmap</a
+          ><a class="next-link" href="phase1-lab.html"
+            >Next: Measurement lab →</a
+          >
+        </nav>
+      </div>
     </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 QbitsOnly. MIT License. Built with HTML/CSS/JS.</p>
-            <p>Analytics: Google Analytics enabled</p>
-        </div>
+    <footer class="lesson-site-footer">
+      <p>QbitsOnly · Learn by predicting, experimenting and explaining.</p>
     </footer>
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7J31XJJQLF"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-7J31XJJQLF');
-    </script>
-</body>
+  </body>
 </html>
