@@ -32,7 +32,7 @@ Requirements:
 - Node.js 18 or newer only for repository validation and formatting.
 
 ```bash
-git clone https://github.com/decode007/qbitsonly.git
+git clone https://github.com/sushantm-07/qbitsonly.git
 cd qbitsonly
 npm ci
 npm start
@@ -87,4 +87,4 @@ Analytics is optional and consent-aware. See [ANALYTICS_SETUP.md](ANALYTICS_SETU
 
 QbitsOnly is released under the [MIT License](LICENSE). The optional circuit playground embeds [Quirk](https://algassert.com/quirk) by Craig Gidney in a restricted iframe. External source links remain the property of their respective authors and publishers.
 
-Contributions and corrections are welcome through [GitHub issues and pull requests](https://github.com/decode007/qbitsonly).
+Contributions and corrections are welcome through [GitHub issues and pull requests](https://github.com/sushantm-07/qbitsonly).

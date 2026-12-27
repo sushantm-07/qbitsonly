@@ -6,6 +6,24 @@
 
   const TWO_PI = Math.PI * 2;
 
+  function bellCorrelation(aliceDegrees, bobDegrees) {
+    const alice = Number(aliceDegrees);
+    const bob = Number(bobDegrees);
+    if (!Number.isFinite(alice) || !Number.isFinite(bob)) {
+      throw new TypeError("Bell measurement angles must be finite numbers.");
+    }
+    return Math.cos(((alice - bob) * Math.PI) / 180);
+  }
+
+  function chshValue(alice, alicePrime, bob, bobPrime) {
+    return (
+      bellCorrelation(alice, bob) +
+      bellCorrelation(alice, bobPrime) +
+      bellCorrelation(alicePrime, bob) -
+      bellCorrelation(alicePrime, bobPrime)
+    );
+  }
+
   function query(root, selector) {
     return root.querySelector(selector);
   }
@@ -31,8 +49,28 @@
 
   function setBar(root, selector, probability) {
     const element = query(root, selector);
-    if (element)
-      element.style.width = `${(clamp(probability, 0, 1) * 100).toFixed(1)}%`;
+    if (!element) return;
+
+    const boundedProbability = clamp(probability, 0, 1);
+    const percentage = boundedProbability * 100;
+    element.style.width = `${percentage.toFixed(1)}%`;
+
+    const track = element.closest(".probability-track");
+    if (track) {
+      const row = track.closest(".probability-row");
+      const label = row ? query(row, ":scope > span:first-child") : null;
+      track.setAttribute("role", "progressbar");
+      track.setAttribute("aria-valuemin", "0");
+      track.setAttribute("aria-valuemax", "100");
+      track.setAttribute("aria-valuenow", percentage.toFixed(1));
+      track.setAttribute("aria-valuetext", `${percentage.toFixed(1)}%`);
+      if (!track.hasAttribute("aria-label") && label) {
+        track.setAttribute(
+          "aria-label",
+          `${label.textContent.trim()} probability`,
+        );
+      }
+    }
   }
 
   function percent(probability, digits) {
@@ -286,7 +324,15 @@
     }
 
     [phaseInput, basisInput].forEach(function (control) {
-      if (control) control.addEventListener("input", render);
+      if (control)
+        control.addEventListener("input", function () {
+          render();
+          setText(
+            root,
+            "[data-sample-readout]",
+            "Settings changed. Sample again for counts from this preparation and basis.",
+          );
+        });
     });
     if (sampleButton) sampleButton.addEventListener("click", sample);
     render();
@@ -495,7 +541,7 @@
       const bob = numericInput(bobInput, 0, -180, 180);
       // For |Phi+> and axes restricted to the X-Z plane, the correlation tensor
       // reduces to E(a,b) = cos(a-b); each local marginal is still uniform.
-      return Math.cos(((alice - bob) * Math.PI) / 180);
+      return bellCorrelation(alice, bob);
     }
 
     function render() {
@@ -533,9 +579,81 @@
     }
 
     [aliceInput, bobInput].forEach(function (control) {
-      if (control) control.addEventListener("input", render);
+      if (control)
+        control.addEventListener("input", function () {
+          render();
+          setText(
+            root,
+            "[data-sample-readout]",
+            "Basis settings changed. Sample again for matching joint counts.",
+          );
+        });
     });
     if (sampleButton) sampleButton.addEventListener("click", sample);
+    render();
+  }
+
+  function initChsh(root) {
+    const controls = {
+      alice: query(root, '[data-control="chsh-alice"]'),
+      alicePrime: query(root, '[data-control="chsh-alice-prime"]'),
+      bob: query(root, '[data-control="chsh-bob"]'),
+      bobPrime: query(root, '[data-control="chsh-bob-prime"]'),
+    };
+
+    function angle(control, fallback) {
+      return numericInput(control, fallback, -180, 180);
+    }
+
+    function render() {
+      const settings = {
+        alice: angle(controls.alice, 0),
+        alicePrime: angle(controls.alicePrime, 90),
+        bob: angle(controls.bob, 45),
+        bobPrime: angle(controls.bobPrime, -45),
+      };
+      const correlations = {
+        ab: bellCorrelation(settings.alice, settings.bob),
+        abPrime: bellCorrelation(settings.alice, settings.bobPrime),
+        aPrimeB: bellCorrelation(settings.alicePrime, settings.bob),
+        aPrimeBPrime: bellCorrelation(settings.alicePrime, settings.bobPrime),
+      };
+      const value = chshValue(
+        settings.alice,
+        settings.alicePrime,
+        settings.bob,
+        settings.bobPrime,
+      );
+      const magnitude = Math.abs(value);
+
+      Object.keys(settings).forEach(function (key) {
+        setText(root, `[data-output="${key}"]`, `${settings[key].toFixed(0)}°`);
+      });
+      Object.keys(correlations).forEach(function (key) {
+        setText(
+          root,
+          `[data-correlation="${key}"]`,
+          correlations[key].toFixed(3),
+        );
+      });
+      setText(root, '[data-output="chsh-value"]', value.toFixed(3));
+      setText(
+        root,
+        "[data-readout]",
+        magnitude > 2 + 1e-9
+          ? `|S| = ${magnitude.toFixed(
+              3,
+            )} exceeds the classical local-hidden-variable bound of 2 in this ideal quantum model.`
+          : `|S| = ${magnitude.toFixed(
+              3,
+            )} does not exceed the classical bound of 2 for these settings.`,
+      );
+    }
+
+    Object.keys(controls).forEach(function (key) {
+      const control = controls[key];
+      if (control) control.addEventListener("input", render);
+    });
     render();
   }
 
@@ -578,7 +696,15 @@
       );
     }
 
-    if (earlyInput) earlyInput.addEventListener("input", render);
+    if (earlyInput)
+      earlyInput.addEventListener("input", function () {
+        render();
+        setText(
+          root,
+          "[data-sample-readout]",
+          "Circuit setting changed. Sample again for counts from this circuit.",
+        );
+      });
     if (sampleButton) sampleButton.addEventListener("click", sample);
     render();
   }
@@ -609,7 +735,7 @@
       setText(
         root,
         "[data-readout]",
-        "Make a prediction, then run the one-query circuit.",
+        "Make a prediction, then reveal the ideal one-query outcome.",
       );
     }
 
@@ -620,8 +746,8 @@
         root,
         "[data-readout]",
         constant
-          ? "Measured input register: 00 → the promise says the oracle is constant."
-          : "Measured a non-zero input-register string → the promise says the oracle is balanced.",
+          ? "Ideal circuit outcome: input register 00 → the promise says the oracle is constant."
+          : "Ideal circuit outcome: a non-zero input-register string → the promise says the oracle is balanced.",
       );
     }
 
@@ -692,7 +818,7 @@
     }
     if (stepButton) {
       stepButton.addEventListener("click", function () {
-        iteration = (iteration + 1) % 5;
+        iteration += 1;
         render();
       });
     }
@@ -807,18 +933,26 @@
     bloch: initBloch,
     phase: initPhaseExplorer,
     bell: initBell,
+    chsh: initChsh,
     "measurement-timing": initMeasurementTiming,
     "deutsch-jozsa": initDeutschJozsa,
     grover: initGrover,
     period: initPeriodFinder,
   };
 
-  document.addEventListener("DOMContentLoaded", function () {
-    initMenu();
-    queryAll(document, "[data-lab]").forEach(function (lab) {
-      const initializer = initializers[lab.getAttribute("data-lab")];
-      if (initializer) initializer(lab);
-    });
-    initQuizzes();
+  globalThis.QbitsOnlyLessonModels = Object.freeze({
+    bellCorrelation: bellCorrelation,
+    chshValue: chshValue,
   });
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("DOMContentLoaded", function () {
+      initMenu();
+      queryAll(document, "[data-lab]").forEach(function (lab) {
+        const initializer = initializers[lab.getAttribute("data-lab")];
+        if (initializer) initializer(lab);
+      });
+      initQuizzes();
+    });
+  }
 })();

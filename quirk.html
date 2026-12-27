@@ -5,13 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Experiment with small quantum circuits in the Quirk drag-and-drop simulator, with guided ideas and clear limitations."
+      content="Browse guided quantum labs for foundations, algorithms, noise, error correction, and advanced topics, plus an optional Quirk circuit sandbox."
     />
     <meta name="theme-color" content="#090d22" />
+    <meta
+      property="og:title"
+      content="Interactive Quantum Lab Directory | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="Open guided browser labs for quantum foundations, algorithms, noise, error correction, and advanced topics, plus an optional Quirk circuit sandbox."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://qbitsonly.com/quirk.html" />
     <link rel="canonical" href="https://qbitsonly.com/quirk.html" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="css/style.css" />
-    <title>Quantum Circuit Playground | QbitsOnly</title>
+    <title>Interactive Quantum Lab Directory | QbitsOnly</title>
   </head>
   <body data-analytics-id="G-7J31XJJQLF">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -31,147 +41,383 @@
           <span></span><span></span><span></span>
         </button>
         <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
-          <a href="index.html">Home</a><a href="index.html#lessons">Lessons</a
-          ><a href="quirk.html" aria-current="page">Playground</a
-          ><a href="myths.html">Myths</a><a href="glossary.html">Glossary</a>
+          <a href="index.html">Home</a>
+          <a href="index.html#journey">Learning Path</a>
+          <a href="index.html#lessons">Lessons</a>
+          <a href="quirk.html" aria-current="page">Playground</a>
+          <a href="quantum-nature.html">Quantum in Nature</a>
+          <a href="myths.html">Myth vs Reality</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="index.html#about">About</a>
         </nav>
       </div>
     </header>
 
     <main id="main-content" class="playground">
       <div class="container">
-        <div class="playground-intro">
-          <p class="eyebrow">Interactive lab</p>
-          <h1>Quantum Circuit Playground</h1>
+        <section class="playground-intro" aria-labelledby="playground-title">
+          <p class="eyebrow">Interactive lab directory</p>
+          <h1 id="playground-title">Test one quantum idea at a time</h1>
           <p>
-            Drag gates onto wires, inspect amplitudes and probabilities, and
-            test predictions without installing software. Quirk is a classical
-            simulator of ideal circuits—not a quantum processor and not a
-            speedup demonstration.
+            Open a guided QbitsOnly lab for a focused prediction, experiment,
+            and explanation. If you want a free-form circuit canvas instead, use
+            the official Quirk site in a separate tab.
           </p>
-        </div>
+          <div class="button-row playground-actions">
+            <a
+              class="btn btn-primary btn-large"
+              href="https://algassert.com/quirk"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Open official Quirk in a new tab</a
+            >
+            <a class="btn btn-secondary btn-large" href="#guided-labs"
+              >Browse guided labs</a
+            >
+          </div>
+        </section>
 
-        <aside class="third-party-notice" aria-labelledby="embed-notice-title">
-          <strong id="embed-notice-title">Privacy and compatibility:</strong>
-          The simulator is provided by
-          <a
-            href="https://algassert.com/quirk"
-            target="_blank"
-            rel="noopener noreferrer"
-            >algassert.com</a
-          >. It connects only after you press the load button. The embed uses no
-          referrer and a restrictive sandbox; if a browser feature does not work
-          in the embed, open the official site in a separate tab.
+        <aside class="third-party-notice" aria-labelledby="model-notice-title">
+          <strong id="model-notice-title">What these labs establish:</strong>
+          Every lab on this page is a classical browser model with stated
+          assumptions. It can illustrate a mathematical model, sampling, or an
+          engineering tradeoff; it is not quantum hardware and cannot by itself
+          demonstrate quantum advantage or hardware readiness.
         </aside>
 
         <section
-          class="simulator-frame"
-          aria-label="Quirk simulator area"
-          data-simulator-container
-          data-state="idle"
+          class="section lab-directory"
+          id="guided-labs"
+          aria-labelledby="guided-labs-title"
         >
-          <div class="simulator-placeholder" data-simulator-placeholder>
-            <div>
-              <div data-simulator-consent-copy>
-                <h2>Load the external simulator?</h2>
-                <p>
-                  This will connect your browser directly to algassert.com.
-                  QbitsOnly does not send a learner profile or circuit data to
-                  the provider before you choose to load it.
-                </p>
-              </div>
-              <div class="simulator-actions">
-                <button
-                  class="btn btn-primary btn-large"
-                  type="button"
-                  data-load-simulator
-                >
-                  Load Quirk simulator
-                </button>
-                <a
-                  class="btn btn-secondary btn-large"
-                  href="https://algassert.com/quirk"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Open Quirk in a new tab</a
-                >
-              </div>
-              <p
-                id="simulator-status"
-                class="simulator-status"
-                data-simulator-status
-                role="status"
-                aria-live="polite"
-              >
-                Not connected.
-              </p>
-            </div>
-          </div>
-          <iframe
-            hidden
-            data-simulator-frame
-            title="Quirk interactive quantum circuit simulator"
-            loading="eager"
-            referrerpolicy="no-referrer"
-            sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads"
-            allow="clipboard-write"
-            aria-hidden="true"
-            aria-describedby="simulator-status"
-            tabindex="-1"
-          ></iframe>
-        </section>
-
-        <section class="section" aria-labelledby="experiments-title">
           <div class="section-heading">
-            <p class="eyebrow">Try these next</p>
-            <h2 class="section-title" id="experiments-title">
-              Three experiments with a purpose
+            <p class="eyebrow">Guided experiments</p>
+            <h2 class="section-title" id="guided-labs-title">
+              Choose a question to investigate
             </h2>
             <p class="section-subtitle">
-              For each one: predict first, build the circuit, inspect the state,
-              then explain the change.
+              Each link jumps directly to a working lab inside its lesson.
+              Predict before changing a control, then compare the output with
+              the explanation and limitations.
             </p>
           </div>
-          <div class="features-grid">
-            <article class="feature-card">
-              <h3>H then H</h3>
-              <p>
-                Start in |0⟩. Predict what one H does, then what a second H
-                does. The return to |0⟩ is an interference effect, not two
-                random coin flips.
-              </p>
-            </article>
-            <article class="feature-card">
-              <h3>Phase becomes visible</h3>
-              <p>
-                Compare H–H with H–Z–H. Z leaves Z-basis probabilities unchanged
-                in the middle but changes relative phase, which the final H
-                converts into a different outcome.
-              </p>
-            </article>
-            <article class="feature-card">
-              <h3>Bell correlations</h3>
-              <p>
-                Apply H to q0, then CNOT from q0 to q1. Repeated Z-basis
-                measurements ideally produce 00 or 11—not a controllable
-                faster-than-light message.
-              </p>
-            </article>
+
+          <div class="lab-directory-grid">
+            <section
+              class="lab-directory-group"
+              aria-labelledby="foundation-labs-title"
+            >
+              <h3 id="foundation-labs-title">Foundations</h3>
+              <ul class="lab-directory-list">
+                <li>
+                  <a href="lessons/phase0-0.html#double-slit-lab">
+                    <strong>Double-slit interference</strong>
+                    <span
+                      >Compare fringe visibility with and without path
+                      information.</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a href="lessons/phase0-1.html#superposition-mixture-lab">
+                    <strong>Superposition or mixture?</strong>
+                    <span
+                      >Use basis changes to distinguish coherence from
+                      uncertainty.</span
+                    >
+                  </a>
+                </li>
+              </ul>
+            </section>
+
+            <section
+              class="lab-directory-group"
+              aria-labelledby="qubit-labs-title"
+            >
+              <h3 id="qubit-labs-title">Qubits and entanglement</h3>
+              <ul class="lab-directory-list">
+                <li>
+                  <a href="lessons/phase1-1.html#bloch-sphere-lab">
+                    <strong>Bloch-sphere rotations</strong>
+                    <span
+                      >Rotate a pure qubit and predict its measurement
+                      statistics.</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a href="lessons/phase1-2.html#phase-explorer-lab">
+                    <strong>Make relative phase visible</strong>
+                    <span
+                      >Turn an otherwise hidden phase change into a measured
+                      outcome.</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a href="lessons/phase1-3.html#bell-correlation-lab">
+                    <strong>Bell-state correlations</strong>
+                    <span
+                      >Choose two measurement bases and inspect joint
+                      outcomes.</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a href="lessons/phase1-3.html#chsh-lab">
+                    <strong>CHSH correlation calculator</strong>
+                    <span
+                      >Compare four angle settings with the classical CHSH
+                      bound.</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a href="lessons/phase1-lab.html#measurement-timing-lab">
+                    <strong>Measure in the middle</strong>
+                    <span
+                      >Interrupt H–H interference and compare the final
+                      distribution.</span
+                    >
+                  </a>
+                </li>
+              </ul>
+            </section>
+
+            <section
+              class="lab-directory-group"
+              aria-labelledby="algorithm-labs-title"
+            >
+              <h3 id="algorithm-labs-title">Algorithms</h3>
+              <ul class="lab-directory-list">
+                <li>
+                  <a href="lessons/phase2-1.html#deutsch-jozsa-lab">
+                    <strong>Deutsch–Jozsa oracle</strong>
+                    <span
+                      >Classify a promised oracle by its interference
+                      pattern.</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a href="lessons/phase2-2.html#grover-amplification-lab">
+                    <strong>Grover amplification</strong>
+                    <span
+                      >Track how oracle and diffusion steps reshape
+                      amplitudes.</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a href="lessons/phase2-3.html#period-finding-lab">
+                    <strong>Period finding for 15</strong>
+                    <span
+                      >Relate a small period to the classical factoring
+                      step.</span
+                    >
+                  </a>
+                </li>
+              </ul>
+            </section>
+
+            <section
+              class="lab-directory-group"
+              aria-labelledby="noise-labs-title"
+            >
+              <h3 id="noise-labs-title">Noise and error correction</h3>
+              <ul class="lab-directory-list">
+                <li>
+                  <a href="phase3/module-3-0.html#lab-ideal-noisy">
+                    <strong>Ideal versus toy noise</strong>
+                    <span
+                      >Separate finite-shot variation from systematic
+                      error.</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a href="phase3/module-3-1.html#lab-noise">
+                    <strong>Single-qubit noise channels</strong>
+                    <span
+                      >Compare bit, phase, and depolarizing toy channels.</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a href="phase3/module-3-2.html#lab-repetition">
+                    <strong>Three-bit syndrome explorer</strong>
+                    <span
+                      >Locate and correct one classical bit-flip slice of a
+                      code.</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a href="phase3/module-3-3.html#lab-fault-tolerance">
+                    <strong>Fault-tolerance resources</strong>
+                    <span
+                      >Expose assumptions behind a toy surface-code
+                      estimate.</span
+                    >
+                  </a>
+                </li>
+              </ul>
+            </section>
+
+            <section
+              class="lab-directory-group"
+              aria-labelledby="advanced-labs-title"
+            >
+              <h3 id="advanced-labs-title">Advanced applications</h3>
+              <ul class="lab-directory-list">
+                <li>
+                  <a href="phase3/module-3-4.html#lab-vqe">
+                    <strong>One-qubit VQE</strong>
+                    <span
+                      >Estimate a toy energy and inspect optimizer noise.</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a href="phase3/module-3-5.html#lab-qaoa">
+                    <strong>QAOA and Max-Cut</strong>
+                    <span
+                      >Compare sampled candidates with a brute-force
+                      baseline.</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a href="phase3/module-3-6.html#lab-qml">
+                    <strong>Quantum kernel comparison</strong>
+                    <span
+                      >Test a tiny feature map against a classical
+                      centroid.</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a href="phase3/capstone.html#lab-capstone">
+                    <strong>Noise-aware capstone</strong>
+                    <span
+                      >Run an ideal, noisy, mitigated, and baseline
+                      comparison.</span
+                    >
+                  </a>
+                </li>
+              </ul>
+            </section>
+
+            <section
+              class="lab-directory-group"
+              aria-labelledby="software-labs-title"
+            >
+              <h3 id="software-labs-title">Software engineering</h3>
+              <ul class="lab-directory-list">
+                <li>
+                  <a href="phase3/module-3-7.html#lab-testing">
+                    <strong>Validated circuit test bench</strong>
+                    <span
+                      >Build a small circuit and write assertions that respect
+                      noise.</span
+                    >
+                  </a>
+                </li>
+              </ul>
+            </section>
           </div>
         </section>
 
-        <div class="lab-callout">
-          <div>
-            <h3>Need a guided lab?</h3>
-            <p>
-              The Phase 1 lab asks what changes when measurement is inserted
-              before interference is complete.
+        <section
+          class="section external-sandbox"
+          aria-labelledby="external-sandbox-title"
+        >
+          <div class="section-heading">
+            <p class="eyebrow">Free-form circuit canvas</p>
+            <h2 class="section-title" id="external-sandbox-title">
+              Quirk works best on its official site
+            </h2>
+            <p class="section-subtitle">
+              The official new-tab route is recommended. The optional embedded
+              route below is deliberately sandboxed without same-origin access,
+              so browser or provider changes may prevent it from working.
             </p>
           </div>
-          <a class="btn btn-secondary" href="lessons/phase1-lab.html"
-            >Open the measurement lab</a
+
+          <aside
+            class="third-party-notice"
+            aria-labelledby="embed-notice-title"
           >
-        </div>
+            <strong id="embed-notice-title">Privacy and compatibility:</strong>
+            Quirk is provided by
+            <a
+              href="https://algassert.com/quirk"
+              target="_blank"
+              rel="noopener noreferrer"
+              >algassert.com</a
+            >. Neither route sends a referrer. The embedded route connects only
+            after you choose to load it; once loaded, anything you do inside the
+            frame is governed by the provider and its compatibility constraints.
+          </aside>
+
+          <section
+            class="simulator-frame"
+            aria-label="Optional embedded Quirk simulator area"
+            data-simulator-container
+            data-state="idle"
+          >
+            <div class="simulator-placeholder" data-simulator-placeholder>
+              <div>
+                <div data-simulator-consent-copy>
+                  <h3>Try the best-effort embed?</h3>
+                  <p>
+                    This makes a direct connection to algassert.com. A frame
+                    load event cannot confirm that the simulator itself is ready
+                    or fully usable.
+                  </p>
+                </div>
+                <div class="simulator-actions">
+                  <a
+                    class="btn btn-primary btn-large"
+                    href="https://algassert.com/quirk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Open official Quirk in a new tab</a
+                  >
+                  <button
+                    class="btn btn-secondary btn-large"
+                    type="button"
+                    data-load-simulator
+                  >
+                    Try embedded Quirk
+                  </button>
+                </div>
+                <p
+                  id="simulator-status"
+                  class="simulator-status"
+                  data-simulator-status
+                  role="status"
+                  aria-live="polite"
+                >
+                  Embed not connected. The official new-tab route remains
+                  available.
+                </p>
+              </div>
+            </div>
+            <iframe
+              hidden
+              data-simulator-frame
+              title="Best-effort embedded Quirk circuit simulator"
+              loading="eager"
+              referrerpolicy="no-referrer"
+              sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads"
+              allow="clipboard-write"
+              aria-hidden="true"
+              aria-describedby="simulator-status"
+              tabindex="-1"
+            ></iframe>
+          </section>
+        </section>
       </div>
     </main>
 

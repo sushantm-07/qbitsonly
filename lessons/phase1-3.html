@@ -7,6 +7,20 @@
       name="description"
       content="Create a Bell state, compare measurement bases and understand entanglement without faster-than-light signalling."
     />
+    <meta
+      property="og:title"
+      content="Phase 1.3: Bell States and Correlations | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="Create a Bell state, compare measurement bases and understand entanglement without faster-than-light signalling."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/lessons/phase1-3.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/lessons/phase1-3.html" />
     <title>Phase 1.3: Bell States and Correlations | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -29,11 +43,14 @@
           <span class="lesson-menu-icon" aria-hidden="true"></span>
         </button>
         <nav id="lesson-nav" class="lesson-site-nav" aria-label="Primary">
-          <a href="../index.html#lessons">Roadmap</a
-          ><a href="../quirk.html">Playground</a
-          ><a href="../glossary.html">Glossary</a
-          ><a href="../quantum-nature.html">Nature</a
-          ><a href="../index.html#about">About</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#journey">Learning Path</a>
+          <a href="../index.html#lessons" aria-current="page">Lessons</a>
+          <a href="../quirk.html">Playground</a>
+          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../myths.html">Myth vs Reality</a>
+          <a href="../glossary.html">Glossary</a>
+          <a href="../index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -51,6 +68,28 @@
             state to each qubit. Its correlations depend on both measurement
             choices, while each side alone still looks random.
           </p>
+          <dl class="lesson-meta" aria-label="Lesson details">
+            <div>
+              <dt>Difficulty</dt>
+              <dd>Intermediate</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>22 minutes</dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd>Gates, phase and measurement</dd>
+            </div>
+            <div class="lesson-meta-wide">
+              <dt>Objective</dt>
+              <dd>Distinguish Bell correlations from a classical mixture.</dd>
+            </div>
+            <div class="lesson-meta-wide">
+              <dt>Outcome</dt>
+              <dd>Calculate CHSH S and interpret its classical bound.</dd>
+            </div>
+          </dl>
           <ol class="phase-progress" aria-label="Course phases">
             <li data-short="Models">Phase 0 · Mental models</li>
             <li aria-current="step" data-short="Gates">
@@ -89,6 +128,7 @@
           </section>
 
           <section
+            id="bell-correlation-lab"
             class="lab-panel"
             data-lab="bell"
             aria-labelledby="bell-lab-heading"
@@ -130,13 +170,25 @@
             <div class="probability-bars">
               <div class="probability-row">
                 <span>same</span
-                ><span class="probability-track"
+                ><span
+                  class="probability-track"
+                  role="progressbar"
+                  aria-label="Probability of matching outcomes"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="100"
                   ><span class="probability-fill" data-bar="same"></span></span
                 ><span data-value="same">100%</span>
               </div>
               <div class="probability-row">
                 <span>different</span
-                ><span class="probability-track"
+                ><span
+                  class="probability-track"
+                  role="progressbar"
+                  aria-label="Probability of different outcomes"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
                   ><span
                     class="probability-fill"
                     data-bar="different"
@@ -152,6 +204,110 @@
               Ideal |Φ⁺⟩ correlation model in one plane. Random samples are
               generated locally in the browser; no remote particles or hardware
               are involved.
+            </p>
+          </section>
+
+          <section
+            id="chsh-lab"
+            class="lab-panel"
+            data-lab="chsh"
+            aria-labelledby="chsh-lab-heading"
+          >
+            <span class="lab-badge">Interactive CHSH calculator</span>
+            <h2 id="chsh-lab-heading">
+              Predict → Experiment: four settings, one Bell test
+            </h2>
+            <p>
+              Choose two X–Z-plane axes for Alice, a and a′, and two for Bob, b
+              and b′. For the ideal |Φ⁺⟩ model, E(x,y) = cos(x − y).
+            </p>
+            <noscript>
+              <p class="lab-note">
+                JavaScript is required to change the four angles; the default
+                correlations and explanation remain below.
+              </p>
+            </noscript>
+            <div
+              class="lab-controls"
+              role="group"
+              aria-label="CHSH measurement settings"
+            >
+              <label class="lab-control"
+                >Alice a: <output data-output="alice">0°</output
+                ><input
+                  data-control="chsh-alice"
+                  type="range"
+                  min="-180"
+                  max="180"
+                  step="1"
+                  value="0"
+              /></label>
+              <label class="lab-control"
+                >Alice a′: <output data-output="alicePrime">90°</output
+                ><input
+                  data-control="chsh-alice-prime"
+                  type="range"
+                  min="-180"
+                  max="180"
+                  step="1"
+                  value="90"
+              /></label>
+              <label class="lab-control"
+                >Bob b: <output data-output="bob">45°</output
+                ><input
+                  data-control="chsh-bob"
+                  type="range"
+                  min="-180"
+                  max="180"
+                  step="1"
+                  value="45"
+              /></label>
+              <label class="lab-control"
+                >Bob b′: <output data-output="bobPrime">−45°</output
+                ><input
+                  data-control="chsh-bob-prime"
+                  type="range"
+                  min="-180"
+                  max="180"
+                  step="1"
+                  value="-45"
+              /></label>
+            </div>
+            <div class="result-grid" aria-live="polite">
+              <div class="result-card">
+                <h3>E(a,b)</h3>
+                <p data-correlation="ab">0.707</p>
+              </div>
+              <div class="result-card">
+                <h3>E(a,b′)</h3>
+                <p data-correlation="abPrime">0.707</p>
+              </div>
+              <div class="result-card">
+                <h3>E(a′,b)</h3>
+                <p data-correlation="aPrimeB">0.707</p>
+              </div>
+              <div class="result-card">
+                <h3>E(a′,b′)</h3>
+                <p data-correlation="aPrimeBPrime">−0.707</p>
+              </div>
+            </div>
+            <div
+              class="formula"
+              role="math"
+              aria-label="S equals E a b plus E a b prime plus E a prime b minus E a prime b prime"
+            >
+              S = E(a,b) + E(a,b′) + E(a′,b) − E(a′,b′)
+            </div>
+            <p>
+              S = <strong data-output="chsh-value">2.828</strong>. Local
+              hidden-variable models satisfying the CHSH assumptions obey |S| ≤
+              2. Quantum theory reaches the ideal maximum 2√2 ≈ 2.828 for these
+              default settings.
+            </p>
+            <p class="lab-readout" data-readout aria-live="polite"></p>
+            <p class="lab-note">
+              Educational expectation-value calculator, not sampled experimental
+              data or a hardware Bell test.
             </p>
           </section>
 
@@ -202,6 +358,15 @@ print(result.data.meas.get_counts())  # only 00 and 11 ideally</code></pre>
               predictions. The result rules out those local models; it does not
               provide a faster-than-light communication protocol.
             </p>
+            <div class="limit-note">
+              <strong>Experimental caveat:</strong> a calculator value above 2
+              is not evidence by itself. A Bell test needs independently chosen
+              settings, spacelike-separated events, efficient detection,
+              statistical analysis and control of possible loopholes. Modern
+              loophole-free experiments close the major locality and detection
+              loopholes simultaneously, while still relying on stated
+              assumptions such as measurement independence.
+            </div>
             <div class="evidence-grid">
               <div class="evidence-card">
                 <span class="evidence-label established">Established</span>
@@ -230,8 +395,12 @@ print(result.data.meas.get_counts())  # only 00 and 11 ideally</code></pre>
             data-incorrect="Entanglement changes joint correlations, not the local 50/50 marginals used to send a message."
           >
             <h2>Challenge</h2>
-            <p>Where is the Bell-pair information visible?</p>
-            <div class="quiz-options">
+            <p id="p13-question">Where is the Bell-pair information visible?</p>
+            <div
+              class="quiz-options"
+              role="radiogroup"
+              aria-labelledby="p13-question"
+            >
               <label
                 ><input type="radio" name="p13-check" value="alice" /> In
                 Alice’s outcomes alone</label
@@ -259,6 +428,12 @@ print(result.data.meas.get_counts())  # only 00 and 11 ideally</code></pre>
                 >
               </li>
               <li>
+                <a href="https://doi.org/10.1103/PhysRevLett.23.880"
+                  >Clauser, Horne, Shimony and Holt, “Proposed Experiment to
+                  Test Local Hidden-Variable Theories”</a
+                >
+              </li>
+              <li>
                 <a
                   href="https://www.nobelprize.org/prizes/physics/2022/press-release/"
                   >Nobel Prize in Physics 2022: entangled photons and Bell
@@ -266,9 +441,15 @@ print(result.data.meas.get_counts())  # only 00 and 11 ideally</code></pre>
                 >
               </li>
               <li>
+                <a href="https://doi.org/10.1038/nature15759"
+                  >Hensen et al., “Loophole-free Bell inequality violation using
+                  electron spins separated by 1.3 kilometres”</a
+                >
+              </li>
+              <li>
                 <a
-                  href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/entanglement-in-action"
-                  >IBM Quantum Learning: Entanglement in action</a
+                  href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/chsh-game"
+                  >IBM Quantum Learning: CHSH game</a
                 >
               </li>
             </ol>
@@ -286,6 +467,16 @@ print(result.data.meas.get_counts())  # only 00 and 11 ideally</code></pre>
     </main>
     <footer class="lesson-site-footer">
       <p>QbitsOnly · Learn by predicting, experimenting and explaining.</p>
+      <nav class="lesson-footer-links" aria-label="Lesson footer">
+        <a href="../privacy.html">Privacy</a>
+        <button
+          class="privacy-choice-button"
+          type="button"
+          data-open-privacy-choices
+        >
+          Privacy choices
+        </button>
+      </nav>
     </footer>
   </body>
 </html>

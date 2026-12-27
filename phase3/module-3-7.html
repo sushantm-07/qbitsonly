@@ -7,6 +7,20 @@
       name="description"
       content="Module 3.7 introduces quantum circuit construction, statevector and shot tests, debugging, reproducibility, noise-aware testing and resource checks."
     />
+    <meta
+      property="og:title"
+      content="3.7 Quantum Software Engineering | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="Module 3.7 introduces quantum circuit construction, statevector and shot tests, debugging, reproducibility, noise-aware testing and resource checks."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/phase3/module-3-7.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/phase3/module-3-7.html" />
     <title>3.7 Quantum Software Engineering | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -36,11 +50,14 @@
           data-phase3-nav
           aria-label="Primary navigation"
         >
-          <a href="../index.html">Home</a
-          ><a href="../index.html#lessons">Learning path</a
-          ><a href="../quirk.html">Playground</a
-          ><a href="../glossary.html">Glossary</a
-          ><a href="../phase3-coming-soon.html">Phase 3</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#journey">Learning Path</a>
+          <a href="../index.html#lessons" aria-current="page">Lessons</a>
+          <a href="../quirk.html">Playground</a>
+          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../myths.html">Myth vs Reality</a>
+          <a href="../glossary.html">Glossary</a>
+          <a href="../index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -72,6 +89,28 @@
             compilation/resource budgets and carefully recorded hardware
             comparisons.
           </p>
+          <dl class="p3-module-meta" aria-label="Module details">
+            <div>
+              <dt>Difficulty</dt>
+              <dd>Intermediate</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>25–30 minutes</dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd>Small circuits, measurement and basic testing</dd>
+            </div>
+            <div>
+              <dt>Objective</dt>
+              <dd>Construct and test an allowlisted circuit</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>Write exact, statistical, noise-aware and resource checks</dd>
+            </div>
+          </dl>
         </div>
       </header>
       <div class="p3-section">
@@ -158,7 +197,7 @@ assert circuit_depth &lt;= depth_budget</code></pre>
                 support only 00 and 11. What happens to a strict support
                 assertion when even a small readout error is introduced?
               </p>
-              <div class="p3-lab" data-lab="testing">
+              <div class="p3-lab" id="lab-testing" data-lab="testing">
                 <div class="p3-lab-header">
                   <div>
                     <h3>Validated circuit test bench</h3>
@@ -420,7 +459,7 @@ M ALL</textarea
               </ul>
             </section>
             <div class="p3-complete-panel">
-              <h2>Module checkpoint</h2>
+              <h2>Self-assessment checkpoint</h2>
               <p>
                 You are ready when you can choose different assertions for exact
                 states, finite samples and noisy hardware.

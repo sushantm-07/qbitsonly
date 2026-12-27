@@ -7,6 +7,20 @@
       name="description"
       content="Learn Deutsch–Jozsa through phase kickback, interference and an interactive promised-oracle experiment."
     />
+    <meta
+      property="og:title"
+      content="Phase 2.1: Deutsch–Jozsa Algorithm | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="Learn Deutsch–Jozsa through phase kickback, interference and an interactive promised-oracle experiment."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/lessons/phase2-1.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/lessons/phase2-1.html" />
     <title>Phase 2.1: Deutsch–Jozsa Algorithm | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -29,11 +43,14 @@
           <span class="lesson-menu-icon" aria-hidden="true"></span>
         </button>
         <nav id="lesson-nav" class="lesson-site-nav" aria-label="Primary">
-          <a href="../index.html#lessons">Roadmap</a
-          ><a href="../quirk.html">Playground</a
-          ><a href="../glossary.html">Glossary</a
-          ><a href="../quantum-nature.html">Nature</a
-          ><a href="../index.html#about">About</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#journey">Learning Path</a>
+          <a href="../index.html#lessons" aria-current="page">Lessons</a>
+          <a href="../quirk.html">Playground</a>
+          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../myths.html">Myth vs Reality</a>
+          <a href="../glossary.html">Glossary</a>
+          <a href="../index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -51,6 +68,30 @@
             can reveal whether a promised function is constant or balanced with
             one ideal oracle query.
           </p>
+          <dl class="lesson-meta" aria-label="Lesson details">
+            <div>
+              <dt>Difficulty</dt>
+              <dd>Intermediate</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>18 minutes</dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd>Gates, phase and measurement</dd>
+            </div>
+            <div class="lesson-meta-wide">
+              <dt>Objective</dt>
+              <dd>Explain phase kickback and global interference.</dd>
+            </div>
+            <div class="lesson-meta-wide">
+              <dt>Outcome</dt>
+              <dd>
+                Classify promised truth tables using the ideal decision rule.
+              </dd>
+            </div>
+          </dl>
           <ol class="phase-progress" aria-label="Course phases">
             <li data-short="Models">Phase 0 · Mental models</li>
             <li data-short="Gates">Phase 1 · Qubits and gates</li>
@@ -83,6 +124,7 @@
           </section>
 
           <section
+            id="deutsch-jozsa-lab"
             class="lab-panel"
             data-lab="deutsch-jozsa"
             aria-labelledby="dj-lab-heading"
@@ -93,12 +135,13 @@
             </h2>
             <p>
               Inspect the two-bit truth table, predict constant or balanced,
-              then run the ideal one-query result.
+              then reveal the ideal one-query result.
             </p>
             <noscript
               ><p class="lab-note">
-                JavaScript is required to switch oracles and run the model; the
-                explanation and default truth table remain available.
+                JavaScript is required to switch oracles and reveal the ideal
+                outcome; the explanation and default truth table remain
+                available.
               </p></noscript
             >
             <div class="lab-controls">
@@ -110,7 +153,7 @@
                   <option value="balanced-first">Oracle D</option>
                 </select></label
               ><button class="lab-button" type="button" data-action="run">
-                Run one-query circuit
+                Reveal ideal one-query outcome
               </button>
             </div>
             <div class="result-grid">
@@ -213,10 +256,14 @@ print(result.data.c.get_counts())  # {'11': 256} ideally</code></pre>
             data-incorrect="The algorithm does not read the entire truth table. It extracts one promised global property through interference."
           >
             <h2>Challenge</h2>
-            <p>
+            <p id="p21-question">
               What lets one oracle query distinguish the two promised cases?
             </p>
-            <div class="quiz-options">
+            <div
+              class="quiz-options"
+              role="radiogroup"
+              aria-labelledby="p21-question"
+            >
               <label
                 ><input type="radio" name="p21-check" value="table" />
                 Measurement returns every f(x)</label
@@ -269,6 +316,16 @@ print(result.data.c.get_counts())  # {'11': 256} ideally</code></pre>
     </main>
     <footer class="lesson-site-footer">
       <p>QbitsOnly · Learn by predicting, experimenting and explaining.</p>
+      <nav class="lesson-footer-links" aria-label="Lesson footer">
+        <a href="../privacy.html">Privacy</a>
+        <button
+          class="privacy-choice-button"
+          type="button"
+          data-open-privacy-choices
+        >
+          Privacy choices
+        </button>
+      </nav>
     </footer>
   </body>
 </html>

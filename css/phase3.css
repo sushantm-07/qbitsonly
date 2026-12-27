@@ -435,6 +435,37 @@
   font-size: clamp(2.25rem, 5vw, 4.15rem);
 }
 
+.p3-module-meta {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+}
+
+.p3-module-meta > div {
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--p3-border);
+  border-radius: 0.65rem;
+  background: rgba(20, 26, 53, 0.72);
+}
+
+.p3-module-meta dt {
+  margin-bottom: 0.3rem;
+  color: var(--p3-cyan);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.p3-module-meta dd {
+  margin: 0;
+  color: #ffffff;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
 .p3-content-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 16rem;
@@ -1066,9 +1097,13 @@
   .p3-cycle {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .p3-module-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .p3-header-row {
     flex-wrap: wrap;
     padding-top: 0.7rem;
@@ -1142,7 +1177,8 @@
   }
 
   .p3-cycle,
-  .p3-lesson-nav {
+  .p3-lesson-nav,
+  .p3-module-meta {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1182,6 +1218,7 @@
   .p3-lab,
   .p3-output,
   .p3-callout,
+  .p3-module-meta > div,
   .p3-truth-card,
   .p3-self-test,
   .p3-table th,

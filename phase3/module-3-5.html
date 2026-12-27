@@ -7,6 +7,20 @@
       name="description"
       content="Module 3.5 explains QAOA with a four-node Max-Cut experiment, exact p=1 simulation, finite shots and a brute-force classical baseline."
     />
+    <meta
+      property="og:title"
+      content="3.5 Quantum Approximate Optimization Algorithm | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="Module 3.5 explains QAOA with a four-node Max-Cut experiment, exact p=1 simulation, finite shots and a brute-force classical baseline."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/phase3/module-3-5.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/phase3/module-3-5.html" />
     <title>3.5 Quantum Approximate Optimization Algorithm | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -36,11 +50,14 @@
           data-phase3-nav
           aria-label="Primary navigation"
         >
-          <a href="../index.html">Home</a
-          ><a href="../index.html#lessons">Learning path</a
-          ><a href="../quirk.html">Playground</a
-          ><a href="../glossary.html">Glossary</a
-          ><a href="../phase3-coming-soon.html">Phase 3</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#journey">Learning Path</a>
+          <a href="../index.html#lessons" aria-current="page">Lessons</a>
+          <a href="../quirk.html">Playground</a>
+          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../myths.html">Myth vs Reality</a>
+          <a href="../glossary.html">Glossary</a>
+          <a href="../index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -72,6 +89,28 @@
             value must be judged against problem-specific classical algorithms,
             not against guessing.
           </p>
+          <dl class="p3-module-meta" aria-label="Module details">
+            <div>
+              <dt>Difficulty</dt>
+              <dd>Intermediate</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>25–30 minutes</dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd>Superposition, phase, measurement and graph basics</dd>
+            </div>
+            <div>
+              <dt>Objective</dt>
+              <dd>Compare one-layer QAOA with brute-force Max-Cut</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>Interpret expected cut, samples and approximation ratio</dd>
+            </div>
+          </dl>
         </div>
       </header>
       <div class="p3-section">
@@ -132,7 +171,7 @@
                 of four crossing edges. Does a high-cost candidate guarantee
                 that arbitrary QAOA angles will sample it frequently?
               </p>
-              <div class="p3-lab" data-lab="qaoa">
+              <div class="p3-lab" id="lab-qaoa" data-lab="qaoa">
                 <div class="p3-lab-header">
                   <div>
                     <h3>Max-Cut: candidate, QAOA and brute force</h3>
@@ -387,7 +426,7 @@
               </ul>
             </section>
             <div class="p3-complete-panel">
-              <h2>Module checkpoint</h2>
+              <h2>Self-assessment checkpoint</h2>
               <p>
                 You are ready when you can distinguish the best sample, expected
                 objective and classical optimum.

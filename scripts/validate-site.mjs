@@ -29,6 +29,8 @@ const javascriptFiles = files.filter((file) => /\.(?:js|mjs)$/.test(file));
 
 for (const file of htmlFiles) {
   const source = readFileSync(file, "utf8");
+  const route = relative(file);
+  const isPublicPage = route !== "404.html";
 
   if (!/<html\b[^>]*\blang=["']en["']/i.test(source))
     report(file, 'missing lang="en"');
@@ -39,6 +41,57 @@ for (const file of htmlFiles) {
   if (!/<title>[^<]+<\/title>/i.test(source))
     report(file, "missing non-empty title");
   if (!/<main\b/i.test(source)) report(file, "missing main landmark");
+
+  if (isPublicPage) {
+    const canonicalUrl =
+      route === "index.html"
+        ? "https://qbitsonly.com/"
+        : `https://qbitsonly.com/${route}`;
+    const canonicalMatches = [
+      ...source.matchAll(
+        /<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["'][^>]*>/gi,
+      ),
+    ];
+    if (canonicalMatches.length !== 1) {
+      report(
+        file,
+        `expected one canonical link, found ${canonicalMatches.length}`,
+      );
+    } else if (canonicalMatches[0][1] !== canonicalUrl) {
+      report(
+        file,
+        `canonical URL should be ${canonicalUrl}, found ${canonicalMatches[0][1]}`,
+      );
+    }
+
+    const requiredOpenGraph = new Map([
+      ["og:title", null],
+      ["og:description", null],
+      ["og:url", canonicalUrl],
+    ]);
+    for (const [property, expectedContent] of requiredOpenGraph) {
+      const pattern = new RegExp(
+        `<meta\\b[^>]*\\bproperty=["']${property}["'][^>]*\\bcontent=["']([^"']+)["'][^>]*>`,
+        "i",
+      );
+      const match = source.match(pattern);
+      if (!match) {
+        report(file, `missing ${property} metadata`);
+      } else if (expectedContent && match[1] !== expectedContent) {
+        report(
+          file,
+          `${property} should be ${expectedContent}, found ${match[1]}`,
+        );
+      }
+    }
+  }
+
+  if (
+    /<body\b[^>]*\bdata-analytics-id=["'][^"']+["']/i.test(source) &&
+    !/\bdata-open-privacy-choices\b/i.test(source)
+  ) {
+    report(file, "analytics-enabled page is missing a privacy choices control");
+  }
 
   const h1Count = (source.match(/<h1\b/gi) || []).length;
   if (h1Count !== 1) report(file, `expected one h1, found ${h1Count}`);
@@ -171,6 +224,95 @@ for (const file of htmlFiles) {
     if (!textContent && !/\baria-label=["'][^"']+["']/i.test(attributes)) {
       report(file, "button missing an accessible name");
     }
+  }
+}
+
+const expectedPrimaryNavigation = [
+  "index.html",
+  "index.html#journey",
+  "index.html#lessons",
+  "quirk.html",
+  "quantum-nature.html",
+  "myths.html",
+  "glossary.html",
+  "index.html#about",
+];
+
+function normalizedNavigationHref(file, href) {
+  const [pathPart, fragment] = href.split("#", 2);
+  const cleanPath = pathPart.split("?", 1)[0];
+  const target = cleanPath
+    ? cleanPath.startsWith("/")
+      ? path.resolve(root, cleanPath.slice(1))
+      : path.resolve(path.dirname(file), cleanPath)
+    : file;
+  const route = relative(target);
+  return fragment ? `${route}#${fragment}` : route;
+}
+
+function expectedActiveNavigation(route) {
+  if (route === "index.html") return "index.html";
+  if (route === "phase3-coming-soon.html") return "index.html#journey";
+  if (route === "quirk.html") return "quirk.html";
+  if (route === "quantum-nature.html") return "quantum-nature.html";
+  if (route === "myths.html") return "myths.html";
+  if (route === "glossary.html") return "glossary.html";
+  if (route.startsWith("lessons/") || route.startsWith("phase3/")) {
+    return "index.html#lessons";
+  }
+  return null;
+}
+
+for (const file of htmlFiles) {
+  const source = readFileSync(file, "utf8");
+  const navigationMatches = [
+    ...source.matchAll(
+      /<nav\b(?=[^>]*\baria-label=["']Primary(?: navigation)?["'])[^>]*>([\s\S]*?)<\/nav>/gi,
+    ),
+  ];
+  if (navigationMatches.length !== 1) {
+    report(
+      file,
+      `expected one primary navigation landmark, found ${navigationMatches.length}`,
+    );
+    continue;
+  }
+
+  const anchors = [
+    ...navigationMatches[0][1].matchAll(
+      /<a\b([^>]*)\bhref=["']([^"']+)["']([^>]*)>/gi,
+    ),
+  ];
+  const actualNavigation = anchors.map((match) =>
+    normalizedNavigationHref(file, match[2]),
+  );
+  if (
+    actualNavigation.length !== expectedPrimaryNavigation.length ||
+    actualNavigation.some(
+      (href, index) => href !== expectedPrimaryNavigation[index],
+    )
+  ) {
+    report(
+      file,
+      `primary navigation should be ${expectedPrimaryNavigation.join(", ")}`,
+    );
+  }
+
+  const currentLinks = anchors
+    .filter((match) => /\baria-current=["']page["']/i.test(match[0]))
+    .map((match) => normalizedNavigationHref(file, match[2]));
+  const expectedCurrent = expectedActiveNavigation(relative(file));
+  if (
+    (expectedCurrent &&
+      (currentLinks.length !== 1 || currentLinks[0] !== expectedCurrent)) ||
+    (!expectedCurrent && currentLinks.length !== 0)
+  ) {
+    report(
+      file,
+      expectedCurrent
+        ? `primary navigation should mark only ${expectedCurrent} as current`
+        : "primary navigation should not mark an unrelated page as current",
+    );
   }
 }
 

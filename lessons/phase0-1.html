@@ -7,6 +7,20 @@
       name="description"
       content="Distinguish coherent quantum superposition from ordinary classical uncertainty using measurement bases and relative phase."
     />
+    <meta
+      property="og:title"
+      content="Phase 0.1: Superposition or Mixture? | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="Distinguish coherent quantum superposition from ordinary classical uncertainty using measurement bases and relative phase."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/lessons/phase0-1.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/lessons/phase0-1.html" />
     <title>Phase 0.1: Superposition or Mixture? | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -29,11 +43,14 @@
           <span class="lesson-menu-icon" aria-hidden="true"></span>
         </button>
         <nav id="lesson-nav" class="lesson-site-nav" aria-label="Primary">
-          <a href="../index.html#lessons">Roadmap</a
-          ><a href="../quirk.html">Playground</a
-          ><a href="../glossary.html">Glossary</a
-          ><a href="../quantum-nature.html">Nature</a
-          ><a href="../index.html#about">About</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#journey">Learning Path</a>
+          <a href="../index.html#lessons" aria-current="page">Lessons</a>
+          <a href="../quirk.html">Playground</a>
+          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../myths.html">Myth vs Reality</a>
+          <a href="../glossary.html">Glossary</a>
+          <a href="../index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -51,6 +68,28 @@
             physically different. Relative phase—and the interference it
             enables—is the difference.
           </p>
+          <dl class="lesson-meta" aria-label="Lesson details">
+            <div>
+              <dt>Difficulty</dt>
+              <dd>Beginner</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>15 minutes</dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd>Wave–particle duality</dd>
+            </div>
+            <div class="lesson-meta-wide">
+              <dt>Objective</dt>
+              <dd>Distinguish a coherent state from classical uncertainty.</dd>
+            </div>
+            <div class="lesson-meta-wide">
+              <dt>Outcome</dt>
+              <dd>Choose a measurement basis that reveals relative phase.</dd>
+            </div>
+          </dl>
           <ol class="phase-progress" aria-label="Course phases">
             <li aria-current="step" data-short="Models">
               Phase 0 · Mental models
@@ -95,6 +134,7 @@
           </section>
 
           <section
+            id="superposition-mixture-lab"
             class="lab-panel"
             data-lab="state-compare"
             aria-labelledby="compare-lab-heading"
@@ -138,7 +178,13 @@
                 <div class="probability-bars">
                   <div class="probability-row">
                     <span>outcome <span data-outcome-label="zero">0</span></span
-                    ><span class="probability-track"
+                    ><span
+                      class="probability-track"
+                      role="progressbar"
+                      aria-label="Coherent first-outcome probability"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="50"
                       ><span
                         class="probability-fill"
                         data-bar="coherent-0"
@@ -147,7 +193,13 @@
                   </div>
                   <div class="probability-row">
                     <span>outcome <span data-outcome-label="one">1</span></span
-                    ><span class="probability-track"
+                    ><span
+                      class="probability-track"
+                      role="progressbar"
+                      aria-label="Coherent second-outcome probability"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="50"
                       ><span
                         class="probability-fill"
                         data-bar="coherent-1"
@@ -161,7 +213,13 @@
                 <div class="probability-bars">
                   <div class="probability-row">
                     <span>outcome <span data-outcome-label="zero">0</span></span
-                    ><span class="probability-track"
+                    ><span
+                      class="probability-track"
+                      role="progressbar"
+                      aria-label="Mixture first-outcome probability"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="50"
                       ><span
                         class="probability-fill"
                         data-bar="mixture-0"
@@ -170,7 +228,13 @@
                   </div>
                   <div class="probability-row">
                     <span>outcome <span data-outcome-label="one">1</span></span
-                    ><span class="probability-track"
+                    ><span
+                      class="probability-track"
+                      role="progressbar"
+                      aria-label="Mixture second-outcome probability"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="50"
                       ><span
                         class="probability-fill"
                         data-bar="mixture-1"
@@ -232,11 +296,15 @@
             data-incorrect="The Z basis sees 50/50 for both preparations, so it cannot distinguish them in this example."
           >
             <h2>Challenge</h2>
-            <p>
+            <p id="p01-question">
               You receive either |+⟩ or a 50/50 mixture of |0⟩ and |1⟩. Which
               measurement best distinguishes them?
             </p>
-            <div class="quiz-options">
+            <div
+              class="quiz-options"
+              role="radiogroup"
+              aria-labelledby="p01-question"
+            >
               <label
                 ><input type="radio" name="p01-check" value="z" /> Z-basis
                 measurement</label
@@ -291,6 +359,16 @@
     </main>
     <footer class="lesson-site-footer">
       <p>QbitsOnly · Learn by predicting, experimenting and explaining.</p>
+      <nav class="lesson-footer-links" aria-label="Lesson footer">
+        <a href="../privacy.html">Privacy</a>
+        <button
+          class="privacy-choice-button"
+          type="button"
+          data-open-privacy-choices
+        >
+          Privacy choices
+        </button>
+      </nav>
     </footer>
   </body>
 </html>

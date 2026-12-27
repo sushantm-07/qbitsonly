@@ -187,7 +187,7 @@ a:hover {
 
 /* Header and navigation */
 
-header {
+body > header {
   position: sticky;
   z-index: 1000;
   top: 0;
@@ -197,12 +197,12 @@ header {
   backdrop-filter: blur(14px);
 }
 
-header.is-scrolled {
+body > header.is-scrolled {
   box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.3);
 }
 
-header > .container,
-header nav.container {
+body > header > .container,
+body > header nav.container {
   min-height: var(--header-height);
   display: flex;
   align-items: center;
@@ -347,7 +347,7 @@ header nav.container {
 }
 
 .mobile-menu-toggle[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(6px) rotate(45deg);
+  transform: translateY(0.6rem) rotate(45deg);
 }
 
 .mobile-menu-toggle[aria-expanded="true"] span:nth-child(2) {
@@ -355,7 +355,7 @@ header nav.container {
 }
 
 .mobile-menu-toggle[aria-expanded="true"] span:nth-child(3) {
-  transform: translateY(-6px) rotate(-45deg);
+  transform: translateY(-0.6rem) rotate(-45deg);
 }
 
 /* Buttons and shared surfaces */
@@ -1351,6 +1351,11 @@ main.lesson-content > .container {
   font-size: 1.08rem;
 }
 
+.playground-actions {
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
 .third-party-notice {
   max-width: 850px;
   margin: 0 auto 1.25rem;
@@ -1363,6 +1368,77 @@ main.lesson-content > .container {
 
 .third-party-notice strong {
   color: var(--text-primary);
+}
+
+.lab-directory {
+  padding-bottom: 2rem;
+}
+
+.lab-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.lab-directory-group {
+  min-width: 0;
+  padding: clamp(1.15rem, 3vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+
+.lab-directory-group h3 {
+  margin-bottom: 1rem;
+  color: var(--primary-light);
+  font-size: 1.25rem;
+}
+
+.lab-directory-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-directory-list a {
+  display: block;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  text-decoration: none;
+  transition:
+    border-color var(--transition),
+    transform var(--transition),
+    background var(--transition);
+}
+
+.lab-directory-list a:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+  transform: translateY(-1px);
+}
+
+.lab-directory-list strong,
+.lab-directory-list span {
+  display: block;
+}
+
+.lab-directory-list strong {
+  color: var(--text-primary);
+}
+
+.lab-directory-list span {
+  margin-top: 0.25rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.external-sandbox {
+  padding-bottom: 0;
 }
 
 .simulator-frame {
@@ -1418,7 +1494,7 @@ main.lesson-content > .container {
   max-width: 590px;
 }
 
-.simulator-placeholder h2 {
+.simulator-placeholder :is(h2, h3) {
   margin-bottom: 0.75rem;
 }
 
@@ -1464,6 +1540,19 @@ main.lesson-content > .container {
   font-size: clamp(1rem, 2.4vw, 1.22rem);
 }
 
+.glossary-letters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(2.75rem, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 2rem;
+}
+
+.glossary-letters .btn {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.55rem;
+}
+
 .myths-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1489,7 +1578,7 @@ main.lesson-content > .container {
   color: var(--success);
 }
 
-.myth-card h2 {
+.myth-card h3 {
   font-size: 1.35rem;
   line-height: 1.3;
 }
@@ -1708,20 +1797,24 @@ footer {
   .footer-content {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .lab-directory-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   :root {
     --header-height: 4.25rem;
   }
 
-  header > .container {
+  body > header > .container {
     position: relative;
     flex-wrap: wrap;
     padding-block: 0.55rem;
   }
 
-  .js header > .container {
+  .js body > header > .container {
     flex-wrap: nowrap;
     padding-block: 0;
   }
@@ -1773,14 +1866,14 @@ footer {
   }
 
   /* Legacy lesson headers stay usable even before their templates add a toggle. */
-  header nav.container {
+  body > header nav.container {
     min-height: var(--header-height);
     flex-wrap: wrap;
     gap: 0.25rem 1rem;
     padding-block: 0.6rem;
   }
 
-  header nav.container .nav-links {
+  body > header nav.container .nav-links {
     width: 100%;
     gap: 1rem;
     padding: 0.15rem 0 0.35rem;

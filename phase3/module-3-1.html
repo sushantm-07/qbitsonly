@@ -7,6 +7,17 @@
       name="description"
       content="Module 3.1 explores bit flips, phase flips, depolarizing and readout noise, decoherence, T1 and T2 with an adjustable browser experiment."
     />
+    <meta property="og:title" content="3.1 Noise and Decoherence | QbitsOnly" />
+    <meta
+      property="og:description"
+      content="Module 3.1 explores bit flips, phase flips, depolarizing and readout noise, decoherence, T1 and T2 with an adjustable browser experiment."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/phase3/module-3-1.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/phase3/module-3-1.html" />
     <title>3.1 Noise and Decoherence | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -36,11 +47,14 @@
           data-phase3-nav
           aria-label="Primary navigation"
         >
-          <a href="../index.html">Home</a
-          ><a href="../index.html#lessons">Learning path</a
-          ><a href="../quirk.html">Playground</a
-          ><a href="../glossary.html">Glossary</a
-          ><a href="../phase3-coming-soon.html">Phase 3</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#journey">Learning Path</a>
+          <a href="../index.html#lessons" aria-current="page">Lessons</a>
+          <a href="../quirk.html">Playground</a>
+          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../myths.html">Myth vs Reality</a>
+          <a href="../glossary.html">Glossary</a>
+          <a href="../index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -69,6 +83,28 @@
             populations, phases, correlations and classical readout in different
             ways—and a measurement basis determines which changes you can see.
           </p>
+          <dl class="p3-module-meta" aria-label="Module details">
+            <div>
+              <dt>Difficulty</dt>
+              <dd>Intermediate</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>25–30 minutes</dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd>Measurement bases and Bloch-sphere intuition</dd>
+            </div>
+            <div>
+              <dt>Objective</dt>
+              <dd>Diagnose distinct toy noise channels</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>Separate gate, state, decoherence and readout effects</dd>
+            </div>
+          </dl>
         </div>
       </header>
       <div class="p3-section">
@@ -164,7 +200,7 @@
                 control should reduce “+” outcomes most clearly: bit-flip or
                 phase-flip noise? Then switch to |0⟩ measured in Z.
               </p>
-              <div class="p3-lab" data-lab="noise">
+              <div class="p3-lab" id="lab-noise" data-lab="noise">
                 <div class="p3-lab-header">
                   <div>
                     <h3>Single-qubit Pauli-channel laboratory</h3>
@@ -416,7 +452,7 @@
               </ul>
             </section>
             <div class="p3-complete-panel">
-              <h2>Module checkpoint</h2>
+              <h2>Self-assessment checkpoint</h2>
               <p>
                 You are ready to continue when you can choose a preparation and
                 basis that exposes a bit or phase error.

@@ -39,7 +39,7 @@ function setupNavigation() {
       nav.dataset.open = String(open);
       document.body.classList.toggle(
         "menu-open",
-        open && window.innerWidth <= 760,
+        open && window.innerWidth <= 960,
       );
     };
 
@@ -64,7 +64,7 @@ function setupNavigation() {
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 760) {
+      if (window.innerWidth > 960) {
         setOpen(false);
       }
     });
@@ -98,29 +98,87 @@ function setupCodeCopyButtons() {
     button.textContent = "Copy";
     button.setAttribute("aria-label", "Copy code to clipboard");
 
+    const status = document.createElement("span");
+    status.className = "sr-only";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    let resetTimer = null;
+
+    const resetButton = () => {
+      button.textContent = "Copy";
+      button.setAttribute("aria-label", "Copy code to clipboard");
+      status.textContent = "";
+      resetTimer = null;
+    };
+
+    const reportResult = (visibleText, accessibleLabel, announcement) => {
+      button.textContent = visibleText;
+      button.setAttribute("aria-label", accessibleLabel);
+      status.textContent = announcement;
+
+      if (resetTimer !== null) {
+        window.clearTimeout(resetTimer);
+      }
+      resetTimer = window.setTimeout(resetButton, 2400);
+    };
+
+    const selectCode = () => {
+      try {
+        const selection = window.getSelection();
+        if (!selection) {
+          return false;
+        }
+
+        const range = document.createRange();
+        range.selectNodeContents(codeBlock);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        codeBlock.setAttribute("tabindex", "-1");
+        codeBlock.focus({ preventScroll: true });
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
     button.addEventListener("click", async () => {
       if (!navigator.clipboard || !window.isSecureContext) {
-        button.textContent = "Select and copy";
-        codeBlock.focus?.();
-        window.setTimeout(() => {
-          button.textContent = "Copy";
-        }, 2200);
+        const selected = selectCode();
+        reportResult(
+          selected ? "Code selected" : "Copy unavailable",
+          selected
+            ? "Code selected; copy it with your keyboard"
+            : "Copy unavailable; select the code manually",
+          selected
+            ? "Code selected. Press Control+C or Command+C to copy it."
+            : "Automatic copy and selection are unavailable. Select the code manually.",
+        );
         return;
       }
 
       try {
         await navigator.clipboard.writeText(codeBlock.textContent || "");
-        button.textContent = "Copied";
+        reportResult(
+          "Copied",
+          "Code copied to clipboard",
+          "Code copied to the clipboard.",
+        );
       } catch {
-        button.textContent = "Copy failed";
+        const selected = selectCode();
+        reportResult(
+          selected ? "Code selected" : "Copy failed",
+          selected
+            ? "Copy failed; code selected for manual copy"
+            : "Copy failed; select the code manually",
+          selected
+            ? "Automatic copy failed. Code selected; press Control+C or Command+C to copy it."
+            : "Automatic copy failed. Select the code manually.",
+        );
       }
-
-      window.setTimeout(() => {
-        button.textContent = "Copy";
-      }, 1800);
     });
 
     pre.insertBefore(button, codeBlock);
+    pre.insertBefore(status, codeBlock);
   });
 }
 
@@ -212,7 +270,7 @@ function setupSimulatorLoader() {
       attemptFrame.setAttribute("tabindex", "0");
       button.textContent = "Simulator frame opened";
       setStatus(
-        "The simulator frame opened. If Quirk stays on its loading screen or is blank, use Open Quirk in a new tab.",
+        "The simulator frame opened, which only confirms a frame response—not that Quirk is ready. If it stays on a loading screen or is blank, open the official site in a new tab.",
       );
     }
 
@@ -255,6 +313,7 @@ function setupAnalyticsChoices() {
 
   const storageKey = "qbitsonly-analytics-choice";
   let banner = null;
+  let returnFocusTo = null;
 
   const readChoice = () => {
     try {
@@ -297,6 +356,12 @@ function setupAnalyticsChoices() {
   const hideBanner = () => {
     if (banner) {
       banner.hidden = true;
+    }
+
+    const focusTarget = returnFocusTo;
+    returnFocusTo = null;
+    if (focusTarget?.isConnected && typeof focusTarget.focus === "function") {
+      focusTarget.focus();
     }
   };
 
@@ -356,6 +421,7 @@ function setupAnalyticsChoices() {
 
   document.querySelectorAll("[data-open-privacy-choices]").forEach((button) => {
     button.addEventListener("click", () => {
+      returnFocusTo = button;
       const choiceBanner = createBanner();
       choiceBanner.hidden = false;
       choiceBanner.querySelector("button")?.focus();

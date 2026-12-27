@@ -8,6 +8,19 @@
       content="Start quantum computing with a browser simulator, current Qiskit 2 code, and an optional, security-conscious route to IBM quantum hardware."
     />
     <meta name="theme-color" content="#090d22" />
+    <meta
+      property="og:title"
+      content="Getting Started with Quantum Computing | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="Start with browser experiments, install a tested Qiskit 2 environment, and connect to IBM quantum hardware only when it serves a clear learning goal."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/getting-started.html"
+    />
     <link rel="canonical" href="https://qbitsonly.com/getting-started.html" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="css/style.css" />
@@ -31,27 +44,31 @@
           <span></span><span></span><span></span>
         </button>
         <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
-          <a href="index.html">Home</a><a href="index.html#lessons">Lessons</a
-          ><a href="quirk.html">Playground</a
-          ><a href="getting-started.html" aria-current="page">Get started</a
-          ><a href="glossary.html">Glossary</a>
+          <a href="index.html">Home</a>
+          <a href="index.html#journey">Learning Path</a>
+          <a href="index.html#lessons">Lessons</a>
+          <a href="quirk.html">Playground</a>
+          <a href="quantum-nature.html">Quantum in Nature</a>
+          <a href="myths.html">Myth vs Reality</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="index.html#about">About</a>
         </nav>
       </div>
     </header>
 
-    <section class="page-hero" aria-labelledby="page-title">
-      <div class="container">
-        <p class="eyebrow">Tool setup</p>
-        <h1 id="page-title">From first circuit to optional hardware</h1>
-        <p>
-          Begin in the browser, run the same experiment locally with current
-          Qiskit 2 primitives, and connect to a quantum processor only when the
-          simulator result makes sense.
-        </p>
-      </div>
-    </section>
-
     <main id="main-content">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container">
+          <p class="eyebrow">Tool setup</p>
+          <h1 id="page-title">From first circuit to optional hardware</h1>
+          <p>
+            Begin in the browser, run the same experiment locally with current
+            Qiskit 2 primitives, and connect to a quantum processor only when
+            the simulator result makes sense.
+          </p>
+        </div>
+      </section>
+
       <article class="lesson-content">
         <div class="info-box">
           <h2>Recommended beginner route</h2>
@@ -88,19 +105,19 @@
         <h2>2. Install current Qiskit</h2>
         <p>
           Use a dedicated Python virtual environment so this course does not
-          change packages used by another project. The commands below install
-          the latest compatible releases available from your package index.
+          change packages used by another project. These compatible release
+          ranges match the versions used for the examples below.
         </p>
         <pre><code>python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install --upgrade qiskit qiskit-ibm-runtime</code></pre>
+python -m pip install "qiskit~=2.6.3" "qiskit-ibm-runtime~=0.53.0"</code></pre>
         <p>
           These examples follow the Qiskit 2 primitive interface and the IBM
           Quantum Compute client documented for Qiskit 2.6.3 and
-          <code>qiskit-ibm-runtime</code> 0.52.0 or newer. APIs continue to
-          evolve, so check the linked official documentation if you use a later
-          major version.
+          <code>qiskit-ibm-runtime</code> 0.53.x. APIs continue to evolve, so
+          check the linked official documentation before changing the tested
+          version ranges.
         </p>
 
         <h2>3. Run a one-qubit experiment locally</h2>
@@ -166,45 +183,58 @@ print(counts)</code></pre>
           </p>
         </div>
 
-        <h3>Store the API key outside your code</h3>
+        <h3>Store the API key only on a trusted personal machine</h3>
         <p>
           Never paste an API key into a notebook that may be committed to
-          GitHub. Put it in a shell environment variable, use it once to create
-          Qiskit’s local account configuration, and keep that configuration
-          outside the repository.
+          GitHub. On a trusted personal computer, put it in a temporary shell
+          environment variable and use it once to create Qiskit’s local account
+          configuration. <code>save_account()</code> persists the credential in
+          <code>~/.qiskit/qiskit-ibm.json</code>; do not use it on a public,
+          shared, or otherwise untrusted computer.
         </p>
-        <pre><code># In zsh, read the key without echoing it or placing it in shell history.
+        <p>First, run this shell block in zsh:</p>
+        <pre><code># Read the key without echoing it or placing it in shell history.
 read -s "QISKIT_IBM_TOKEN?IBM API key: "
-export QISKIT_IBM_TOKEN
-
-# Then run this once in Python.
-import os
+export QISKIT_IBM_TOKEN</code></pre>
+        <p>
+          In the same terminal, start Python and run this Python block once. It
+          uses a named account and will not silently overwrite saved
+          credentials.
+        </p>
+        <pre><code>import os
 from qiskit_ibm_runtime import QiskitRuntimeService
 
 QiskitRuntimeService.save_account(
-    channel="ibm_quantum_platform",
     token=os.environ["QISKIT_IBM_TOKEN"],
-    instance="auto",
+    name="qbitsonly-open",
+    plans_preference=["open"],
+    region="us-east",
     set_as_default=True,
-    overwrite=True,
 )</code></pre>
+        <p>After Python exits, remove the temporary shell variable:</p>
+        <pre><code>unset QISKIT_IBM_TOKEN</code></pre>
         <p>
           Type the key only at the private prompt; it is not written in the
-          command. Never place a real key in this file or a public repository.
-          If a key is ever committed, revoke and rotate it at the provider;
-          deleting the line is not enough.
+          command. Never place a real key in this file, a notebook, or a public
+          repository. If a key is ever committed, revoke and rotate it at the
+          provider; deleting the line is not enough. In an untrusted
+          environment, follow IBM’s temporary-credential workflow instead of
+          saving the key. The saved preferences restrict automatic selection to
+          Open Plan instances in <code>us-east</code>; change them deliberately
+          if your account or region differs.
         </p>
 
         <h3>Transpile and submit in job mode</h3>
         <p>
           A hardware circuit must be transformed into instructions and
-          connectivity supported by the selected device. The current client-side
-          Sampler lives in <code>qiskit_ibm_runtime.executor_sampler</code>.
+          connectivity supported by the selected device. In
+          <code>qiskit-ibm-runtime</code> 0.53.x, the top-level
+          <code>Sampler</code> import resolves to the current client-side
+          implementation.
         </p>
         <pre><code>from qiskit import QuantumCircuit
 from qiskit.transpiler import generate_preset_pass_manager
-from qiskit_ibm_runtime import QiskitRuntimeService
-from qiskit_ibm_runtime.executor_sampler import Sampler
+from qiskit_ibm_runtime import QiskitRuntimeService, Sampler
 
 circuit = QuantumCircuit(1)
 circuit.h(0)
@@ -293,6 +323,22 @@ print(pub_result.data.meas.get_counts())</code></pre>
               target="_blank"
               rel="noopener noreferrer"
               >StatevectorSampler API reference</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Client-side primitive migration guide</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/save-credentials"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Save credentials in a trusted environment</a
             >
           </li>
         </ul>

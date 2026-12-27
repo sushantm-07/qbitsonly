@@ -5,8 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Complete a simulator-friendly Phase 3 capstone: build a circuit, add noise, mitigate or detect errors, compare a classical baseline and explain limitations."
+      content="Complete a simulator-only Phase 3 capstone: select, configure and analyse one of two provided preset circuits, then explain noise, mitigation and limitations."
     />
+    <meta
+      property="og:title"
+      content="Phase 3 Capstone: Noise-Aware Circuit Study | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="Complete a simulator-only Phase 3 capstone: select, configure and analyse one of two provided preset circuits, then explain noise, mitigation and limitations."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/phase3/capstone.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/phase3/capstone.html" />
     <title>Phase 3 Capstone: Noise-Aware Circuit Study | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -36,11 +50,14 @@
           data-phase3-nav
           aria-label="Primary navigation"
         >
-          <a href="../index.html">Home</a
-          ><a href="../index.html#lessons">Learning path</a
-          ><a href="../quirk.html">Playground</a
-          ><a href="../glossary.html">Glossary</a
-          ><a href="../phase3-coming-soon.html">Phase 3</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#journey">Learning Path</a>
+          <a href="../index.html#lessons" aria-current="page">Lessons</a>
+          <a href="../quirk.html">Playground</a>
+          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../myths.html">Myth vs Reality</a>
+          <a href="../glossary.html">Glossary</a>
+          <a href="../index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -67,11 +84,35 @@
           </p>
           <h1>Noise-Aware Circuit Study</h1>
           <p class="p3-lede">
-            Design a small, reproducible experiment that separates ideal
-            behaviour, finite-shot evidence, a stated noise model and a limited
-            mitigation method. Finish by explaining what the browser model
-            cannot establish.
+            Select, configure and analyse one of two provided preset circuits in
+            a reproducible simulator-only experiment. Separate ideal behaviour,
+            finite-shot evidence, a stated noise model and a limited mitigation
+            method, then explain what the browser model cannot establish.
           </p>
+          <dl class="p3-module-meta" aria-label="Capstone details">
+            <div>
+              <dt>Difficulty</dt>
+              <dd>Intermediate</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>30–45 minutes</dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd>Phase 3 modules, especially 3.0–3.2 and 3.7</dd>
+            </div>
+            <div>
+              <dt>Objective</dt>
+              <dd>Select, configure and analyse one provided preset circuit</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>
+                Produce a reproducible, limitations-aware simulator report
+              </dd>
+            </div>
+          </dl>
         </div>
       </header>
       <div class="p3-section">
@@ -81,14 +122,17 @@
               <h2>Your project brief</h2>
               <p>
                 Complete the seven steps below. The built-in experiment lets you
-                select and analyse an X-state circuit or a Bell circuit, so you
-                can finish without installing software or using a separate
-                circuit editor. You may recreate the study in another simulator,
-                but physical hardware is an optional extension—not a
-                requirement.
+                select, configure and analyse one of two provided presets: an
+                X-state circuit or a Bell circuit. You can complete the project
+                entirely in this browser simulator without installing software
+                or using a circuit editor. Physical hardware is optional and is
+                not required for completion.
               </p>
               <ol>
-                <li>Select and describe one of the provided small circuits.</li>
+                <li>
+                  Select, configure and describe one of the two provided preset
+                  circuits.
+                </li>
                 <li>Run its ideal model.</li>
                 <li>Introduce a clearly defined noise channel.</li>
                 <li>Observe how the output changes with shots and noise.</li>
@@ -114,7 +158,7 @@
                 outcomes can a one-bit flip create? What does an X flip on both
                 qubits do specifically to the |Φ+⟩ Z-basis histogram?
               </p>
-              <div class="p3-lab" data-lab="capstone">
+              <div class="p3-lab" id="lab-capstone" data-lab="capstone">
                 <div class="p3-lab-header">
                   <div>
                     <h3>Ideal → noisy → mitigated → baseline</h3>
@@ -191,13 +235,18 @@
                   <p>Choose your settings and run the comparison.</p>
                 </div>
 
-                <h4>Project progress</h4>
+                <h4>Project self-assessment</h4>
+                <p class="p3-control-hint">
+                  Check each item when your own report contains that evidence;
+                  these checks are learner-controlled, not graded.
+                </p>
                 <p data-role="capstone-count">0 of 7 steps complete</p>
                 <ul class="p3-checklist">
                   <li>
                     <label
                       ><input type="checkbox" data-capstone-step="step-1" />1. I
-                      selected and described the circuit.</label
+                      selected, configured and described the preset
+                      circuit.</label
                     >
                   </li>
                   <li>
@@ -437,7 +486,7 @@
             </section>
 
             <div class="p3-complete-panel">
-              <h2>Finish Phase 3</h2>
+              <h2>Finish Phase 3: self-assessment</h2>
               <p>
                 Mark the capstone complete after you have saved your own report
                 outside this page.

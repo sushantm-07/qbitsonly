@@ -76,6 +76,23 @@ closeTo(
   tinyFaultEstimate.logicalPerCycle,
   tinyFaultEstimate.logicalPerCycle * 1e-9,
 );
+const justBelowThreshold = models.faultToleranceEstimate(
+  3,
+  1,
+  1,
+  0.009999,
+  0.01,
+  0.1,
+);
+assert.equal(justBelowThreshold.belowAssumption, true);
+assert.throws(
+  () => models.faultToleranceEstimate(3, 1, 100, 0.01, 0.01, 0.1),
+  /not applicable at or above/i,
+);
+assert.throws(
+  () => models.faultToleranceEstimate(3, 1, 100, 0.011, 0.01, 0.1),
+  /not applicable at or above/i,
+);
 
 // H = -Z - 0.5X has ground energy -sqrt(1.25) at atan2(0.5, 1).
 closeTo(models.vqeEnergy(Math.atan2(0.5, 1)), -Math.sqrt(1.25));
@@ -109,6 +126,10 @@ assert.equal(
   ),
   4,
 );
+const qaoaFixture = models.qaoaDistribution(0.7, 0.4);
+closeTo(models.qaoaExpectedCut(qaoaFixture), 3.105934838005365);
+closeTo(qaoaFixture[5], 0.1724997902871282);
+closeTo(qaoaFixture[10], 0.1724997902871282);
 
 // Feature states are normalized and the fidelity kernel is symmetric with K(x,x)=1.
 const featureA = models.featureState(-0.4, 0.7);
@@ -123,6 +144,10 @@ closeTo(
   models.stateKernel(featureA, featureB),
   models.stateKernel(featureB, featureA),
 );
+assert.equal(models.qmlPredict(0.45, 0.35, -1).label, 1);
+assert.equal(models.qmlPredict(-0.45, -0.35, -1).label, 0);
+closeTo(models.leaveOneOutAccuracy(models.qmlPredict), 1);
+closeTo(models.leaveOneOutAccuracy(models.classicalPredict), 1);
 
 // The safe mini-language prepares a Bell state and rejects non-allowlisted text.
 const parsed = models.parseCircuit("H 0\nCX 0 1\nM ALL", 2);
@@ -145,6 +170,37 @@ for (const circuit of ["x", "bell"]) {
   assert.deepEqual(ideal.noisy, ideal.ideal);
   sumsToOne(noisy.noisy);
 }
+const invertedX = models.mitigateCapstone(
+  "x",
+  ["0", "1"],
+  new Map([
+    ["0", 180],
+    ["1", 820],
+  ]),
+  1000,
+  0.1,
+);
+closeTo(invertedX.probabilities[0], 0.1);
+closeTo(invertedX.probabilities[1], 0.9);
+assert.equal(invertedX.retained, 1000);
+const postselectedBell = models.mitigateCapstone(
+  "bell",
+  ["00", "01", "10", "11"],
+  new Map([
+    ["00", 425],
+    ["01", 75],
+    ["10", 75],
+    ["11", 425],
+  ]),
+  1000,
+  0.1,
+);
+assert.deepEqual(postselectedBell.probabilities, [0.5, 0, 0, 0.5]);
+assert.equal(postselectedBell.retained, 850);
+assert.throws(
+  () => models.mitigateCapstone("unsupported", [], new Map(), 1, 0),
+  /supported capstone circuit/i,
+);
 
 console.log(
   "Model tests passed: noise, QEC, fault tolerance, VQE, QAOA, QML, circuit simulation, and capstone.",

@@ -7,6 +7,20 @@
       name="description"
       content="Module 3.0 explains shots, circuit depth, connectivity, transpilation, calibration and why ideal simulations differ from real quantum processors."
     />
+    <meta
+      property="og:title"
+      content="3.0 From Simulator to Real Hardware | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="Module 3.0 explains shots, circuit depth, connectivity, transpilation, calibration and why ideal simulations differ from real quantum processors."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/phase3/module-3-0.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/phase3/module-3-0.html" />
     <title>3.0 From Simulator to Real Hardware | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -36,11 +50,14 @@
           data-phase3-nav
           aria-label="Primary navigation"
         >
-          <a href="../index.html">Home</a
-          ><a href="../index.html#lessons">Learning path</a
-          ><a href="../quirk.html">Playground</a
-          ><a href="../glossary.html">Glossary</a
-          ><a href="../phase3-coming-soon.html">Phase 3</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#journey">Learning Path</a>
+          <a href="../index.html#lessons" aria-current="page">Lessons</a>
+          <a href="../quirk.html">Playground</a>
+          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../myths.html">Myth vs Reality</a>
+          <a href="../glossary.html">Glossary</a>
+          <a href="../index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -72,6 +89,28 @@
             do?” A real processor also answers “what can this calibrated device
             execute today, and what evidence do finite measurements provide?”
           </p>
+          <dl class="p3-module-meta" aria-label="Module details">
+            <div>
+              <dt>Difficulty</dt>
+              <dd>Intermediate</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>20–25 minutes</dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd>Qubits, gates and measurement</dd>
+            </div>
+            <div>
+              <dt>Objective</dt>
+              <dd>Compare ideal and hardware-aware execution</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>Explain shots, depth, connectivity and transpilation</dd>
+            </div>
+          </dl>
         </div>
       </header>
       <div class="p3-section">
@@ -139,7 +178,7 @@
                 bar-to-bar fluctuation or the systematic distance from the ideal
                 distribution?
               </p>
-              <div class="p3-lab" data-lab="ideal-noisy">
+              <div class="p3-lab" id="lab-ideal-noisy" data-lab="ideal-noisy">
                 <div class="p3-lab-header">
                   <div>
                     <h3>Bell outcomes: ideal versus toy noise</h3>
@@ -390,7 +429,7 @@
             </section>
 
             <div class="p3-complete-panel">
-              <h2>Module checkpoint</h2>
+              <h2>Self-assessment checkpoint</h2>
               <p>
                 You are ready to continue when you can distinguish sampling
                 error, implementation noise and compilation overhead.

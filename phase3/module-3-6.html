@@ -7,6 +7,20 @@
       name="description"
       content="Module 3.6 introduces quantum data encoding, feature maps, kernels, variational classifiers and honest classical baselines with a small classifier demo."
     />
+    <meta
+      property="og:title"
+      content="3.6 Quantum Machine Learning | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="Module 3.6 introduces quantum data encoding, feature maps, kernels, variational classifiers and honest classical baselines with a small classifier demo."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/phase3/module-3-6.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/phase3/module-3-6.html" />
     <title>3.6 Quantum Machine Learning | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -36,11 +50,14 @@
           data-phase3-nav
           aria-label="Primary navigation"
         >
-          <a href="../index.html">Home</a
-          ><a href="../index.html#lessons">Learning path</a
-          ><a href="../quirk.html">Playground</a
-          ><a href="../glossary.html">Glossary</a
-          ><a href="../phase3-coming-soon.html">Phase 3</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#journey">Learning Path</a>
+          <a href="../index.html#lessons" aria-current="page">Lessons</a>
+          <a href="../quirk.html">Playground</a>
+          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../myths.html">Myth vs Reality</a>
+          <a href="../glossary.html">Glossary</a>
+          <a href="../index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -70,6 +87,30 @@
             question is not whether a circuit looks novel, but whether the whole
             learning pipeline is accurate, trainable and competitive.
           </p>
+          <dl class="p3-module-meta" aria-label="Module details">
+            <div>
+              <dt>Difficulty</dt>
+              <dd>Intermediate</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>25–30 minutes</dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd>State overlaps and basic supervised learning</dd>
+            </div>
+            <div>
+              <dt>Objective</dt>
+              <dd>Compare an exact quantum kernel with a centroid baseline</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>
+                Evaluate QML predictions and claims with held-out evidence
+              </dd>
+            </div>
+          </dl>
         </div>
       </header>
       <div class="p3-section">
@@ -169,7 +210,7 @@
                 a two-qubit kernel automatically beat a nearest-centroid model?
                 What evidence would you need beyond one query point?
               </p>
-              <div class="p3-lab" data-lab="qml">
+              <div class="p3-lab" id="lab-qml" data-lab="qml">
                 <div class="p3-lab-header">
                   <div>
                     <h3>Two-qubit kernel versus classical centroid</h3>
@@ -361,7 +402,7 @@
               </ul>
             </section>
             <div class="p3-complete-panel">
-              <h2>Module checkpoint</h2>
+              <h2>Self-assessment checkpoint</h2>
               <p>
                 You are ready when you can explain why encoding cost and
                 classical baselines belong in every QML claim.

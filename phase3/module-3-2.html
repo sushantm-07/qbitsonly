@@ -7,6 +7,20 @@
       name="description"
       content="Module 3.2 introduces no-cloning, repetition codes, three-qubit bit- and phase-flip codes, syndromes, detection and correction."
     />
+    <meta
+      property="og:title"
+      content="3.2 Quantum Error Correction | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="Module 3.2 introduces no-cloning, repetition codes, three-qubit bit- and phase-flip codes, syndromes, detection and correction."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/phase3/module-3-2.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/phase3/module-3-2.html" />
     <title>3.2 Quantum Error Correction | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -36,11 +50,14 @@
           data-phase3-nav
           aria-label="Primary navigation"
         >
-          <a href="../index.html">Home</a
-          ><a href="../index.html#lessons">Learning path</a
-          ><a href="../quirk.html">Playground</a
-          ><a href="../glossary.html">Glossary</a
-          ><a href="../phase3-coming-soon.html">Phase 3</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#journey">Learning Path</a>
+          <a href="../index.html#lessons" aria-current="page">Lessons</a>
+          <a href="../quirk.html">Playground</a>
+          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../myths.html">Myth vs Reality</a>
+          <a href="../glossary.html">Glossary</a>
+          <a href="../index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -69,6 +86,30 @@
             system. Carefully chosen parity checks reveal an error syndrome
             without revealing the encoded amplitudes.
           </p>
+          <dl class="p3-module-meta" aria-label="Module details">
+            <div>
+              <dt>Difficulty</dt>
+              <dd>Intermediate</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>25–30 minutes</dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd>Entanglement, parity and Module 3.1</dd>
+            </div>
+            <div>
+              <dt>Objective</dt>
+              <dd>Locate one bit flip from a syndrome</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>
+                Explain what a three-qubit repetition code can and cannot do
+              </dd>
+            </div>
+          </dl>
         </div>
       </header>
       <div class="p3-section">
@@ -147,7 +188,7 @@
                 checks distinguish logical 0 from logical 1 when no error
                 occurs?
               </p>
-              <div class="p3-lab" data-lab="repetition">
+              <div class="p3-lab" id="lab-repetition" data-lab="repetition">
                 <div class="p3-lab-header">
                   <div>
                     <h3>Three-bit syndrome explorer</h3>
@@ -351,7 +392,7 @@
               </ul>
             </section>
             <div class="p3-complete-panel">
-              <h2>Module checkpoint</h2>
+              <h2>Self-assessment checkpoint</h2>
               <p>
                 You are ready when you can explain why an error syndrome is
                 useful without revealing the logical state.

@@ -8,6 +8,13 @@
       content="How QbitsOnly handles optional analytics, local privacy choices, third-party embeds, and hosting data."
     />
     <meta name="theme-color" content="#090d22" />
+    <meta property="og:title" content="Privacy Notice | QbitsOnly" />
+    <meta
+      property="og:description"
+      content="How QbitsOnly handles optional analytics, local progress, third-party links, an optional simulator embed, and GitHub Pages hosting data."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://qbitsonly.com/privacy.html" />
     <link rel="canonical" href="https://qbitsonly.com/privacy.html" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="css/style.css" />
@@ -31,9 +38,14 @@
           <span></span><span></span><span></span>
         </button>
         <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
-          <a href="index.html">Home</a><a href="index.html#lessons">Lessons</a
-          ><a href="quirk.html">Playground</a><a href="myths.html">Myths</a
-          ><a href="privacy.html" aria-current="page">Privacy</a>
+          <a href="index.html">Home</a>
+          <a href="index.html#journey">Learning Path</a>
+          <a href="index.html#lessons">Lessons</a>
+          <a href="quirk.html">Playground</a>
+          <a href="quantum-nature.html">Quantum in Nature</a>
+          <a href="myths.html">Myth vs Reality</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -52,7 +64,7 @@
       </section>
 
       <article class="policy-content">
-        <p><strong>Last updated:</strong> 26 December 2026</p>
+        <p><strong>Last updated:</strong> 27 December 2026</p>
 
         <h2>What QbitsOnly collects directly</h2>
         <p>
@@ -119,13 +131,14 @@
 
         <h2>External quantum simulator</h2>
         <p>
-          The Playground embeds the Quirk simulator from
-          <code>algassert.com</code>. It does not connect until you press the
-          button to load it. When you do, your browser contacts that provider,
-          which can receive network and device information such as your IP
-          address. The embed sends no referrer, is placed in a restricted
-          sandbox, and receives only the clipboard permission needed for
-          compatible circuit sharing.
+          The Playground recommends opening the Quirk simulator from
+          <code>algassert.com</code> in a separate tab and also offers a
+          best-effort embed. The embed does not connect until you press its load
+          button. When you use either route, your browser contacts that
+          provider, which can receive network and device information such as
+          your IP address. Neither route sends a referrer. The embed does not
+          receive same-origin access and limits browser features with a sandbox;
+          clipboard write is the only explicitly delegated feature.
         </p>
         <p>
           You can avoid the third-party connection and still read every
@@ -186,15 +199,17 @@
 
         <h2>Questions and changes</h2>
         <p>
-          Privacy questions can be raised in the project’s
+          Public privacy corrections can be raised in the project’s
           <a
-            href="https://github.com/decode007/qbitsonly/issues"
+            href="https://github.com/sushantm-07/qbitsonly/issues"
             target="_blank"
             rel="noopener noreferrer"
             >public GitHub issue tracker</a
           >. Do not include sensitive personal information in a public issue.
-          Material changes to this notice will update the date at the top of
-          this page.
+          For a private message, use the LinkedIn contact listed in the
+          <a href="index.html#about">About section</a>. LinkedIn is an external
+          service governed by its own privacy practices. Material changes to
+          this notice will update the date at the top of this page.
         </p>
       </article>
     </main>

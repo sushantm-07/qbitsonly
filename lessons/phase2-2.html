@@ -7,6 +7,20 @@
       name="description"
       content="See Grover amplitude amplification step by step and learn exactly what its quadratic query advantage does and does not claim."
     />
+    <meta
+      property="og:title"
+      content="Phase 2.2: Grover Amplitude Amplification | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="See Grover amplitude amplification step by step and learn exactly what its quadratic query advantage does and does not claim."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/lessons/phase2-2.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/lessons/phase2-2.html" />
     <title>Phase 2.2: Grover Amplitude Amplification | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -29,11 +43,14 @@
           <span class="lesson-menu-icon" aria-hidden="true"></span>
         </button>
         <nav id="lesson-nav" class="lesson-site-nav" aria-label="Primary">
-          <a href="../index.html#lessons">Roadmap</a
-          ><a href="../quirk.html">Playground</a
-          ><a href="../glossary.html">Glossary</a
-          ><a href="../quantum-nature.html">Nature</a
-          ><a href="../index.html#about">About</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#journey">Learning Path</a>
+          <a href="../index.html#lessons" aria-current="page">Lessons</a>
+          <a href="../quirk.html">Playground</a>
+          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../myths.html">Myth vs Reality</a>
+          <a href="../glossary.html">Glossary</a>
+          <a href="../index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -51,6 +68,31 @@
             toward them. The result is a quadratic query improvement—not an
             instant search of an ordinary database.
           </p>
+          <dl class="lesson-meta" aria-label="Lesson details">
+            <div>
+              <dt>Difficulty</dt>
+              <dd>Intermediate</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>18 minutes</dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd>Phase and quantum oracles</dd>
+            </div>
+            <div class="lesson-meta-wide">
+              <dt>Objective</dt>
+              <dd>Explain amplitude amplification as two reflections.</dd>
+            </div>
+            <div class="lesson-meta-wide">
+              <dt>Outcome</dt>
+              <dd>
+                Predict the useful iteration count and the effect of
+                overshooting.
+              </dd>
+            </div>
+          </dl>
           <ol class="phase-progress" aria-label="Course phases">
             <li data-short="Models">Phase 0 · Mental models</li>
             <li data-short="Gates">Phase 1 · Qubits and gates</li>
@@ -79,6 +121,7 @@
           </section>
 
           <section
+            id="grover-amplification-lab"
             class="lab-panel"
             data-lab="grover"
             aria-labelledby="grover-lab-heading"
@@ -270,8 +313,14 @@ print(result.data.meas.get_counts())  # {'11': 256} ideally</code></pre>
             data-incorrect="Amplitude amplification is not monotonic forever. The state oscillates through the target direction."
           >
             <h2>Challenge</h2>
-            <p>Why can extra Grover iterations reduce success probability?</p>
-            <div class="quiz-options">
+            <p id="p22-question">
+              Why can extra Grover iterations reduce success probability?
+            </p>
+            <div
+              class="quiz-options"
+              role="radiogroup"
+              aria-labelledby="p22-question"
+            >
               <label
                 ><input type="radio" name="p22-check" value="noise" /> Only
                 because hardware gets noisier</label
@@ -300,7 +349,7 @@ print(result.data.meas.get_counts())  # {'11': 256} ideally</code></pre>
               </li>
               <li>
                 <a
-                  href="https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/grover-algorithm"
+                  href="https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/grover-algorithm/introduction"
                   >IBM Quantum Learning: Grover’s algorithm</a
                 >
               </li>
@@ -324,6 +373,16 @@ print(result.data.meas.get_counts())  # {'11': 256} ideally</code></pre>
     </main>
     <footer class="lesson-site-footer">
       <p>QbitsOnly · Learn by predicting, experimenting and explaining.</p>
+      <nav class="lesson-footer-links" aria-label="Lesson footer">
+        <a href="../privacy.html">Privacy</a>
+        <button
+          class="privacy-choice-button"
+          type="button"
+          data-open-privacy-choices
+        >
+          Privacy choices
+        </button>
+      </nav>
     </footer>
   </body>
 </html>

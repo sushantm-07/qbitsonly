@@ -7,6 +7,20 @@
       name="description"
       content="Module 3.3 explains physical and logical qubits, stabilizers, code distance, surface-code intuition, logical error rates and resource overhead."
     />
+    <meta
+      property="og:title"
+      content="3.3 Fault-Tolerant Quantum Computing | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="Module 3.3 explains physical and logical qubits, stabilizers, code distance, surface-code intuition, logical error rates and resource overhead."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/phase3/module-3-3.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/phase3/module-3-3.html" />
     <title>3.3 Fault-Tolerant Quantum Computing | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -36,11 +50,14 @@
           data-phase3-nav
           aria-label="Primary navigation"
         >
-          <a href="../index.html">Home</a
-          ><a href="../index.html#lessons">Learning path</a
-          ><a href="../quirk.html">Playground</a
-          ><a href="../glossary.html">Glossary</a
-          ><a href="../phase3-coming-soon.html">Phase 3</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#journey">Learning Path</a>
+          <a href="../index.html#lessons" aria-current="page">Lessons</a>
+          <a href="../quirk.html">Playground</a>
+          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../myths.html">Myth vs Reality</a>
+          <a href="../glossary.html">Glossary</a>
+          <a href="../index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -76,6 +93,30 @@
             repeated checks—whose individual faults do not spread into an
             uncorrectable logical failure.
           </p>
+          <dl class="p3-module-meta" aria-label="Module details">
+            <div>
+              <dt>Difficulty</dt>
+              <dd>Advanced</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>25–30 minutes</dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd>Syndromes, logical qubits and Module 3.2</dd>
+            </div>
+            <div>
+              <dt>Objective</dt>
+              <dd>Explore distance, threshold assumptions and overhead</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>
+                Interpret a conditional resource estimate without overclaiming
+              </dd>
+            </div>
+          </dl>
         </div>
       </header>
       <div class="p3-section">
@@ -169,7 +210,11 @@
                 which matters more over a long algorithm: the per-cycle logical
                 error or the number of opportunities for failure?
               </p>
-              <div class="p3-lab" data-lab="fault-tolerance">
+              <div
+                class="p3-lab"
+                id="lab-fault-tolerance"
+                data-lab="fault-tolerance"
+              >
                 <div class="p3-lab-header">
                   <div>
                     <h3>Illustrative surface-code resource explorer</h3>
@@ -228,6 +273,7 @@
                       max="10"
                       step="0.001"
                       value="0.1"
+                      aria-describedby="ft-model-domain"
                     />
                   </div>
                   <div class="p3-control">
@@ -240,9 +286,12 @@
                       max="10"
                       step="0.001"
                       value="1"
+                      aria-describedby="ft-model-domain"
                     />
-                    <p class="p3-control-hint">
-                      A scenario input, not a universal constant.
+                    <p class="p3-control-hint" id="ft-model-domain">
+                      A scenario input, not a universal constant. This model is
+                      only applicable when physical error is strictly below the
+                      assumed threshold.
                     </p>
                   </div>
                   <div class="p3-control">
@@ -394,7 +443,7 @@
               </ul>
             </section>
             <div class="p3-complete-panel">
-              <h2>Module checkpoint</h2>
+              <h2>Self-assessment checkpoint</h2>
               <p>
                 You are ready when you can explain why a physical-to-logical
                 qubit ratio without assumptions is not meaningful.

@@ -9,13 +9,15 @@
     "lint:css": "stylelint 'css/**/*.css'",
     "format": "prettier --write '**/*.{html,css,js,md,mjs,json}'",
     "format:check": "prettier --check '**/*.{html,css,js,md,mjs,json}'",
+    "sync:navigation": "node scripts/sync-navigation.mjs",
+    "test:lesson-models": "node scripts/test-lesson-models.mjs",
     "test:models": "node scripts/test-models.mjs",
     "test:ui": "node scripts/test-simulator-loader.mjs",
-    "test": "npm run validate && npm run test:models && npm run test:ui && npm run lint:css"
+    "test": "npm run validate && npm run test:lesson-models && npm run test:models && npm run test:ui && npm run lint:css"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/decode007/qbitsonly.git"
+    "url": "git+https://github.com/sushantm-07/qbitsonly.git"
   },
   "keywords": [
     "quantum-computing",
@@ -29,7 +31,7 @@
   "author": "QbitsOnly Team",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/decode007/qbitsonly/issues"
+    "url": "https://github.com/sushantm-07/qbitsonly/issues"
   },
   "homepage": "https://qbitsonly.com",
   "devDependencies": {

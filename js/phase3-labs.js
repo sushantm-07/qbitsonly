@@ -186,6 +186,7 @@
       "p3-error",
       error instanceof Error ? error.message : String(error),
     );
+    message.setAttribute("role", "alert");
     output.appendChild(message);
     output.focus();
   }
@@ -689,12 +690,24 @@
     const patchData = distance * distance;
     const patchChecks = distance * distance - 1;
     const layoutQubits = logicalQubits * (patchData + patchChecks);
+    if (
+      !Number.isFinite(physicalError) ||
+      !Number.isFinite(assumedThreshold) ||
+      physicalError < 0 ||
+      assumedThreshold <= 0
+    ) {
+      throw new Error(
+        "Physical error and threshold must be finite, with a non-negative physical error and a positive threshold.",
+      );
+    }
     const ratio = physicalError / assumedThreshold;
+    if (ratio >= 1) {
+      throw new Error(
+        "This teaching estimate is not applicable at or above the assumed threshold. Lower the physical error or choose a higher scenario threshold, then run it again.",
+      );
+    }
     const exponent = (distance + 1) / 2;
-    const logicalPerCycle =
-      ratio < 1
-        ? clamp(prefactor * Math.pow(ratio, exponent), 0, 1)
-        : clamp(prefactor * ratio, 0, 1);
+    const logicalPerCycle = clamp(prefactor * Math.pow(ratio, exponent), 0, 1);
     const opportunities = logicalQubits * cycles;
     // P(at least one failure) for independent, equal-rate opportunities, evaluated
     // with log1p/expm1 so very small logical rates do not disappear to rounding.
@@ -712,7 +725,7 @@
       layoutQubits: layoutQubits,
       logicalPerCycle: logicalPerCycle,
       anyFailure: anyFailure,
-      belowAssumption: ratio < 1,
+      belowAssumption: true,
     };
   }
 
@@ -1014,6 +1027,15 @@
     return normalizeProbabilities(probabilities);
   }
 
+  function qaoaExpectedCut(probabilities) {
+    if (!probabilities || probabilities.length !== 16) {
+      throw new Error("QAOA probabilities must contain all 16 basis states.");
+    }
+    return probabilities.reduce(function (sum, probability, index) {
+      return sum + probability * cutValue(index, MAXCUT_EDGES);
+    }, 0);
+  }
+
   function updateGraph(root, partitionIndex) {
     queryAll(root, "[data-node]").forEach(function (node) {
       const index = Number(node.dataset.node);
@@ -1073,13 +1095,7 @@
           shots,
           makeRng(5107 + shots),
         );
-        const expected = probabilities.reduce(function (
-          sum,
-          probability,
-          index,
-        ) {
-          return sum + probability * cutValue(index, MAXCUT_EDGES);
-        }, 0);
+        const expected = qaoaExpectedCut(probabilities);
         const classicalValues = probabilities.map(function (_, index) {
           return cutValue(index, MAXCUT_EDGES);
         });
@@ -1723,6 +1739,9 @@
         retained: shots,
       };
     }
+    if (circuit !== "bell") {
+      throw new Error("Choose a supported capstone circuit.");
+    }
     // Bell mitigation is detection/postselection only: discard odd parity, renormalize
     // the surviving histogram, and report the sample cost explicitly.
     let retained = 0;
@@ -1963,12 +1982,17 @@
 
   globalThis.QbitsOnlyPhase3 = Object.freeze({
     capstoneDistribution: capstoneDistribution,
+    classicalPredict: classicalPredict,
     cutValue: cutValue,
     faultToleranceEstimate: faultToleranceEstimate,
     featureState: featureState,
+    leaveOneOutAccuracy: leaveOneOutAccuracy,
+    mitigateCapstone: mitigateCapstone,
     noiseExperimentProbabilities: noiseExperimentProbabilities,
     parseCircuit: parseCircuit,
     qaoaDistribution: qaoaDistribution,
+    qaoaExpectedCut: qaoaExpectedCut,
+    qmlPredict: qmlPredict,
     repetitionDecode: repetitionDecode,
     simulateCircuit: simulateCircuit,
     stateKernel: stateKernel,

@@ -5,7 +5,7 @@ Corrections, accessible interactions, clearer explanations, and careful technica
 ## Set up
 
 ```bash
-git clone https://github.com/decode007/qbitsonly.git
+git clone https://github.com/sushantm-07/qbitsonly.git
 cd qbitsonly
 npm ci
 npm test
@@ -63,6 +63,6 @@ Describe what was tested and what was not. Screenshots are helpful for visual ch
 
 ## Reporting issues
 
-Search existing [GitHub issues](https://github.com/decode007/qbitsonly/issues) before opening a new one. Include the route, browser, operating system, expected behavior, observed behavior, and reproducible steps. Do not post credentials or sensitive personal information in a public issue.
+Search existing [GitHub issues](https://github.com/sushantm-07/qbitsonly/issues) before opening a new one. Include the route, browser, operating system, expected behavior, observed behavior, and reproducible steps. Do not post credentials or sensitive personal information in a public issue.
 
 By contributing, you agree that your contribution is licensed under the repository’s MIT License.

@@ -203,6 +203,40 @@
   font-size: clamp(1rem, 2vw, 1.2rem);
 }
 
+.lesson-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.65rem;
+  margin: 1.4rem 0 0;
+}
+
+.lesson-meta > div {
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--bg-card) 82%, transparent);
+}
+
+.lesson-meta dt {
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lesson-meta dd {
+  margin: 0.2rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.lesson-meta .lesson-meta-wide {
+  grid-column: span 2;
+}
+
 .phase-progress {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -705,6 +739,20 @@
   margin: 0;
 }
 
+.lesson-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.6rem;
+}
+
+.lesson-footer-links a,
+.lesson-footer-links [data-open-privacy-choices] {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
 .lesson-article pre {
   position: relative;
   margin: 1rem 0;
@@ -733,7 +781,7 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .lesson-site-header .container {
     flex-wrap: wrap;
     padding-block: 0.65rem;
@@ -797,6 +845,10 @@
 
   .lesson-pagination {
     grid-template-columns: 1fr;
+  }
+
+  .lesson-meta .lesson-meta-wide {
+    grid-column: auto;
   }
 
   .lab-canvas {

@@ -7,6 +7,20 @@
       name="description"
       content="Build an accurate intuition for wave-particle duality with an interactive double-slit experiment."
     />
+    <meta
+      property="og:title"
+      content="Phase 0.0: Wave–Particle Duality | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="Build an accurate intuition for wave-particle duality with an interactive double-slit experiment."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/lessons/phase0-0.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/lessons/phase0-0.html" />
     <title>Phase 0.0: Wave–Particle Duality | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -29,11 +43,14 @@
           <span class="lesson-menu-icon" aria-hidden="true"></span>
         </button>
         <nav id="lesson-nav" class="lesson-site-nav" aria-label="Primary">
-          <a href="../index.html#lessons">Roadmap</a
-          ><a href="../quirk.html">Playground</a
-          ><a href="../glossary.html">Glossary</a
-          ><a href="../quantum-nature.html">Nature</a
-          ><a href="../index.html#about">About</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#journey">Learning Path</a>
+          <a href="../index.html#lessons" aria-current="page">Lessons</a>
+          <a href="../quirk.html">Playground</a>
+          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../myths.html">Myth vs Reality</a>
+          <a href="../glossary.html">Glossary</a>
+          <a href="../index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -52,6 +69,30 @@
             interfere, yet each detector event is localized. The double slit
             makes both facts visible.
           </p>
+          <dl class="lesson-meta" aria-label="Lesson details">
+            <div>
+              <dt>Difficulty</dt>
+              <dd>Beginner</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>12 minutes</dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd>None</dd>
+            </div>
+            <div class="lesson-meta-wide">
+              <dt>Objective</dt>
+              <dd>Explain why indistinguishable path amplitudes interfere.</dd>
+            </div>
+            <div class="lesson-meta-wide">
+              <dt>Outcome</dt>
+              <dd>
+                Predict how slit spacing and path information change a pattern.
+              </dd>
+            </div>
+          </dl>
           <ol class="phase-progress" aria-label="Course phases">
             <li aria-current="step" data-short="Models">
               Phase 0 · Mental models
@@ -89,6 +130,7 @@
           </section>
 
           <section
+            id="double-slit-lab"
             class="lab-panel"
             data-lab="double-slit"
             aria-labelledby="slit-lab-heading"
@@ -100,7 +142,7 @@
             <noscript>
               <p class="lab-note">
                 JavaScript is required to change the controls; the explanation
-                and default diagram remain available.
+                remains available below.
               </p>
             </noscript>
             <p>
@@ -190,11 +232,15 @@
             data-incorrect="Changing slit separation changes fringe spacing; it does not turn individual detections into continuous smears."
           >
             <h2>Challenge</h2>
-            <p>
+            <p id="p00-question">
               When slit separation increases while wavelength and screen
               distance stay fixed, what should happen?
             </p>
-            <div class="quiz-options">
+            <div
+              class="quiz-options"
+              role="radiogroup"
+              aria-labelledby="p00-question"
+            >
               <label
                 ><input type="radio" name="p00-check" value="spacing" /> Fringes
                 move closer together</label
@@ -248,6 +294,16 @@
     </main>
     <footer class="lesson-site-footer">
       <p>QbitsOnly · Learn by predicting, experimenting and explaining.</p>
+      <nav class="lesson-footer-links" aria-label="Lesson footer">
+        <a href="../privacy.html">Privacy</a>
+        <button
+          class="privacy-choice-button"
+          type="button"
+          data-open-privacy-choices
+        >
+          Privacy choices
+        </button>
+      </nav>
     </footer>
   </body>
 </html>

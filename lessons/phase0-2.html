@@ -7,6 +7,20 @@
       name="description"
       content="Learn why a qubit is not a faster classical bit and when quantum algorithms can offer a real advantage."
     />
+    <meta
+      property="og:title"
+      content="Phase 0.2: A Qubit Is Not a Faster Bit | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="Learn why a qubit is not a faster classical bit and when quantum algorithms can offer a real advantage."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/lessons/phase0-2.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/lessons/phase0-2.html" />
     <title>Phase 0.2: A Qubit Is Not a Faster Bit | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -29,11 +43,14 @@
           <span class="lesson-menu-icon" aria-hidden="true"></span>
         </button>
         <nav id="lesson-nav" class="lesson-site-nav" aria-label="Primary">
-          <a href="../index.html#lessons">Roadmap</a
-          ><a href="../quirk.html">Playground</a
-          ><a href="../glossary.html">Glossary</a
-          ><a href="../quantum-nature.html">Nature</a
-          ><a href="../index.html#about">About</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#journey">Learning Path</a>
+          <a href="../index.html#lessons" aria-current="page">Lessons</a>
+          <a href="../quirk.html">Playground</a>
+          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../myths.html">Myth vs Reality</a>
+          <a href="../glossary.html">Glossary</a>
+          <a href="../index.html#about">About</a>
         </nav>
       </div>
     </header>
@@ -51,6 +68,30 @@
             transformations and interference—not from a qubit switching faster
             or exposing every branch at measurement.
           </p>
+          <dl class="lesson-meta" aria-label="Lesson details">
+            <div>
+              <dt>Difficulty</dt>
+              <dd>Beginner</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>10 minutes</dd>
+            </div>
+            <div>
+              <dt>Prerequisites</dt>
+              <dd>Superposition or mixture</dd>
+            </div>
+            <div class="lesson-meta-wide">
+              <dt>Objective</dt>
+              <dd>Explain why state-space size alone is not a speedup.</dd>
+            </div>
+            <div class="lesson-meta-wide">
+              <dt>Outcome</dt>
+              <dd>
+                Separate theoretical, demonstrated and practical advantage.
+              </dd>
+            </div>
+          </dl>
           <ol class="phase-progress" aria-label="Course phases">
             <li aria-current="step" data-short="Models">
               Phase 0 · Mental models
@@ -213,11 +254,15 @@
             data-incorrect="More states in the mathematical description do not by themselves provide readable answers or practical speedup."
           >
             <h2>Challenge</h2>
-            <p>
+            <p id="p02-question">
               What turns a large quantum state space into a computational
               advantage?
             </p>
-            <div class="quiz-options">
+            <div
+              class="quiz-options"
+              role="radiogroup"
+              aria-labelledby="p02-question"
+            >
               <label
                 ><input type="radio" name="p02-check" value="qubits" /> Merely
                 adding more physical qubits</label
@@ -241,7 +286,7 @@
             <ol>
               <li>
                 <a
-                  href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/quantum-algorithms"
+                  href="https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms"
                   >IBM Quantum Learning: Quantum algorithms</a
                 >
               </li>
@@ -272,6 +317,16 @@
     </main>
     <footer class="lesson-site-footer">
       <p>QbitsOnly · Learn by predicting, experimenting and explaining.</p>
+      <nav class="lesson-footer-links" aria-label="Lesson footer">
+        <a href="../privacy.html">Privacy</a>
+        <button
+          class="privacy-choice-button"
+          type="button"
+          data-open-privacy-choices
+        >
+          Privacy choices
+        </button>
+      </nav>
     </footer>
   </body>
 </html>
