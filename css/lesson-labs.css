@@ -379,6 +379,33 @@
   text-align: center;
 }
 
+.symbol-key {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  margin: 0.9rem 0 1.25rem;
+}
+
+.symbol-key > div {
+  padding: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--bg-card);
+}
+
+.symbol-key dt {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+
+.symbol-key dd {
+  margin: 0.35rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
 .compare-grid,
 .evidence-grid,
 .result-grid {
@@ -922,6 +949,65 @@
   text-align: center;
 }
 
+.circuit-figure {
+  overflow-x: auto;
+}
+
+.circuit-figure:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 75%, white);
+  outline-offset: 3px;
+}
+
+.circuit-diagram {
+  min-width: 38rem;
+  max-height: 19rem;
+}
+
+.quantum-wire,
+.quantum-control-line,
+.quantum-target,
+.quantum-target-mark {
+  fill: none;
+  stroke: #d7e1ef;
+  stroke-width: 3;
+}
+
+.quantum-control {
+  fill: #5ee8f4;
+  stroke: #07111f;
+  stroke-width: 2;
+}
+
+.quantum-gate-box,
+.quantum-measure-box {
+  fill: #07111f;
+  stroke: #5ee8f4;
+  stroke-width: 3;
+}
+
+.quantum-measure-box {
+  stroke: #fbbf24;
+}
+
+.circuit-label,
+.circuit-stage-label,
+.circuit-symbol {
+  fill: #f8fafc;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.circuit-stage-label {
+  fill: #b9c8da;
+  font-size: 14px;
+  text-anchor: middle;
+}
+
+.circuit-symbol {
+  fill: #5ee8f4;
+  font-size: 21px;
+}
+
 .amplitude-grid {
   height: 17rem;
   display: grid;
@@ -996,6 +1082,41 @@
 
 .source-section a {
   overflow-wrap: anywhere;
+}
+
+.interlude-note {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--secondary) 65%, var(--border));
+}
+
+.recap-section {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--primary) 9%, transparent),
+      transparent 55%
+    ),
+    var(--bg-secondary);
+}
+
+.recap-next-link {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--primary);
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--primary) 10%, var(--bg-card));
+  color: var(--primary);
+  font-weight: 750;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.recap-next-link:hover,
+.recap-next-link:focus-visible {
+  background: var(--primary);
+  color: var(--bg-primary);
 }
 
 .period-table {

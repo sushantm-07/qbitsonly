@@ -4,6 +4,7 @@ https://qbitsonly.com/glossary.html
 https://qbitsonly.com/myths.html
 https://qbitsonly.com/privacy.html
 https://qbitsonly.com/projects.html
+https://qbitsonly.com/research.html
 https://qbitsonly.com/quantum-nature.html
 https://qbitsonly.com/quirk.html
 https://qbitsonly.com/simulator-guide.html

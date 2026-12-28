@@ -777,6 +777,75 @@ body > header nav.container {
   gap: 1rem;
 }
 
+.learning-chain {
+  display: flex;
+  overflow-x: auto;
+  align-items: stretch;
+  gap: 0;
+  margin: 0 0 2rem;
+  padding: 0 0 0.5rem;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.learning-chain li {
+  display: flex;
+  min-width: max-content;
+  align-items: center;
+}
+
+.learning-chain li:not(:last-child)::after {
+  content: "→";
+  padding-inline: 0.45rem;
+  color: var(--text-muted);
+}
+
+.learning-chain a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.55rem 0.72rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(18, 25, 54, 0.78);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.learning-chain a:hover,
+.learning-chain a:focus-visible {
+  border-color: var(--primary-dark);
+  color: var(--primary-light);
+}
+
+.research-bridge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding: clamp(1.4rem, 4vw, 2.2rem);
+  border: 1px solid rgba(184, 132, 255, 0.38);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    120deg,
+    rgba(184, 132, 255, 0.11),
+    rgba(53, 230, 242, 0.07)
+  );
+}
+
+.research-bridge h3 {
+  margin: 0.75rem 0 0.45rem;
+}
+
+.research-bridge p {
+  max-width: 70ch;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
 .phase-card {
   position: relative;
   min-width: 0;
@@ -2007,7 +2076,8 @@ footer {
 
   .lab-callout,
   .cta-box,
-  .cta-section {
+  .cta-section,
+  .research-bridge {
     grid-template-columns: 1fr;
   }
 
@@ -2050,7 +2120,8 @@ footer {
   .cta-buttons .btn,
   .simulator-actions .btn,
   .lab-callout .btn,
-  .cta-box .btn {
+  .cta-box .btn,
+  .research-bridge .btn {
     width: 100%;
   }
 

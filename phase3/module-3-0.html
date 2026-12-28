@@ -56,6 +56,7 @@
           <a href="../index.html#lessons" aria-current="page">Lessons</a>
           <a href="../simulator-guide.html">Simulator</a>
           <a href="../projects.html">Projects</a>
+          <a href="../research.html">Research</a>
           <a href="../myths.html">Myth vs Reality</a>
           <a href="../glossary.html">Glossary</a>
           <a href="../index.html#about">About</a>
@@ -309,11 +310,129 @@
                     </tr>
                     <tr>
                       <td>Width</td>
-                      <td>Physical qubits used</td>
-                      <td>Quality, leakage and connectivity</td>
+                      <td>Circuit qubits (logical wires) before mapping</td>
+                      <td>
+                        Physical layout, routing ancillas, code overhead,
+                        quality, leakage and connectivity
+                      </td>
                     </tr>
                   </tbody>
                 </table>
+              </div>
+              <p>
+                Here, a <strong>logical wire</strong> means an abstract circuit
+                wire before hardware mapping. It is not necessarily an
+                error-corrected logical qubit, which Module 3.3 defines
+                separately.
+              </p>
+            </section>
+
+            <section id="hardware-families">
+              <h2>Hardware families make different tradeoffs</h2>
+              <p>
+                Researchers are building qubits from several physical systems.
+                This qualitative comparison is not a leaderboard: devices in the
+                same family differ, benchmark definitions differ, and raw qubit
+                counts do not measure useful or fault-tolerant work.
+              </p>
+              <div class="p3-table-wrap">
+                <table class="p3-table">
+                  <caption>
+                    Representative strengths and open engineering challenges;
+                    the first five rows describe demonstrated platform families,
+                    while the final row is explicitly proposal-level.
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Physical family</th>
+                      <th scope="col">Why researchers pursue it</th>
+                      <th scope="col">What must scale reliably</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Superconducting circuits</td>
+                      <td>
+                        Fast microwave-controlled gates and lithographic chip
+                        fabrication
+                      </td>
+                      <td>
+                        Millikelvin cooling, control wiring, coherence,
+                        fabrication yield, crosstalk and mostly local
+                        connectivity
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Trapped ions</td>
+                      <td>
+                        Identical atomic qubits, long-lived states,
+                        high-fidelity control and flexible interactions
+                      </td>
+                      <td>
+                        Optical and laser control, ion transport, larger
+                        multi-zone systems and modular interconnects
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Neutral-atom arrays</td>
+                      <td>
+                        Dense, reconfigurable tweezer arrays and parallel
+                        Rydberg-mediated operations
+                      </td>
+                      <td>
+                        Atom loading and loss, uniform laser and vacuum control,
+                        high-fidelity gates and mid-circuit readout or reloading
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Photonics</td>
+                      <td>
+                        Photons naturally carry quantum information between
+                        locations; integrated photonics offers a manufacturing
+                        route
+                      </td>
+                      <td>
+                        Photon loss, efficient sources and detectors, switching,
+                        and often probabilistic fusion or entangling operations
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Silicon spins</td>
+                      <td>
+                        Small qubit footprint and potential integration with
+                        semiconductor manufacturing
+                      </td>
+                      <td>
+                        Cryogenic control, device variability, readout and
+                        reliable coupling across larger arrays
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        Topological approaches<br /><small
+                          ><strong>Status:</strong> proposed; definitive qubit
+                          unconfirmed</small
+                        >
+                      </td>
+                      <td>
+                        Seek non-local encodings that would make some local
+                        disturbances less harmful
+                      </td>
+                      <td>
+                        Establish the physical building block definitively, then
+                        demonstrate scalable control, gates and readout
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="p3-callout p3-callout-research">
+                <strong>Status matters.</strong> The first five families have
+                active hardware and testbeds; the topological row describes a
+                research goal, not a confirmed working qubit. Compare error
+                rates, operation time, connectivity, loss, calibration stability
+                and logical performance for a stated task—not one family name or
+                qubit count in isolation.
               </div>
             </section>
 
@@ -426,6 +545,50 @@
                     >IBM Quantum Documentation — job and instruction limits</a
                   >
                 </li>
+                <li>
+                  <a
+                    href="https://www.nqcc.ac.uk/technology-and-research/our-research/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >NQCC — superconducting, trapped-ion and neutral-atom
+                    research platforms</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.nqcc.ac.uk/quantum-computing-testbeds-in-the-uk/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >NQCC — multi-platform quantum computing testbeds</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.nature.com/articles/s41586-025-08820-7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Nature (2025) — integrated photonic quantum computing
+                    architecture and remaining loss challenges</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.nature.com/articles/s41586-026-10754-7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Nature (2026) — silicon spin-qubit fabrication and
+                    integration study</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.nist.gov/quantum-information-science/quantum-computing-explained"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >NIST (updated 2026) — hardware contenders and the
+                    unconfirmed status of topological qubits</a
+                  >
+                </li>
               </ul>
             </section>
 
@@ -444,6 +607,19 @@
                 Mark module complete
               </button>
             </div>
+            <section
+              id="recap"
+              class="p3-recap"
+              aria-labelledby="recap-heading"
+            >
+              <h2 id="recap-heading">Recap and connection</h2>
+              <p>
+                An abstract circuit must be sampled, mapped to native gates and
+                routed on a particular calibrated device. Next, you will
+                separate the main physical noise processes from ordinary
+                finite-shot variation.
+              </p>
+            </section>
             <nav class="p3-lesson-nav" aria-label="Lesson navigation">
               <a href="../phase3-coming-soon.html"
                 ><span>Previous</span>Phase 3 overview</a
@@ -459,10 +635,12 @@
               <li><a href="#shots">Shots</a></li>
               <li><a href="#experiment">Experiment</a></li>
               <li><a href="#resources">Circuit resources</a></li>
+              <li><a href="#hardware-families">Hardware families</a></li>
               <li><a href="#transpilation">Transpilation</a></li>
               <li><a href="#limits">Limits</a></li>
               <li><a href="#self-test">Self-test</a></li>
               <li><a href="#sources">Sources</a></li>
+              <li><a href="#recap">Recap</a></li>
             </ol>
           </aside>
         </div>

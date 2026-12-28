@@ -46,6 +46,7 @@
           <a href="index.html#lessons">Lessons</a>
           <a href="simulator-guide.html">Simulator</a>
           <a href="projects.html">Projects</a>
+          <a href="research.html">Research</a>
           <a href="myths.html">Myth vs Reality</a>
           <a href="glossary.html" aria-current="page">Glossary</a>
           <a href="index.html#about">About</a>
@@ -72,6 +73,8 @@
           ><a class="btn btn-secondary" href="#c">C</a
           ><a class="btn btn-secondary" href="#d">D</a
           ><a class="btn btn-secondary" href="#e">E</a
+          ><a class="btn btn-secondary" href="#f">F</a
+          ><a class="btn btn-secondary" href="#h">H</a
           ><a class="btn btn-secondary" href="#i">I</a
           ><a class="btn btn-secondary" href="#m">M</a
           ><a class="btn btn-secondary" href="#o">O</a
@@ -113,6 +116,19 @@
         </p>
         <p>
           Related lesson: <a href="lessons/phase1-1.html">The Bloch Sphere</a>.
+        </p>
+
+        <h3>Born rule</h3>
+        <p>
+          The rule that converts quantum amplitudes into measurement
+          probabilities. If a normalized state has amplitude α for an outcome,
+          that outcome’s probability is |α|² in the chosen measurement basis.
+          The rule predicts statistics over repeated preparations, not which
+          individual result must occur.
+        </p>
+        <p>
+          Related lesson:
+          <a href="lessons/phase0-3.html">Measurement and Probability</a>.
         </p>
 
         <h2 id="c">C</h2>
@@ -164,6 +180,33 @@
           <a href="lessons/phase1-3.html">Entanglement Without Mysticism</a>.
         </p>
 
+        <h2 id="f">F</h2>
+        <h3>Fault tolerance</h3>
+        <p>
+          A collection of methods for preparing, operating on, measuring, and
+          correcting encoded quantum information so that one fault does not
+          spread into an uncontrolled logical failure. Error correction is one
+          ingredient; fault tolerance also constrains gates, measurements,
+          decoding, and system operation below an appropriate threshold.
+        </p>
+        <p>
+          Related lesson:
+          <a href="phase3/module-3-3.html">Fault Tolerance</a>.
+        </p>
+
+        <h2 id="h">H</h2>
+        <h3>Hamiltonian</h3>
+        <p>
+          An operator that represents a system’s energy and generates its time
+          evolution. In algorithms such as VQE and QAOA, a Hamiltonian can
+          encode a physical model or an objective whose expectation value is
+          estimated—not a promise that the hardware has solved a useful problem.
+        </p>
+        <p>
+          Related lessons: <a href="phase3/module-3-4.html">VQE</a> and
+          <a href="phase3/module-3-5.html">QAOA</a>.
+        </p>
+
         <h2 id="i">I</h2>
         <h3>Interference</h3>
         <p>
@@ -174,7 +217,7 @@
         </p>
         <p>
           Related lesson:
-          <a href="lessons/phase0-0.html">Wave–Particle Duality</a>.
+          <a href="lessons/phase0-0.html">Double-Slit Interference</a>.
         </p>
 
         <h2 id="m">M</h2>
@@ -189,6 +232,14 @@
         <p>
           Related lesson:
           <a href="lessons/phase0-3.html">Measurement and Probability</a>.
+        </p>
+
+        <h3>Measurement basis</h3>
+        <p>
+          The set of distinguishable outcomes a measurement is designed to
+          report. For a qubit, Z-basis measurement distinguishes |0⟩ and |1⟩;
+          X-basis measurement distinguishes |+⟩ and |−⟩. A basis change before a
+          Z measurement lets the same detector reveal different information.
         </p>
 
         <h3>Mixed state</h3>
@@ -220,6 +271,20 @@
         <p>
           Related lesson:
           <a href="lessons/phase1-2.html">Quantum Gates as Rotations</a>.
+        </p>
+
+        <h3>Physical and logical qubits</h3>
+        <p>
+          A physical qubit is one controllable two-level device or mode. A
+          logical qubit is encoded across multiple physical components and
+          protected by an error-correcting code. The required number depends on
+          the code, physical error model, target logical error rate, operations,
+          and architecture; there is no universal conversion ratio.
+        </p>
+        <p>
+          Related lessons:
+          <a href="phase3/module-3-2.html">Quantum Error Correction</a> and
+          <a href="phase3/module-3-3.html">Fault Tolerance</a>.
         </p>
 
         <h3>Pure state</h3>
@@ -267,8 +332,29 @@
           |α|² and |β|².
         </p>
         <p>
-          Related lesson:
-          <a href="lessons/phase0-2.html">Why a Qubit Is Not a Faster Bit</a>.
+          Related lessons:
+          <a href="lessons/phase0-3.html">Measurement and Probability</a> and
+          <a href="lessons/phase1-1.html">The Bloch Sphere</a>.
+        </p>
+
+        <h3>Quantum networking</h3>
+        <p>
+          The distribution of quantum states or entanglement between separated
+          nodes for tasks such as key distribution, sensing, or distributed
+          protocols. Present demonstrations are specialized experiments; they do
+          not form a general, high-throughput “quantum internet.”
+        </p>
+
+        <h3>Quantum sensing</h3>
+        <p>
+          The use of effects such as superposition, squeezing, or entanglement
+          to estimate a physical quantity. A claimed benefit must name the
+          quantity, precision metric, resources, noise, and classical or
+          standard-quantum-limit comparison.
+        </p>
+        <p>
+          Current examples and sources:
+          <a href="research.html#evidence">Quantum Research Today</a>.
         </p>
 
         <h2 id="s">S</h2>

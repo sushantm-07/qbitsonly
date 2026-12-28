@@ -34,6 +34,51 @@ const measurementLab = await readFile(
   new URL("../lessons/phase1-lab.html", import.meta.url),
   "utf8",
 );
+const phaseZeroAmplitude = await readFile(
+  new URL("../lessons/phase0-1.html", import.meta.url),
+  "utf8",
+);
+const phaseOneEntanglement = await readFile(
+  new URL("../lessons/phase1-3.html", import.meta.url),
+  "utf8",
+);
+const phaseThreeFaultTolerance = await readFile(
+  new URL("../phase3/module-3-3.html", import.meta.url),
+  "utf8",
+);
+const research = await readFile(
+  new URL("../research.html", import.meta.url),
+  "utf8",
+);
+
+const lessonContractRoutes = [
+  "lessons/phase0-0.html",
+  "lessons/phase0-1.html",
+  "lessons/phase0-2.html",
+  "lessons/phase0-3.html",
+  "lessons/phase1-1.html",
+  "lessons/phase1-2.html",
+  "lessons/phase1-3.html",
+  "lessons/phase1-lab.html",
+  "lessons/phase2-1.html",
+  "lessons/phase2-2.html",
+  "lessons/phase2-3.html",
+  "phase3/module-3-0.html",
+  "phase3/module-3-1.html",
+  "phase3/module-3-2.html",
+  "phase3/module-3-3.html",
+  "phase3/module-3-4.html",
+  "phase3/module-3-5.html",
+  "phase3/module-3-6.html",
+  "phase3/module-3-7.html",
+  "phase3/capstone.html",
+];
+const lessonContracts = await Promise.all(
+  lessonContractRoutes.map(async (route) => [
+    route,
+    await readFile(new URL(`../${route}`, import.meta.url), "utf8"),
+  ]),
+);
 
 function normalizedText(source) {
   return source
@@ -47,6 +92,10 @@ const phaseOneText = normalizedText(phaseOneBloch);
 const homepageText = normalizedText(homepage);
 const mythsText = normalizedText(myths);
 const measurementLabText = normalizedText(measurementLab);
+const phaseZeroAmplitudeText = normalizedText(phaseZeroAmplitude);
+const phaseOneEntanglementText = normalizedText(phaseOneEntanglement);
+const phaseThreeFaultToleranceText = normalizedText(phaseThreeFaultTolerance);
+const researchText = normalizedText(research);
 
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -319,6 +368,114 @@ assert.doesNotMatch(
   "the mid-circuit lesson outcome should not say measurement simply destroys interference",
 );
 
+for (const [route, source] of lessonContracts) {
+  const text = normalizedText(source);
+  for (const field of ["Time", "Prerequisites", "Objective", "Outcome"]) {
+    assert.match(
+      text,
+      new RegExp(`\\b${field}\\b`, "i"),
+      `${route} should declare ${field.toLowerCase()}`,
+    );
+  }
+  assert.match(
+    source,
+    /data-lab=|data-quiz|class=["'][^"']*(?:lab-panel|p3-lab|exercise-box|p3-self-test)/i,
+    `${route} should include a guided activity or self-test`,
+  );
+  assert.match(
+    text,
+    /Sources and further learning|Sources and further study|Authoritative sources/i,
+    `${route} should include authoritative sources`,
+  );
+  assert.match(
+    text,
+    /Recap and connection/i,
+    `${route} should end with an explicit recap and connection`,
+  );
+  assert.match(
+    source,
+    /aria-label=["']Lesson navigation["']/i,
+    `${route} should include lesson navigation`,
+  );
+}
+
+assert.match(
+  homepageText,
+  /Experiments[\s\S]{0,120}Amplitudes &amp; probability[\s\S]{0,160}Qubits &amp; measurement[\s\S]{0,160}Phase &amp; interference[\s\S]{0,160}Gates &amp; circuits[\s\S]{0,160}Entanglement[\s\S]{0,160}Algorithms[\s\S]{0,160}Noisy devices[\s\S]{0,160}Error correction[\s\S]{0,160}Research &amp; applications/i,
+  "the homepage should expose the complete connected learning chain",
+);
+assert.match(
+  phaseZeroAmplitudeText,
+  /Probability comes after amplitude[\s\S]{0,900}squared magnitude/i,
+  "Phase 0.1 should distinguish amplitudes from outcome probabilities",
+);
+assert.match(
+  phaseZeroAmplitudeText,
+  /ket psi[\s\S]{0,700}relative phase angle/i,
+  "Phase 0.1 should define its beginner notation before relying on it",
+);
+assert.match(
+  phaseOneEntanglementText,
+  /0 → \+1 and 1 → −1[\s\S]{0,500}P\(same[\s\S]{0,120}P\(different/i,
+  "Phase 1.3 should define CHSH outcome encoding and the correlator",
+);
+assert.match(
+  phaseOneEntanglement,
+  /class=["'][^"']*circuit-diagram/i,
+  "Phase 1.3 should include an accessible two-wire Bell circuit",
+);
+assert.match(
+  phaseThreeFaultToleranceText,
+  /From physical faults to protected logical information[\s\S]{0,500}Physical layer[\s\S]{0,500}Syndrome extraction[\s\S]{0,500}Classical decoding[\s\S]{0,500}Logical layer/i,
+  "fault tolerance should show the physical-to-logical protection flow",
+);
+assert.match(
+  phaseThreeFaultToleranceText,
+  /no universal physical-to-logical qubit ratio/i,
+  "fault tolerance should reject a universal physical-to-logical ratio",
+);
+
+assert.match(
+  researchText,
+  /Checked 28 December 2026/i,
+  "research evidence should display its review date",
+);
+assert.equal(
+  [...research.matchAll(/<article\b[^>]*\bresearch-record\b/gi)].length,
+  7,
+  "research page should include seven dated evidence records",
+);
+for (const record of research.matchAll(
+  /<article\b[^>]*\bresearch-record\b[^>]*>([\s\S]*?)<\/article>/gi,
+)) {
+  const recordText = normalizedText(record[1]);
+  assert.match(
+    recordText,
+    /What was (?:done|established)/i,
+    "each research record should say what was demonstrated or established",
+  );
+  assert.match(
+    recordText,
+    /Why it matters/i,
+    "each research record should explain significance",
+  );
+  assert.match(
+    recordText,
+    /What it does not prove/i,
+    "each research record should state its limitation",
+  );
+  assert.match(
+    record[1],
+    /<time\b[^>]*datetime=/i,
+    "each research record should include a machine-readable date",
+  );
+  assert.match(
+    record[1],
+    /https:\/\//i,
+    "each research record should link to an authoritative source",
+  );
+}
+
 console.log(
-  "Learning content tests passed: experiments, projects, Phase 0.0, Bloch visuals and site-wide wording satisfy their instructional contracts.",
+  "Learning content tests passed: experiments, projects, all 20 lessons/modules, beginner bridges, research evidence and site-wide wording satisfy their instructional contracts.",
 );

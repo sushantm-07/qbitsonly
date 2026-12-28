@@ -1,96 +1,119 @@
-# QbitsOnly Interactive Learning Upgrade Audit
+# QbitsOnly Beginner-First and Research Upgrade Audit
 
-Audit date: 2026-12-28
+Audit and implementation date: 2026-12-28
 
-## Existing learning journey
+## Repository and deployment state inspected
 
-QbitsOnly already has a coherent static learning path:
+- The production site is a static GitHub Pages project: semantic HTML, shared
+  CSS, and dependency-free browser JavaScript. No framework or backend is
+  required for this upgrade.
+- The public deployment and the `main` branch matched before implementation.
+- Earlier commits contained a genuine Phase 3 placeholder. The current
+  `phase3-coming-soon.html` is a complete overview whose legacy URL is retained
+  intentionally; it should not be replaced by the old placeholder.
+- Baseline checks passed before editing: `npm test`, `npm run format:check`, and
+  `git diff --check`.
+- Existing lesson simulations, progress storage, privacy controls, navigation,
+  responsive behavior, and evidence-aware explanations were sound foundations
+  to preserve.
 
-1. Phase 0 resets classical intuitions through interference, superposition,
-   measurement and the distinction between a qubit and a faster bit.
-2. Phase 1 introduces the Bloch sphere, gates, phase, Bell states and a
+## Learning path found
+
+The curriculum already moved through four useful stages:
+
+1. Phase 0: double-slit evidence, amplitudes, mixtures, qubits, and measurement.
+2. Phase 1: Bloch-sphere intuition, phase, gates, entanglement, and a
    measurement-timing lab.
-3. Phase 2 applies interference to Deutsch–Jozsa, Grover search and period
-   finding.
-4. Phase 3 compares ideal circuits with noisy devices, then introduces error
-   correction, fault tolerance, hybrid algorithms, software engineering and a
-   noise-aware capstone.
+3. Phase 2: Deutsch–Jozsa, Grover, and Shor with problem-specific complexity
+   assumptions.
+4. Phase 3: real-device constraints, noise, error correction, fault tolerance,
+   hybrid methods, software engineering, and a capstone.
 
-The homepage reaches every public page. The site currently contains 29 HTML
-pages, 11 foundation learning experiences, 9 Phase 3 experiences and 19
-first-party interactive labs.
+The important ideas were present, but the chain between them was implicit. The
+homepage now makes the dependency path explicit:
 
-## What is already working well
+> experiments → amplitudes and probability → qubits and measurement → phase and
+> interference → gates and circuits → entanglement → algorithms → noisy devices
+> → error correction → research and applications
 
-- The project is static HTML, CSS and browser-side JavaScript and deploys on
-  GitHub Pages without a server.
-- Foundation lessons consistently use a predict, experiment, explain and
-  challenge loop, with a quiz and published sources.
-- Phase 3 modules include interactive models, self-tests, references and manual
-  completion tracking.
-- Scientific claims already distinguish ideal models, finite sampling, noisy
-  hardware, demonstrated results and practical advantage.
-- The existing Bell, CHSH, Grover, noise, error-correction, VQE, QAOA, QML and
-  capstone models have automated mathematical tests.
-- Navigation, canonical metadata, internal links, fragments, accessible names,
-  external-tab protections and sitemap coverage are validated automatically.
-- The optional Quirk embed is isolated in a sandbox, has no URL until the
-  learner opts in, sends no referrer and retains a direct new-tab fallback.
-- Desktop and mobile navigation, keyboard controls, reduced-motion behavior and
-  no-JavaScript fallbacks already provide a sound base for incremental work.
+## Priority gaps identified before implementation
 
-## Problems found
+### Beginner explanation gaps
 
-### Learning and practice gaps
+- Phase 0.1 used ket notation, complex phase, and amplitudes before defining all
+  symbols or contrasting amplitude with ordinary probability.
+- Phase 0.2 could read like the next mathematical dependency even though it is
+  better used as a short claim-checking interlude.
+- Phase 1.3 introduced two-qubit bitstrings, tensor products, control/target
+  order, and CHSH notation too quickly and used a one-line circuit shorthand.
+- Modular arithmetic and supervised-learning vocabulary needed short primers at
+  their point of use.
+- Lessons had strong activities and sources but lacked a consistently named
+  recap that connected each page to the next concept.
 
-- There is no simulator onboarding course. The Playground is a useful lab
-  directory, but it assumes the learner already knows how to place gates,
-  follow time order and read results.
-- There is no central beginner-project page. The advanced capstone is strong,
-  but learners cannot yet see a clear bridge from a lesson to four small,
-  independent projects.
-- Foundation lessons and simulator experiments have no completion indicators.
-  Phase 3 progress is stored separately and cannot power a homepage summary.
-- There is no resume-learning action, no site-wide progress reset and no visible
-  explanation when browser storage is unavailable.
-- Lesson-to-practice links point to a generic Playground rather than the most
-  relevant guided simulator experiment.
+### Scientific and editorial gaps
 
-### Homepage and navigation gaps
+- “Wave–particle duality” and “real applications” headings could imply sharper
+  binaries or greater maturity than the underlying evidence supports.
+- A few statements needed tighter scope: projective measurement, Bell tests,
+  ignored mid-circuit records, circuit width before hardware mapping, and CHSH
+  outcome encoding.
+- Physical and logical qubits were explained in prose but lacked the requested
+  visual flow and universal-ratio warning.
+- The glossary lacked the Born rule, measurement basis, physical/logical qubits,
+  fault tolerance, Hamiltonians, quantum sensing, and quantum networking.
 
-- The hero has a good beginner start but no distinct route for a learner who
-  already knows the basics.
-- The complete course map appears well below the hero, and there is no returning
-  learner dashboard.
-- The primary navigation exposes secondary editorial content but does not expose
-  the requested Simulator and Projects routes.
-- The first homepage explanation introduces amplitude notation before defining
-  its symbols, which is slightly too abrupt for a complete beginner.
+### Current research gap
 
-### Consistency and architecture gaps
+- The site had careful generic status cards but no dated “Quantum Research
+  Today” destination.
+- Recent hardware, error-correction, benchmark, simulation, sensing, networking,
+  and post-quantum results needed a consistent structure: what was done, why it
+  matters, what it does not prove, publication date, evidence-check date, and a
+  primary or official source.
 
-- Phase 3 completion storage is defensive but private to its script. A new
-  site-wide progress layer must validate stored identifiers and interoperate
-  with that existing data without collecting personal information.
-- Simulator activity inside the cross-origin Quirk frame cannot be inspected.
-  Completion must therefore be learner-confirmed through first-party
-  checklists, not inferred from the iframe.
-- New public pages must be added to both sitemaps, the shared navigation
-  generator and its validation contract.
+### Validation and security gaps
 
-## Incremental implementation decision
+- Content tests sampled a few pages rather than enforcing the lesson contract
+  across every lesson and module.
+- The browser journey hard-coded the old page count.
+- The repository’s external-link checker could follow a repository-supplied URL
+  toward a private or loopback destination. Although this is a local developer
+  tool rather than a public server, untrusted contributions made it a low-risk
+  blind-SSRF surface.
 
-The upgrade will preserve the current lesson pages and interactive models. It
-will add a simulator guide, a project hub and one reusable browser-progress
-module; surface those routes in shared navigation; add a homepage resume card;
-and connect each foundation lesson to relevant practice. No framework, backend,
-database, account system or new runtime dependency is warranted.
+## Implementation decisions
 
-## Baseline verification
+- Preserve the existing architecture, simulations, progress model, privacy
+  behavior, and legacy Phase 3 URL.
+- Add `research.html` as a dated evidence guide based on primary papers and
+  official standards checked on 28 December 2026.
+- Repair the smallest prerequisite bridges in the existing lessons rather than
+  introducing a parallel curriculum.
+- Add explicit recap-and-connection blocks to every Phase 0–3 lesson/module.
+- Add responsive, text-equivalent diagrams for the two-wire Bell circuit and
+  physical-qubit → syndrome/decode → logical-qubit flow.
+- Expand shared navigation, sitemaps, glossary, editorial policy, and automated
+  content contracts to include the new research route.
+- Keep all browser interactions first-party and static. No account, email
+  capture, database, or new runtime dependency is justified.
 
-Before implementation, the following all passed:
+## Research source policy used
 
-- `npm test`
-- `npm run format:check`
-- `npm audit --audit-level=low` (zero reported vulnerabilities)
-- `git diff --check`
+- Prefer peer-reviewed primary papers and official NIST/NQCC/IBM documentation.
+- Record both result dates and the page’s evidence-check date.
+- Do not rank hardware by qubit count alone.
+- Distinguish physical from logical qubits and a benchmark from useful
+  end-to-end advantage.
+- Treat roadmaps as plans, preprints as unreviewed, and author corrections as
+  part of the evidence record.
+
+## Deliberate boundaries
+
+- QbitsOnly does not predict a date for a useful fault-tolerant computer.
+- It does not claim current broad practical advantage in chemistry,
+  optimization, or machine learning.
+- It does not publish a universal physical-to-logical qubit ratio.
+- Browser models remain educational simulations, never hardware evidence.
+- Research pages require periodic editorial review because current status,
+  software interfaces, standards, and classical baselines can change.

@@ -233,6 +233,7 @@ const expectedPrimaryNavigation = [
   "index.html#lessons",
   "simulator-guide.html",
   "projects.html",
+  "research.html",
   "myths.html",
   "glossary.html",
   "index.html#about",
@@ -257,6 +258,7 @@ function expectedActiveNavigation(route) {
     return "simulator-guide.html";
   }
   if (route === "projects.html") return "projects.html";
+  if (route === "research.html") return "research.html";
   if (route === "myths.html") return "myths.html";
   if (route === "glossary.html") return "glossary.html";
   if (route.startsWith("lessons/") || route.startsWith("phase3/")) {

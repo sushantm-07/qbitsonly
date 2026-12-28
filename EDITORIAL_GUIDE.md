@@ -24,6 +24,13 @@ Use **Predict → Experiment → Explain → Challenge** when interaction improv
 
 Every lesson should identify the question, explain relevant classical and quantum models, address a misconception, state practical limitations, include a self-test, and list authoritative sources.
 
+Every lesson or module must also show prerequisites, estimated time, one clear
+objective, the observable learner outcome, a worked example or diagram, one
+activity, and a final **Recap and connection** that states what was learned and
+names the next idea. Define every symbol before using it; do not assume that a
+beginner already knows ket notation, complex numbers, bit order, modular
+arithmetic, expectation values, or supervised-learning vocabulary.
+
 ## Claims and numbers
 
 - Never describe a query-complexity advantage as a measured wall-clock speedup.
@@ -32,6 +39,12 @@ Every lesson should identify the question, explain relevant classical and quantu
 - Give the date, system, and experimental conditions for hardware figures.
 - Do not use a universal physical-to-logical qubit ratio.
 - Present quantum biology and quantum machine learning claims according to the strength of current evidence.
+- Do not use qubit count alone to rank hardware. Name fidelity, connectivity,
+  speed, loss, control, readout, and workload assumptions when they matter.
+- For a quantum-advantage claim, name the task, accuracy target, cost metric,
+  hardware conditions, and strongest available classical baseline.
+- Describe post-quantum cryptography as classical cryptographic migration, not
+  as evidence that present quantum computers can break deployed RSA.
 
 ## Interactive simulations
 
@@ -44,3 +57,13 @@ Every lesson should identify the question, explain relevant classical and quantu
 ## Sources
 
 Prefer recognized university materials, foundational papers, NIST publications, and current official platform documentation. Link directly to the supporting source and review time-sensitive material during each content release.
+
+For a current-research record, publish all of the following together:
+
+1. Publication or standards date and the date QbitsOnly checked the evidence.
+2. The system, task, metric, and conditions actually demonstrated.
+3. Why the result matters at that scale.
+4. What the result does **not** prove about scalability, usefulness, advantage,
+   or deployment.
+5. A primary paper or official standard. Treat roadmaps as plans, preprints as
+   unreviewed work, and corrections as part of the record.

@@ -49,6 +49,7 @@
           <a href="../index.html#lessons" aria-current="page">Lessons</a>
           <a href="../simulator-guide.html">Simulator</a>
           <a href="../projects.html">Projects</a>
+          <a href="../research.html">Research</a>
           <a href="../myths.html">Myth vs Reality</a>
           <a href="../glossary.html">Glossary</a>
           <a href="../index.html#about">About</a>
@@ -80,7 +81,7 @@
             </div>
             <div>
               <dt>Prerequisites</dt>
-              <dd>Wave–particle duality</dd>
+              <dd>Double-slit interference</dd>
             </div>
             <div class="lesson-meta-wide">
               <dt>Objective</dt>
@@ -102,6 +103,35 @@
         </header>
 
         <article class="lesson-article">
+          <section
+            class="lesson-section"
+            aria-labelledby="probability-amplitude-heading"
+          >
+            <h2 id="probability-amplitude-heading">
+              Probability comes after amplitude
+            </h2>
+            <p>
+              A <strong>probability</strong> is a final chance between 0 and 1
+              for a recorded outcome. An <strong>amplitude</strong> is the
+              quantum contribution assigned to an alternative in a chosen basis.
+              An amplitude has a size and a phase, so amplitudes can reinforce
+              or cancel before they become probabilities.
+            </p>
+            <p>
+              To turn an amplitude into a probability, take its squared
+              magnitude. For example, an amplitude of 1/√2 for outcome 0 gives
+              P(0) = |1/√2|² = 1/2. An amplitude of −1/√2 gives the same
+              probability, but the minus sign can change what happens when that
+              amplitude later combines with another one.
+            </p>
+            <div class="callout">
+              <strong>Classical contrast:</strong> probabilities for mutually
+              exclusive alternatives add directly. Quantum alternatives can
+              instead require their amplitudes to be added first; interference
+              appears when the resulting magnitude is squared.
+            </div>
+          </section>
+
           <section class="lesson-section" aria-labelledby="problem-heading">
             <h2 id="problem-heading">
               The same coin-flip statistics, two different states
@@ -119,6 +149,49 @@
             >
               |ψ⟩ = (|0⟩ + e<sup>iφ</sup>|1⟩) / √2
             </div>
+            <h3>Read every symbol</h3>
+            <dl class="symbol-key">
+              <div>
+                <dt>|ψ⟩, “ket psi”</dt>
+                <dd>A label for the complete qubit state being prepared.</dd>
+              </div>
+              <div>
+                <dt>|0⟩ and |1⟩</dt>
+                <dd>
+                  The two computational-basis states associated with outcomes 0
+                  and 1 in a Z-basis measurement.
+                </dd>
+              </div>
+              <div>
+                <dt>+</dt>
+                <dd>
+                  Combines amplitudes in one state; it does not mean that both
+                  classical outcomes will be read at once.
+                </dd>
+              </div>
+              <div>
+                <dt>1/√2</dt>
+                <dd>
+                  The normalization factor. Its squared magnitude is 1/2, so
+                  each Z-basis outcome has probability 1/2 here.
+                </dd>
+              </div>
+              <div>
+                <dt>φ, “phi”</dt>
+                <dd>
+                  The relative phase angle between the |0⟩ and |1⟩ amplitudes.
+                </dd>
+              </div>
+              <div>
+                <dt>e<sup>iφ</sup></dt>
+                <dd>
+                  A compact phase factor: <em>e</em> is the exponential constant
+                  (about 2.718), and <em>i</em> is the number whose square is
+                  −1. Together with φ, they change phase without changing
+                  magnitude. You do not need to calculate it yet.
+                </dd>
+              </div>
+            </dl>
             <p>
               This is a <strong>coherent superposition</strong>. A Z-basis
               measurement gives 0 or 1 with equal probability for both
@@ -347,9 +420,25 @@
               </li>
             </ol>
           </section>
+
+          <section
+            class="lesson-section recap-section"
+            aria-labelledby="recap-heading"
+          >
+            <h2 id="recap-heading">Recap and connection</h2>
+            <p>
+              Probabilities describe recorded outcomes; amplitudes combine first
+              and carry relative phase. A coherent superposition and a classical
+              mixture can match in one basis, while another basis reveals the
+              superposition’s interference.
+            </p>
+            <a class="recap-next-link" href="phase0-2.html"
+              >Optional next idea: check the “faster bit” claim →</a
+            >
+          </section>
         </article>
         <nav class="lesson-pagination" aria-label="Lesson navigation">
-          <a href="phase0-0.html">← Wave–particle duality</a
+          <a href="phase0-0.html">← Double-slit interference</a
           ><a
             class="roadmap-link"
             href="../simulator-guide.html#experiment-interference"

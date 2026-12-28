@@ -1,6 +1,10 @@
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  checkExternalUrl,
+  UnsafeExternalUrlError,
+} from "./external-link-safety.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ignoredDirectories = new Set([".git", "node_modules"]);
@@ -27,11 +31,11 @@ const references = new Map();
 for (const file of htmlFiles) {
   const source = await readFile(file, "utf8");
   for (const match of source.matchAll(
-    /\b(?:href|content)=["'](https:\/\/[^"']+)["']/gi,
+    /\b(?:href|content)=["'](https?:\/\/[^"']+)["']/gi,
   )) {
     const url = new URL(match[1].replaceAll("&amp;", "&"));
     url.hash = "";
-    if (url.hostname === "qbitsonly.com") continue;
+    if (url.protocol === "https:" && url.hostname === "qbitsonly.com") continue;
     const locations = references.get(url.href) || [];
     locations.push(path.relative(root, file).split(path.sep).join("/"));
     references.set(url.href, locations);
@@ -47,27 +51,19 @@ async function check(index) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMilliseconds);
   try {
-    const response = await fetch(url, {
-      headers: {
-        accept:
-          "text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8",
-        "user-agent": "QbitsOnly-Link-Check/1.0 (+https://qbitsonly.com)",
-      },
-      // A DOI redirect proves that the identifier resolves. Following it often
-      // lands on publisher bot protection and tests the crawler, not the link.
-      redirect: new URL(url).hostname === "doi.org" ? "manual" : "follow",
+    const response = await checkExternalUrl(url, {
       signal: controller.signal,
     });
-    await response.body?.cancel();
     const status = response.status;
+    const finalHostname = new URL(response.finalUrl).hostname;
     results[index] = {
-      finalUrl: response.url,
+      finalUrl: response.finalUrl,
       kind:
         status >= 200 && status < 400
           ? "ok"
           : restrictedStatuses.has(status) ||
               ((status === 503 || status === 999) &&
-                botRestrictedHosts.has(new URL(url).hostname))
+                botRestrictedHosts.has(finalHostname))
             ? "restricted"
             : status === 404 || status === 410
               ? "broken"
@@ -78,7 +74,7 @@ async function check(index) {
   } catch (error) {
     results[index] = {
       error: error instanceof Error ? error.message : String(error),
-      kind: "inconclusive",
+      kind: error instanceof UnsafeExternalUrlError ? "unsafe" : "inconclusive",
       url,
     };
   } finally {
@@ -115,8 +111,8 @@ console.log(
     "restricted",
   )} bot-restricted, ${count("inconclusive")} inconclusive, ${count(
     "broken",
-  )} broken (${results.length} unique URLs).`,
+  )} broken, ${count("unsafe")} unsafe (${results.length} unique URLs).`,
 );
 
-if (count("broken") > 0) process.exitCode = 1;
+if (count("broken") > 0 || count("unsafe") > 0) process.exitCode = 1;
 else if (count("inconclusive") > 0) process.exitCode = 2;

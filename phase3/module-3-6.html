@@ -56,6 +56,7 @@
           <a href="../index.html#lessons" aria-current="page">Lessons</a>
           <a href="../simulator-guide.html">Simulator</a>
           <a href="../projects.html">Projects</a>
+          <a href="../research.html">Research</a>
           <a href="../myths.html">Myth vs Reality</a>
           <a href="../glossary.html">Glossary</a>
           <a href="../index.html#about">About</a>
@@ -99,7 +100,7 @@
             </div>
             <div>
               <dt>Prerequisites</dt>
-              <dd>State overlaps and basic supervised learning</dd>
+              <dd>State overlaps; no ML background required</dd>
             </div>
             <div>
               <dt>Objective</dt>
@@ -117,6 +118,37 @@
       <div class="p3-section">
         <div class="container p3-content-layout">
           <article class="p3-content">
+            <section id="supervised-learning">
+              <h2>Supervised learning in one minute</h2>
+              <p>
+                A dataset contains <strong>examples</strong>. Each example has
+                measured inputs called <strong>features</strong> and a known
+                answer called a <strong>label</strong>. A model learns a rule
+                from labelled examples: predicting a category is
+                <strong>classification</strong>, while predicting a number is
+                <strong>regression</strong>.
+              </p>
+              <ol>
+                <li>
+                  <strong>Train:</strong> fit the model on one part of the data.
+                </li>
+                <li>
+                  <strong>Validate:</strong> choose settings using separate
+                  examples.
+                </li>
+                <li>
+                  <strong>Test:</strong> estimate final performance once on
+                  held-out examples the model did not use.
+                </li>
+              </ol>
+              <div class="p3-callout">
+                <strong>The real goal is generalization:</strong> perform well
+                on new examples, not merely memorize the training set.
+                Memorizing training details that do not carry over is called
+                overfitting.
+              </div>
+            </section>
+
             <section id="comparison">
               <h2>Classical ML versus QML</h2>
               <p>
@@ -417,6 +449,20 @@
                 Mark module complete
               </button>
             </div>
+            <section
+              id="recap"
+              class="p3-recap"
+              aria-labelledby="recap-heading"
+            >
+              <h2 id="recap-heading">Recap and connection</h2>
+              <p>
+                QML puts a quantum circuit inside an ordinary learning workflow,
+                so data splits, generalization, strong classical baselines and
+                total resource cost still decide whether a result is useful.
+                Next, software engineering turns those requirements into tested,
+                reproducible quantum workflows.
+              </p>
+            </section>
             <nav class="p3-lesson-nav" aria-label="Lesson navigation">
               <a href="module-3-5.html"><span>Previous</span>3.5 QAOA</a
               ><a href="module-3-7.html"
@@ -427,6 +473,7 @@
           <aside class="p3-toc" aria-label="On this page">
             <h2>On this page</h2>
             <ol>
+              <li><a href="#supervised-learning">Supervised learning</a></li>
               <li><a href="#comparison">Classical vs QML</a></li>
               <li><a href="#encoding">Data encoding</a></li>
               <li><a href="#kernels">Kernels</a></li>
@@ -435,6 +482,7 @@
               <li><a href="#measurement">Measurement cost</a></li>
               <li><a href="#limits">Limitations</a></li>
               <li><a href="#sources">Sources</a></li>
+              <li><a href="#recap">Recap</a></li>
             </ol>
           </aside>
         </div>

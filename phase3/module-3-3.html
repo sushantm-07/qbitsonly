@@ -56,6 +56,7 @@
           <a href="../index.html#lessons" aria-current="page">Lessons</a>
           <a href="../simulator-guide.html">Simulator</a>
           <a href="../projects.html">Projects</a>
+          <a href="../research.html">Research</a>
           <a href="../myths.html">Myth vs Reality</a>
           <a href="../glossary.html">Glossary</a>
           <a href="../index.html#about">About</a>
@@ -146,6 +147,55 @@
                 rate, for how many cycles, with which factories, routing and
                 confidence?
               </div>
+              <figure
+                class="p3-qec-figure"
+                aria-labelledby="qec-flow-title"
+                aria-describedby="qec-flow-caption"
+              >
+                <h3 id="qec-flow-title">
+                  From physical faults to protected logical information
+                </h3>
+                <ol class="p3-qec-flow">
+                  <li>
+                    <span class="p3-flow-label">Physical layer</span>
+                    <strong>Data and check qubits</strong>
+                    <span
+                      >Local faults can change data or a check
+                      measurement.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="p3-flow-label">Syndrome extraction</span>
+                    <strong>Repeated parity-check results</strong>
+                    <span
+                      >Detection events reveal where and when behavior changed,
+                      without reading the logical amplitudes.</span
+                    >
+                  </li>
+                  <li data-layer="classical">
+                    <span class="p3-flow-label">Classical decoding</span>
+                    <strong>Infer a likely error class</strong>
+                    <span
+                      >A decoder uses a noise model and may update a Pauli frame
+                      instead of applying a gate immediately.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="p3-flow-label">Logical layer</span>
+                    <strong>Continue the encoded computation</strong>
+                    <span
+                      >Protection succeeds only when the remaining fault pattern
+                      does not act as an undetected logical operation.</span
+                    >
+                  </li>
+                </ol>
+                <figcaption id="qec-flow-caption">
+                  Conceptual flow, not a fixed conversion formula. There is no
+                  universal physical-to-logical qubit ratio: code, distance,
+                  noise, decoder, operation, architecture and target failure
+                  probability all change the resources.
+                </figcaption>
+              </figure>
             </section>
 
             <section id="stabilizers">
@@ -363,13 +413,20 @@
 
             <section id="evidence">
               <h2>Logical error rates are measured, not assumed</h2>
+              <p class="p3-evidence-date">
+                <strong>Evidence checked:</strong>
+                <time datetime="2026-12-28">28 December 2026</time>.
+              </p>
               <p>
-                Experiments have demonstrated regimes where increasing
-                surface-code distance suppresses logical memory errors. That is
-                an important engineering result, not proof that every required
-                logical operation or large algorithm is already practical.
-                Memory, gates, state preparation and measurement can have
-                different failure mechanisms.
+                A superconducting surface-code experiment published online on 9
+                December 2024 and corrected on 28 April 2026 reported a
+                below-threshold regime in which increasing code distance through
+                distance 7 suppressed logical memory errors. That is an
+                important engineering result, not a full fault-tolerant computer
+                or proof that universal logical gates and a useful large
+                algorithm are already practical. Memory, gates, state
+                preparation and measurement can have different failure
+                mechanisms.
               </p>
               <div class="p3-callout p3-callout-research">
                 <strong>Active research:</strong> codes, decoders, leakage
@@ -458,6 +515,20 @@
                 Mark module complete
               </button>
             </div>
+            <section
+              id="recap"
+              class="p3-recap"
+              aria-labelledby="recap-heading"
+            >
+              <h2 id="recap-heading">Recap and connection</h2>
+              <p>
+                Fault tolerance combines repeated syndrome extraction, classical
+                decoding and protected logical operations; its overhead depends
+                on explicit error and reliability assumptions. Next, VQE returns
+                to shorter hybrid circuits and asks what they can estimate
+                before large-scale fault tolerance is available.
+              </p>
+            </section>
             <nav class="p3-lesson-nav" aria-label="Lesson navigation">
               <a href="module-3-2.html"
                 ><span>Previous</span>3.2 Error correction</a
@@ -475,6 +546,7 @@
               <li><a href="#operations">Logical operations</a></li>
               <li><a href="#evidence">Evidence</a></li>
               <li><a href="#sources">Sources</a></li>
+              <li><a href="#recap">Recap</a></li>
             </ol>
           </aside>
         </div>

@@ -49,6 +49,7 @@
           <a href="../index.html#lessons" aria-current="page">Lessons</a>
           <a href="../simulator-guide.html">Simulator</a>
           <a href="../projects.html">Projects</a>
+          <a href="../research.html">Research</a>
           <a href="../myths.html">Myth vs Reality</a>
           <a href="../glossary.html">Glossary</a>
           <a href="../index.html#about">About</a>
@@ -103,6 +104,32 @@
         <article class="lesson-article">
           <section class="lesson-section" aria-labelledby="create-heading">
             <h2 id="create-heading">Create the Bell state |Φ⁺⟩</h2>
+            <h3>Two-qubit notation in one minute</h3>
+            <dl class="symbol-key">
+              <div>
+                <dt>|q0 q1⟩</dt>
+                <dd>
+                  This page writes q0 first and q1 second. Thus |10⟩ means q0 is
+                  in |1⟩ and q1 is in |0⟩. Software libraries can print
+                  classical bit strings in a different order, so always check a
+                  tool’s convention.
+                </dd>
+              </div>
+              <div>
+                <dt>|00⟩, |01⟩, |10⟩, |11⟩</dt>
+                <dd>
+                  These are the four computational-basis states available to two
+                  qubits.
+                </dd>
+              </div>
+              <div>
+                <dt>⊗, tensor product</dt>
+                <dd>
+                  This symbol joins separate state descriptions into one joint
+                  state. For example, |+⟩⊗|0⟩ = (|00⟩ + |10⟩)/√2.
+                </dd>
+              </div>
+            </dl>
             <p>
               <strong>CX (controlled-X), also called CNOT,</strong> has a
               control qubit and a target qubit. On each computational-basis
@@ -137,15 +164,122 @@
               unchanged, for example. Entanglement here comes from applying it
               after H has created a coherent control superposition.
             </div>
-            <div
-              class="circuit-line"
-              aria-label="Two-qubit circuit: Hadamard on qubit zero followed by controlled X from qubit zero to qubit one"
+            <figure
+              class="concept-figure circuit-figure"
+              aria-labelledby="bell-circuit-heading"
+              tabindex="0"
             >
-              <span>|00⟩</span><span class="circuit-wire"></span
-              ><span class="circuit-gate">H₀</span
-              ><span class="circuit-wire"></span
-              ><span class="circuit-gate">CX₀→₁</span>
-            </div>
+              <h3 id="bell-circuit-heading">
+                Read the Bell-state circuit from left to right
+              </h3>
+              <svg
+                class="science-diagram circuit-diagram"
+                viewBox="0 0 760 240"
+                role="img"
+                aria-labelledby="bell-circuit-title bell-circuit-desc"
+              >
+                <title id="bell-circuit-title">
+                  Two-wire circuit that prepares and measures a Bell state
+                </title>
+                <desc id="bell-circuit-desc">
+                  Qubit zero and qubit one begin in state zero. A Hadamard gate
+                  acts on qubit zero. Qubit zero then controls an X gate on
+                  qubit one. Both qubits are measured at the end.
+                </desc>
+                <text class="circuit-stage-label" x="220" y="28">H</text>
+                <text class="circuit-stage-label" x="380" y="28">CX</text>
+                <text class="circuit-stage-label" x="575" y="28">Measure</text>
+                <text class="circuit-label" x="20" y="77">q0: |0⟩</text>
+                <text class="circuit-label" x="20" y="172">q1: |0⟩</text>
+                <line class="quantum-wire" x1="120" y1="70" x2="705" y2="70" />
+                <line
+                  class="quantum-wire"
+                  x1="120"
+                  y1="165"
+                  x2="705"
+                  y2="165"
+                />
+                <rect
+                  class="quantum-gate-box"
+                  x="190"
+                  y="40"
+                  width="60"
+                  height="60"
+                  rx="6"
+                />
+                <text
+                  class="circuit-symbol"
+                  x="220"
+                  y="79"
+                  text-anchor="middle"
+                >
+                  H
+                </text>
+                <line
+                  class="quantum-control-line"
+                  x1="380"
+                  y1="70"
+                  x2="380"
+                  y2="165"
+                />
+                <circle class="quantum-control" cx="380" cy="70" r="8" />
+                <circle class="quantum-target" cx="380" cy="165" r="20" />
+                <line
+                  class="quantum-target-mark"
+                  x1="364"
+                  y1="165"
+                  x2="396"
+                  y2="165"
+                />
+                <line
+                  class="quantum-target-mark"
+                  x1="380"
+                  y1="149"
+                  x2="380"
+                  y2="181"
+                />
+                <rect
+                  class="quantum-measure-box"
+                  x="545"
+                  y="40"
+                  width="60"
+                  height="60"
+                  rx="6"
+                />
+                <rect
+                  class="quantum-measure-box"
+                  x="545"
+                  y="135"
+                  width="60"
+                  height="60"
+                  rx="6"
+                />
+                <text
+                  class="circuit-symbol"
+                  x="575"
+                  y="79"
+                  text-anchor="middle"
+                >
+                  M
+                </text>
+                <text
+                  class="circuit-symbol"
+                  x="575"
+                  y="174"
+                  text-anchor="middle"
+                >
+                  M
+                </text>
+                <text class="circuit-label" x="716" y="77">c0</text>
+                <text class="circuit-label" x="716" y="172">c1</text>
+              </svg>
+              <figcaption>
+                H creates two coherent alternatives on q0. CX links q1 to those
+                alternatives, producing |Φ⁺⟩ before the two measurement boxes
+                marked M. The wires show logical circuit order, not physical
+                distance inside a processor.
+              </figcaption>
+            </figure>
             <div
               class="formula"
               role="math"
@@ -254,8 +388,29 @@
             </h2>
             <p>
               Choose two X–Z-plane axes for Alice, a and a′, and two for Bob, b
-              and b′. For the ideal |Φ⁺⟩ model, E(x,y) = cos(x − y).
+              and b′. The calculator reports a correlation E for each pair of
+              settings. For the ideal |Φ⁺⟩ model, E(x,y) = cos(x − y).
             </p>
+            <div class="callout">
+              <p>
+                <strong>How the correlator is built:</strong> encode each
+                measured bit as a number: 0 → +1 and 1 → −1. For a chosen
+                setting pair (x,y), multiply Alice’s and Bob’s encoded results
+                on every run and average those products.
+              </p>
+              <div
+                class="formula"
+                role="math"
+                aria-label="E of x y equals probability of same outcomes minus probability of different outcomes"
+              >
+                E(x,y) = P(same | x,y) − P(different | x,y)
+              </div>
+              <p>
+                If 75 of 100 pairs match and 25 differ, then E = (75 − 25) / 100
+                = 0.50. Matching outcomes contribute +1; different outcomes
+                contribute −1.
+              </p>
+            </div>
             <noscript>
               <p class="lab-note">
                 JavaScript is required to change the four angles; the default
@@ -489,9 +644,27 @@ print(result.data.meas.get_counts())  # only 00 and 11 ideally</code></pre>
               </li>
             </ol>
           </section>
+
+          <section
+            class="lesson-section recap-section"
+            aria-labelledby="recap-heading"
+          >
+            <h2 id="recap-heading">Recap and connection</h2>
+            <p>
+              H followed by CX can create a joint state that cannot be split
+              into independent pure states for q0 and q1. CHSH combines four
+              correlators to test local hidden-variable bounds, while each
+              party’s local outcomes remain random and cannot carry a
+              controllable faster-than-light message.
+            </p>
+            <a class="recap-next-link" href="phase1-lab.html"
+              >Next idea: what changes when measurement happens mid-circuit?
+              →</a
+            >
+          </section>
         </article>
         <nav class="lesson-pagination" aria-label="Lesson navigation">
-          <a href="phase1-2.html">← Gates and phase</a
+          <a href="phase1-2.html">← Quantum gates as rotations</a
           ><a
             class="roadmap-link"
             href="../simulator-guide.html#experiment-entanglement"

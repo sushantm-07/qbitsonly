@@ -49,6 +49,7 @@
           <a href="index.html#lessons">Lessons</a>
           <a href="simulator-guide.html">Simulator</a>
           <a href="projects.html">Projects</a>
+          <a href="research.html">Research</a>
           <a href="myths.html">Myth vs Reality</a>
           <a href="glossary.html">Glossary</a>
           <a href="index.html#about">About</a>
@@ -76,7 +77,7 @@
             <li>
               Complete
               <a href="lessons/phase0-0.html"
-                >Phase 0.0: Wave–Particle Duality</a
+                >Phase 0.0: Double-Slit Interference</a
               >.
             </li>
             <li>
@@ -95,10 +96,10 @@
 
         <h2>1. Start in the browser</h2>
         <p>
-          Quirk is a drag-and-drop classical simulator for ideal circuits. It
-          gives fast visual feedback and requires no account. It does not model
-          every hardware effect and cannot demonstrate a practical quantum
-          speedup.
+          Quirk is an ideal quantum-circuit simulator running in a classical
+          browser. It gives fast visual feedback and requires no account. It
+          does not model every hardware effect and cannot demonstrate a
+          practical quantum speedup.
         </p>
         <p>
           <a class="btn btn-primary" href="simulator-guide.html"
@@ -109,10 +110,13 @@
         <h2>2. Install current Qiskit</h2>
         <p>
           Use a dedicated Python virtual environment so this course does not
-          change packages used by another project. These compatible release
-          ranges match the versions used for the examples below.
+          change packages used by another project. First confirm that
+          <code>python3 --version</code> reports Python 3.11 or newer; the
+          current IBM Quantum Compute client requires it. These compatible
+          release ranges match the versions used for the examples below.
         </p>
-        <pre><code>python3 -m venv .venv
+        <pre><code>python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install "qiskit~=2.6.3" "qiskit-ibm-runtime~=0.53.0"</code></pre>
@@ -121,7 +125,7 @@ python -m pip install "qiskit~=2.6.3" "qiskit-ibm-runtime~=0.53.0"</code></pre>
           Quantum Compute client documented for Qiskit 2.6.3 and
           <code>qiskit-ibm-runtime</code> 0.53.x. APIs continue to evolve, so
           check the linked official documentation before changing the tested
-          version ranges.
+          version ranges. Version guidance was checked on 28 December 2026.
         </p>
 
         <h2>3. Run a one-qubit experiment locally</h2>

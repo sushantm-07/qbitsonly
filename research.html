@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A dated, source-backed guide to quantum computing research: hardware, error correction, advantage benchmarks, simulation, sensing, networking, and post-quantum cryptography."
+    />
+    <meta name="theme-color" content="#090e22" />
+    <meta
+      property="og:title"
+      content="Quantum Research Today — Evidence and Limits | QbitsOnly"
+    />
+    <meta
+      property="og:description"
+      content="See what recent quantum experiments demonstrated, why each result matters, and what it does not yet prove."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://qbitsonly.com/research.html" />
+    <link rel="canonical" href="https://qbitsonly.com/research.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/phase3.css" />
+    <title>Quantum Research Today — Evidence and Limits | QbitsOnly</title>
+    <script src="js/learning-progress.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/phase3-labs.js" defer></script>
+  </head>
+  <body class="p3-page">
+    <a class="p3-skip-link" href="#main-content">Skip to research content</a>
+    <header class="p3-header">
+      <div class="container p3-header-row">
+        <a class="p3-brand" href="index.html" aria-label="QbitsOnly home">
+          <span class="p3-brand-mark" aria-hidden="true">|ψ⟩</span>
+          <span>QbitsOnly</span>
+        </a>
+        <button
+          class="p3-nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="research-site-nav"
+        >
+          Menu
+        </button>
+        <nav
+          class="p3-site-nav"
+          id="research-site-nav"
+          data-phase3-nav
+          aria-label="Primary navigation"
+        >
+          <a href="index.html">Home</a>
+          <a href="index.html#journey">Learning Path</a>
+          <a href="index.html#lessons">Lessons</a>
+          <a href="simulator-guide.html">Simulator</a>
+          <a href="projects.html">Projects</a>
+          <a href="research.html" aria-current="page">Research</a>
+          <a href="myths.html">Myth vs Reality</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="index.html#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="p3-main" id="main-content">
+      <section class="p3-hero research-hero" aria-labelledby="research-title">
+        <div class="container p3-hero-grid">
+          <div>
+            <p class="p3-kicker">Quantum research today</p>
+            <h1 id="research-title">
+              What experiments show—and what they do not
+            </h1>
+            <p class="p3-lede">
+              Quantum research is moving quickly, but a measured result, a
+              useful product, and a scalable architecture are different claims.
+              This page follows recent evidence from the experiment to its
+              limits, without turning a laboratory milestone into a promise.
+            </p>
+            <div class="p3-hero-actions">
+              <a class="p3-button" href="#evidence">Read the evidence</a>
+              <a
+                class="p3-button p3-button-secondary"
+                href="phase3-coming-soon.html"
+                >Learn the engineering foundations</a
+              >
+            </div>
+          </div>
+          <aside class="research-snapshot" aria-labelledby="snapshot-title">
+            <p class="research-snapshot-label">Evidence snapshot</p>
+            <h2 id="snapshot-title">Checked 28 December 2026</h2>
+            <dl>
+              <div>
+                <dt>Coverage</dt>
+                <dd>2024–2026 results and standards</dd>
+              </div>
+              <div>
+                <dt>Sources</dt>
+                <dd>Primary papers and official standards</dd>
+              </div>
+              <div>
+                <dt>Rule</dt>
+                <dd>Result, significance, then limitation</dd>
+              </div>
+            </dl>
+            <p>
+              Dates refer to publication or standards release, not a prediction
+              of when a useful fault-tolerant computer will arrive.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="p3-section" aria-labelledby="maturity-title">
+        <div class="container">
+          <div class="p3-section-heading">
+            <p class="p3-kicker">Research maturity map</p>
+            <h2 id="maturity-title">
+              A milestone is one rung, not the finish line
+            </h2>
+            <p>
+              These categories describe evidence, not a guaranteed timeline.
+              Different technologies can sit on different rungs at the same
+              time, and a result can move backwards when a stronger classical
+              baseline or a hidden engineering cost appears.
+            </p>
+          </div>
+          <ol
+            class="research-maturity"
+            aria-label="Three research maturity levels"
+          >
+            <li>
+              <span class="research-maturity-number" aria-hidden="true">1</span>
+              <div>
+                <p class="research-status demonstrated">Demonstrated</p>
+                <h3>A defined effect was measured</h3>
+                <p>
+                  The apparatus, task, metric, uncertainty, and conditions are
+                  stated. Repetition and independent scrutiny still matter.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="research-maturity-number" aria-hidden="true">2</span>
+              <div>
+                <p class="research-status emerging">Emerging</p>
+                <h3>Several building blocks work together</h3>
+                <p>
+                  Scaling, reliability, cost, and integration remain open. A
+                  laboratory prototype is not yet a general service.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="research-maturity-number" aria-hidden="true">3</span>
+              <div>
+                <p class="research-status proposed">Proposed or unproven</p>
+                <h3>The system-level benefit is still a goal</h3>
+                <p>
+                  Useful fault-tolerant applications, a global quantum internet,
+                  and broad practical advantage have not been established.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="p3-section" aria-labelledby="hardware-title">
+        <div class="container">
+          <div class="p3-section-heading">
+            <p class="p3-kicker">Hardware approaches</p>
+            <h2 id="hardware-title">No single qubit count ranks a computer</h2>
+            <p>
+              Platforms trade gate speed, fidelity, connectivity, fabrication,
+              cooling, loss, control, and readout against one another. The
+              relevant question is which complete system can run a defined
+              workload reliably—not which announcement has the largest number.
+            </p>
+          </div>
+          <div class="p3-table-wrap">
+            <table class="p3-table research-hardware-table">
+              <caption>
+                Qualitative hardware comparison; capabilities vary by device and
+                experiment.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Approach</th>
+                  <th scope="col">Useful strengths</th>
+                  <th scope="col">Scaling questions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Superconducting circuits</th>
+                  <td>
+                    Fast gates, lithographic fabrication, mature microwave
+                    control
+                  </td>
+                  <td>
+                    Cryogenic wiring, crosstalk, leakage, connectivity,
+                    coherence
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Trapped ions</th>
+                  <td>
+                    Long-lived states, high-fidelity control, flexible
+                    connectivity
+                  </td>
+                  <td>
+                    Gate and transport speed, laser systems, modular
+                    interconnects
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Neutral atoms</th>
+                  <td>
+                    Large reconfigurable arrays, parallel operations, atom reuse
+                  </td>
+                  <td>
+                    Loss, reloading, readout, laser uniformity, gate fidelity
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Photonics</th>
+                  <td>
+                    Networking fit, room-temperature transmission, foundry
+                    routes
+                  </td>
+                  <td>
+                    Photon loss, source and detector efficiency, fusion overhead
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Semiconductor spins</th>
+                  <td>
+                    Dense devices and compatibility with semiconductor processes
+                  </td>
+                  <td>
+                    Cryogenic control, variability, coupling, readout and yield
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="p3-callout">
+            <strong>Evidence label: active engineering research.</strong>
+            The comparison is qualitative and does not declare a winner. See the
+            <a
+              href="https://www.nqcc.ac.uk/technology-and-research/our-research/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >UK National Quantum Computing Centre hardware overview</a
+            >
+            and its
+            <a
+              href="https://www.nqcc.ac.uk/quantum-computing-testbeds-in-the-uk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >multi-platform testbeds</a
+            >.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="p3-section"
+        id="evidence"
+        aria-labelledby="evidence-title"
+      >
+        <div class="container">
+          <div class="p3-section-heading">
+            <p class="p3-kicker">Recent evidence</p>
+            <h2 id="evidence-title">Seven results, read at the right scale</h2>
+            <p>
+              Each record keeps the demonstrated result separate from an
+              inference about future systems. Numerical details are included
+              only when they help identify what the experiment actually tested.
+            </p>
+          </div>
+
+          <div class="research-records">
+            <article class="p3-card research-record">
+              <div class="research-record-meta">
+                <span class="research-status demonstrated"
+                  >Demonstrated experiment</span
+                >
+                <time datetime="2024-12-09">9 December 2024</time>
+              </div>
+              <h3>Adding qubits improved an error-corrected quantum memory</h3>
+              <dl>
+                <div>
+                  <dt>What was done</dt>
+                  <dd>
+                    Google Quantum AI ran below-threshold surface-code memories
+                    on Willow. A 101-qubit distance-7 memory reached a logical
+                    error of 0.143% ± 0.003% per correction cycle and improved
+                    as code distance increased.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Why it matters</dt>
+                  <dd>
+                    It measured the scaling behavior error correction needs:
+                    under these conditions, a larger code suppressed logical
+                    errors rather than merely adding more failure points.
+                  </dd>
+                </div>
+                <div>
+                  <dt>What it does not prove</dt>
+                  <dd>
+                    It was a protected memory, not a useful fault-tolerant
+                    algorithm or a complete set of reliable logical gates. Rare
+                    correlated errors and orders of magnitude of improvement
+                    remain.
+                  </dd>
+                </div>
+              </dl>
+              <p class="research-source">
+                Primary source:
+                <a
+                  href="https://www.nature.com/articles/s41586-024-08449-y"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Nature, “Quantum error correction below the surface code
+                  threshold”</a
+                >. Author correction published 28 April 2026.
+              </p>
+            </article>
+
+            <article class="p3-card research-record">
+              <div class="research-record-meta">
+                <span class="research-status emerging"
+                  >Emerging integration</span
+                >
+                <time datetime="2025-11-10">10 November 2025</time>
+              </div>
+              <h3>
+                Neutral atoms combined several fault-tolerance ingredients
+              </h3>
+              <dl>
+                <div>
+                  <dt>What was done</dt>
+                  <dd>
+                    Reconfigurable arrays of up to 448 physical atoms combined
+                    error-correction checks, logical operations, universal-gate
+                    synthesis, atom-loss handling, and physical-qubit reuse.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Why it matters</dt>
+                  <dd>
+                    The work tested multiple pieces of a scalable architecture
+                    in one platform instead of optimizing one isolated gate.
+                  </dd>
+                </div>
+                <div>
+                  <dt>What it does not prove</dt>
+                  <dd>
+                    “448 atoms” does not mean 448 logical qubits. The work did
+                    not run a large, useful, indefinitely deep fault-tolerant
+                    algorithm.
+                  </dd>
+                </div>
+              </dl>
+              <p class="research-source">
+                Primary source:
+                <a
+                  href="https://www.nature.com/articles/s41586-025-09848-5"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Nature, “A fault-tolerant neutral-atom architecture for
+                  universal quantum computation”</a
+                >. Nature issue dated 1 January 2026; corrected 19 January 2026.
+              </p>
+            </article>
+
+            <article class="p3-card research-record">
+              <div class="research-record-meta">
+                <span class="research-status demonstrated"
+                  >Benchmark result</span
+                >
+                <time datetime="2025-10-22">22 October 2025</time>
+              </div>
+              <h3>
+                A processor measured a hard, repeatable quantum-chaos observable
+              </h3>
+              <dl>
+                <div>
+                  <dt>What was done</dt>
+                  <dd>
+                    “Quantum Echoes” circuits measured higher-order
+                    out-of-time-order correlators on Willow and compared
+                    selected hard instances with multiple classical simulation
+                    methods.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Why it matters</dt>
+                  <dd>
+                    The output is an expectation value that can be rerun and
+                    compared across processors, making verification more direct
+                    than a one-off random sample.
+                  </dd>
+                </div>
+                <div>
+                  <dt>What it does not prove</dt>
+                  <dd>
+                    It is evidence about a defined quantum-dynamics benchmark,
+                    not broad practical advantage. The paper’s molecular NMR
+                    demonstration was not beyond classical computation, and
+                    classical baselines can improve.
+                  </dd>
+                </div>
+              </dl>
+              <p class="research-source">
+                Primary source:
+                <a
+                  href="https://www.nature.com/articles/s41586-025-09526-6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Nature, “Observation of constructive interference at the edge
+                  of quantum ergodicity”</a
+                >.
+              </p>
+            </article>
+
+            <article class="p3-card research-record">
+              <div class="research-record-meta">
+                <span class="research-status demonstrated"
+                  >Quantum simulation</span
+                >
+                <time datetime="2025-06-04">4 June 2025</time>
+              </div>
+              <h3>
+                A neutral-atom simulator reproduced a simplified string-breaking
+                model
+              </h3>
+              <dl>
+                <div>
+                  <dt>What was done</dt>
+                  <dd>
+                    A programmable Rydberg-atom array implemented a
+                    two-spatial-dimensional lattice-gauge model with dynamical
+                    matter and observed equilibrium and time-dependent string
+                    breaking.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Why it matters</dt>
+                  <dd>
+                    A controlled quantum system can expose difficult many-body
+                    gauge dynamics through measurements of a designed analogue.
+                  </dd>
+                </div>
+                <div>
+                  <dt>What it does not prove</dt>
+                  <dd>
+                    The model is not full quantum chromodynamics, a proton
+                    collision, or evidence of practical advantage over every
+                    classical method.
+                  </dd>
+                </div>
+              </dl>
+              <p class="research-source">
+                Primary source:
+                <a
+                  href="https://www.nature.com/articles/s41586-025-09051-6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Nature, “Observation of string breaking on a (2 + 1)D Rydberg
+                  quantum simulator”</a
+                >.
+              </p>
+            </article>
+
+            <article class="p3-card research-record">
+              <div class="research-record-meta">
+                <span class="research-status demonstrated"
+                  >Quantum sensing</span
+                >
+                <time datetime="2025-10-08">8 October 2025</time>
+              </div>
+              <h3>Entanglement improved one optical-clock measurement</h3>
+              <dl>
+                <div>
+                  <dt>What was done</dt>
+                  <dd>
+                    Quantum-amplified global-phase spectroscopy measured a
+                    2.4(7) dB metrological gain and a 4.0(8) dB improvement in
+                    laser-noise sensitivity beyond the standard quantum limit.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Why it matters</dt>
+                  <dd>
+                    This is a measured precision benefit from quantum
+                    correlations, not a proposal for a future computer.
+                  </dd>
+                </div>
+                <div>
+                  <dt>What it does not prove</dt>
+                  <dd>
+                    It does not show that every sensor benefits or that this
+                    technique is already portable, inexpensive, or broadly
+                    deployed.
+                  </dd>
+                </div>
+              </dl>
+              <p class="research-source">
+                Primary source:
+                <a
+                  href="https://www.nature.com/articles/s41586-025-09578-8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Nature, “Quantum-amplified global-phase spectroscopy on an
+                  optical clock transition”</a
+                >.
+              </p>
+            </article>
+
+            <article class="p3-card research-record">
+              <div class="research-record-meta">
+                <span class="research-status demonstrated"
+                  >Quantum networking</span
+                >
+                <time datetime="2026-05-07">7 May 2026</time>
+              </div>
+              <h3>A metropolitan repeater linked two quantum memories</h3>
+              <dl>
+                <div>
+                  <dt>What was done</dt>
+                  <dd>
+                    Two solid-state memories 14.5 km apart shared heralded
+                    entanglement with 78.6% ± 2.0% Bell-state fidelity; the CHSH
+                    test violated its inequality by 3.7 standard deviations.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Why it matters</dt>
+                  <dd>
+                    The experiment combined memories, multiplexing, fibre-scale
+                    distance, and certified non-local correlations.
+                  </dd>
+                </div>
+                <div>
+                  <dt>What it does not prove</dt>
+                  <dd>
+                    It was not a global, high-throughput quantum internet and
+                    did not make ordinary internet traffic automatically secure.
+                  </dd>
+                </div>
+              </dl>
+              <p class="research-source">
+                Primary source:
+                <a
+                  href="https://www.nature.com/articles/s41566-026-01911-5"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Nature Photonics, “A metropolitan-scale multiplexed quantum
+                  repeater with Bell non-locality”</a
+                >.
+              </p>
+            </article>
+
+            <article class="p3-card research-record">
+              <div class="research-record-meta">
+                <span class="research-status emerging"
+                  >Deployment standard</span
+                >
+                <time datetime="2026-10-27"
+                  >Roadmap finalized 27 October 2026</time
+                >
+              </div>
+              <h3>
+                Post-quantum migration is a classical engineering project now
+              </h3>
+              <dl>
+                <div>
+                  <dt>What was established</dt>
+                  <dd>
+                    NIST finalized ML-KEM, ML-DSA, and SLH-DSA standards on 13
+                    August 2024. Its 2026 transition roadmap describes moving
+                    away from quantum-vulnerable public-key algorithms in
+                    applicable NIST standards.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Why it matters</dt>
+                  <dd>
+                    Cryptographic inventories, protocol changes, testing, and
+                    deployment take years, so migration can proceed on classical
+                    computers before a cryptographically relevant quantum
+                    computer exists.
+                  </dd>
+                </div>
+                <div>
+                  <dt>What it does not prove</dt>
+                  <dd>
+                    RSA is not being broken by quantum computers today. A
+                    standard does not eliminate implementation risk, and
+                    post-quantum cryptography is not quantum key distribution.
+                  </dd>
+                </div>
+              </dl>
+              <p class="research-source">
+                Official sources:
+                <a
+                  href="https://csrc.nist.gov/pubs/fips/203/final"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >NIST FIPS 203</a
+                >,
+                <a
+                  href="https://csrc.nist.gov/pubs/fips/204/final"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >FIPS 204</a
+                >,
+                <a
+                  href="https://csrc.nist.gov/pubs/fips/205/final"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >FIPS 205</a
+                >, and
+                <a
+                  href="https://csrc.nist.gov/pubs/ir/8547/final"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >NIST IR 8547</a
+                >.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="p3-section" aria-labelledby="advantage-title">
+        <div class="container">
+          <div class="p3-section-heading">
+            <p class="p3-kicker">How to read “quantum advantage”</p>
+            <h2 id="advantage-title">Ask what won, against which baseline</h2>
+            <p>
+              “Advantage” is incomplete without a task, accuracy target, cost
+              metric, hardware configuration, and best available classical
+              comparison. A scientific benchmark can be important even when it
+              is not yet useful to an end user.
+            </p>
+          </div>
+          <div class="p3-card-grid p3-card-grid-two">
+            <article class="p3-card">
+              <h3>A benchmark may establish</h3>
+              <ul>
+                <li>
+                  A separation for a precisely defined sampling or estimation
+                  task
+                </li>
+                <li>Performance at a stated accuracy and confidence level</li>
+                <li>
+                  Evidence that tested classical methods could not match the run
+                </li>
+              </ul>
+            </article>
+            <article class="p3-card">
+              <h3>It may leave unanswered</h3>
+              <ul>
+                <li>Whether a customer problem maps to the benchmark</li>
+                <li>
+                  Input, error-correction, verification, energy, and queue costs
+                </li>
+                <li>
+                  Whether a later classical algorithm changes the comparison
+                </li>
+              </ul>
+            </article>
+          </div>
+          <p class="p3-callout p3-callout-warning">
+            <strong>Practical status:</strong> no broad, useful quantum
+            advantage across chemistry, optimization, or machine learning is
+            established. Treat vendor roadmaps as plans and preprints as results
+            awaiting scrutiny—not as measured end-to-end value.
+          </p>
+        </div>
+      </section>
+
+      <section class="p3-section" aria-labelledby="method-title">
+        <div class="container p3-card-grid p3-card-grid-two">
+          <article class="p3-card">
+            <p class="p3-kicker">Editorial method</p>
+            <h2 id="method-title">How this page stays honest</h2>
+            <ul>
+              <li>Prefer primary papers and official standards.</li>
+              <li>Record the publication date and evidence-check date.</li>
+              <li>
+                Separate physical qubits, logical qubits, and useful workloads.
+              </li>
+              <li>State the metric before repeating a performance claim.</li>
+              <li>
+                Update or remove claims when corrections change their meaning.
+              </li>
+            </ul>
+          </article>
+          <article class="p3-card">
+            <p class="p3-kicker">Continue learning</p>
+            <h2>Build the concepts behind the headlines</h2>
+            <p>
+              Start with noise and error correction, then return to a paper and
+              identify its state preparation, controls, measurement, classical
+              baseline, and remaining engineering gap.
+            </p>
+            <div class="p3-hero-actions">
+              <a class="p3-button" href="phase3/module-3-0.html"
+                >Start Phase 3</a
+              >
+              <a
+                class="p3-button p3-button-secondary"
+                href="phase3/module-3-3.html"
+                >Study fault tolerance</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="p3-footer">
+      <div class="container p3-footer-row">
+        <p>
+          QbitsOnly · Evidence checked 28 December 2026 · Sources linked inline
+        </p>
+        <a href="index.html#journey">Return to the learning path →</a>
+      </div>
+    </footer>
+  </body>
+</html>

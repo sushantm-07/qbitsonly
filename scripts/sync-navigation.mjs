@@ -15,6 +15,7 @@ const navigationItems = [
   { key: "lessons", href: "index.html#lessons", label: "Lessons" },
   { key: "simulator", href: "simulator-guide.html", label: "Simulator" },
   { key: "projects", href: "projects.html", label: "Projects" },
+  { key: "research", href: "research.html", label: "Research" },
   { key: "myths", href: "myths.html", label: "Myth vs Reality" },
   { key: "glossary", href: "glossary.html", label: "Glossary" },
   { key: "about", href: "index.html#about", label: "About" },
@@ -35,6 +36,7 @@ function activeKey(route) {
     return "simulator";
   }
   if (route === "projects.html") return "projects";
+  if (route === "research.html") return "research";
   if (route === "myths.html") return "myths";
   if (route === "glossary.html") return "glossary";
   if (route.startsWith("lessons/") || route.startsWith("phase3/")) {

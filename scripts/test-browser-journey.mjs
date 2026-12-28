@@ -318,7 +318,11 @@ async function run() {
       .filter((file) => file.endsWith(".html"))
       .map((file) => path.relative(root, file).split(path.sep).join("/"))
       .sort();
-    assert.equal(htmlRoutes.length, 31, "expected the complete 31-page site");
+    assert.equal(htmlRoutes.length, 32, "expected the complete 32-page site");
+    assert.ok(
+      htmlRoutes.includes("research.html"),
+      "browser journey should include the current-research page",
+    );
 
     await setViewport(390, 844, true);
     for (const route of htmlRoutes) {

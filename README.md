@@ -13,6 +13,7 @@ The site is intentionally a lightweight static project: semantic HTML, CSS, and 
 - Save completion and resume locally without creating an account; progress stores no personal information.
 - Compare quantum models with appropriate classical baselines.
 - Read evidence labels that distinguish established results, engineering limits, and active research.
+- Read dated research records that separate what an experiment demonstrated from what it does not prove.
 - Review common misconceptions on the dedicated myth-versus-reality page.
 
 Browser simulations are labelled educational models. They do not claim to execute on quantum hardware or demonstrate practical quantum advantage.
@@ -23,6 +24,7 @@ Browser simulations are labelled educational models. They do not claim to execut
 - **Phase 1 — Qubits and circuits:** statevectors, phase, single-qubit gates, entanglement, and a guided circuit lab.
 - **Phase 2 — Algorithms:** Deutsch–Jozsa, Grover search, and Shor period finding, including honest complexity assumptions.
 - **Phase 3 — Beyond the ideal circuit:** hardware constraints, noise, error correction, fault tolerance, VQE, QAOA, QML, software engineering, and a capstone.
+- **Research today:** current hardware, error-correction, advantage, simulation, sensing, networking, and post-quantum evidence with explicit limitations.
 
 Start at [qbitsonly.com](https://qbitsonly.com) or open `index.html` from a local server.
 
@@ -65,6 +67,7 @@ qbitsonly/
 ├── index.html                 # Home and complete learning path
 ├── simulator-guide.html       # Six guided circuit experiments
 ├── projects.html              # Four beginner-to-intermediate projects
+├── research.html              # Dated research evidence and maturity guide
 ├── myths.html                 # Myth-versus-reality reference
 ├── quantum-nature.html        # Evidence-aware quantum nature lesson
 ├── phase3-coming-soon.html    # Phase 3 overview (legacy URL retained)

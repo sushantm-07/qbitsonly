@@ -49,6 +49,7 @@
           <a href="../index.html#lessons" aria-current="page">Lessons</a>
           <a href="../simulator-guide.html">Simulator</a>
           <a href="../projects.html">Projects</a>
+          <a href="../research.html">Research</a>
           <a href="../myths.html">Myth vs Reality</a>
           <a href="../glossary.html">Glossary</a>
           <a href="../index.html#about">About</a>
@@ -111,9 +112,9 @@
             <p>
               It does not mean a person merely looks at the qubit. A measurement
               is an interaction designed to correlate a property of the system
-              with a stable record in a detector or classical memory. The
-              apparatus defines the <strong>basis</strong>—the question being
-              asked.
+              with a stable record in a detector or classical memory. For the
+              ideal projective measurements used in this lesson, the apparatus
+              defines the <strong>basis</strong>—the question being asked.
             </p>
             <p>For |ψ⟩ = α|0⟩ + β|1⟩, an ideal Z-basis measurement produces:</p>
             <div
@@ -159,11 +160,14 @@
           <section class="lesson-section" aria-labelledby="update-heading">
             <h2 id="update-heading">Explain: outcome, update and repetition</h2>
             <p>
-              In the ideal projective model, recording outcome 0 updates the
-              qubit to |0⟩; recording 1 updates it to |1⟩. Repeating the same
-              ideal measurement immediately gives the same result. Real
-              measurements can be noisy, incomplete or destructive, and are
-              modeled more generally with quantum operations and POVMs.
+              In the textbook model of a repeatable projective Z-basis
+              measurement, recording outcome 0 updates the qubit to |0⟩ and
+              recording 1 updates it to |1⟩. If nothing changes the qubit before
+              an immediate repetition of that same ideal measurement, the result
+              repeats. This is a statement about that model, not every detector:
+              real measurements can be noisy, weak, incomplete or destructive,
+              and can require generalized measurement models called positive
+              operator-valued measures (POVMs).
             </p>
             <p>
               A single shot does not reveal α and β. Estimating probabilities
@@ -272,6 +276,23 @@
                 >
               </li>
             </ol>
+          </section>
+
+          <section
+            class="lesson-section recap-section"
+            aria-labelledby="recap-heading"
+          >
+            <h2 id="recap-heading">Recap and connection</h2>
+            <p>
+              A measurement is a physical interaction tied to an observable. The
+              Born rule converts amplitudes into outcome probabilities, and
+              repeated fresh preparations estimate those probabilities. The
+              familiar state-update rule here is specifically the ideal,
+              repeatable projective model.
+            </p>
+            <a class="recap-next-link" href="phase1-1.html"
+              >Next idea: map one pure qubit on the Bloch sphere →</a
+            >
           </section>
         </article>
         <nav class="lesson-pagination" aria-label="Lesson navigation">

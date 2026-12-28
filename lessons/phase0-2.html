@@ -49,6 +49,7 @@
           <a href="../index.html#lessons" aria-current="page">Lessons</a>
           <a href="../simulator-guide.html">Simulator</a>
           <a href="../projects.html">Projects</a>
+          <a href="../research.html">Research</a>
           <a href="../myths.html">Myth vs Reality</a>
           <a href="../glossary.html">Glossary</a>
           <a href="../index.html#about">About</a>
@@ -62,12 +63,13 @@
           ><span aria-current="page">Qubit ≠ faster bit</span>
         </nav>
         <header class="lesson-hero">
-          <span class="phase-pill">Phase 0 · Lesson 2</span>
+          <span class="phase-pill">Phase 0 · Optional interlude</span>
           <h1>A qubit is not a faster bit</h1>
           <p>
-            Quantum computers gain their power from carefully controlled
-            transformations and interference—not from a qubit switching faster
-            or exposing every branch at measurement.
+            Pause the main path to test a popular claim. Quantum computers gain
+            their power from carefully controlled transformations and
+            interference—not from a qubit switching faster or exposing every
+            branch at measurement.
           </p>
           <dl class="lesson-meta" aria-label="Lesson details">
             <div>
@@ -103,6 +105,25 @@
           </ol>
         </header>
         <article class="lesson-article">
+          <section
+            class="lesson-section interlude-note"
+            aria-labelledby="interlude-heading"
+          >
+            <h2 id="interlude-heading">Optional claim-checking interlude</h2>
+            <p>
+              This page previews state-space size, algorithms and error
+              correction so you can evaluate the phrase “quantum computers are
+              faster.” Those topics will be taught later; you do not need to
+              master them now. On a first pass, remember only that a useful
+              speedup belongs to a particular algorithm and problem—not to a
+              qubit by itself.
+            </p>
+            <p>
+              The required learning path resumes in the next lesson with
+              measurement, the Born rule and repeated trials.
+            </p>
+          </section>
+
           <section class="lesson-section" aria-labelledby="problem-heading">
             <h2 id="problem-heading">
               Why “tries every answer at once” is incomplete
@@ -304,6 +325,22 @@
                 >
               </li>
             </ol>
+          </section>
+
+          <section
+            class="lesson-section recap-section"
+            aria-labelledby="recap-heading"
+          >
+            <h2 id="recap-heading">Recap and connection</h2>
+            <p>
+              A larger quantum state description does not expose every amplitude
+              at readout or guarantee a speedup. Advantage requires a suitable
+              problem, an algorithm that shapes interference, and an honest
+              accounting of the full computational cost.
+            </p>
+            <a class="recap-next-link" href="phase0-3.html"
+              >Return to the main path: measurement and probability →</a
+            >
           </section>
         </article>
         <nav class="lesson-pagination" aria-label="Lesson navigation">

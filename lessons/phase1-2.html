@@ -9,7 +9,7 @@
     />
     <meta
       property="og:title"
-      content="Phase 1.2: Quantum Gates and Phase | QbitsOnly"
+      content="Phase 1.2: Quantum Gates as Rotations | QbitsOnly"
     />
     <meta
       property="og:description"
@@ -21,7 +21,7 @@
       content="https://qbitsonly.com/lessons/phase1-2.html"
     />
     <link rel="canonical" href="https://qbitsonly.com/lessons/phase1-2.html" />
-    <title>Phase 1.2: Quantum Gates and Phase | QbitsOnly</title>
+    <title>Phase 1.2: Quantum Gates as Rotations | QbitsOnly</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/lesson-labs.css" />
@@ -49,6 +49,7 @@
           <a href="../index.html#lessons" aria-current="page">Lessons</a>
           <a href="../simulator-guide.html">Simulator</a>
           <a href="../projects.html">Projects</a>
+          <a href="../research.html">Research</a>
           <a href="../myths.html">Myth vs Reality</a>
           <a href="../glossary.html">Glossary</a>
           <a href="../index.html#about">About</a>
@@ -59,11 +60,11 @@
       <div class="container">
         <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
           <a href="../index.html">Home</a><span>Phase 1</span
-          ><span aria-current="page">Gates and phase</span>
+          ><span aria-current="page">Quantum gates as rotations</span>
         </nav>
         <header class="lesson-hero">
           <span class="phase-pill">Phase 1 · Lesson 2</span>
-          <h1>Quantum gates steer amplitudes</h1>
+          <h1>Quantum gates as rotations</h1>
           <p>
             Single-qubit gates are reversible linear transformations. Their job
             is not just to change probabilities, but to control relative phase
@@ -326,6 +327,22 @@ print(result.data.meas.get_counts())</code></pre>
                 >
               </li>
             </ol>
+          </section>
+
+          <section
+            class="lesson-section recap-section"
+            aria-labelledby="recap-heading"
+          >
+            <h2 id="recap-heading">Recap and connection</h2>
+            <p>
+              Ideal single-qubit gates are reversible rotations that control
+              amplitudes and relative phase. A phase can stay hidden from a
+              direct Z-basis measurement until another gate recombines the
+              amplitudes and turns interference into different probabilities.
+            </p>
+            <a class="recap-next-link" href="phase1-3.html"
+              >Next idea: two-qubit gates and entanglement →</a
+            >
           </section>
         </article>
         <nav class="lesson-pagination" aria-label="Lesson navigation">
