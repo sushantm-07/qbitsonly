@@ -14,6 +14,17 @@
   ]);
   const PROGRESS_KEY = "qbitsonly-phase3-progress-v1";
   const CAPSTONE_KEY = "qbitsonly-phase3-capstone-v1";
+  const memoryStorage = Object.create(null);
+  const memoryOnlyKeys = new Set();
+  const CAPSTONE_STEP_LABELS = Object.freeze([
+    "Selected, configured and described the preset circuit.",
+    "Recorded the ideal distribution.",
+    "Stated the noise model and rate.",
+    "Compared the noisy distribution with ideal.",
+    "Evaluated the mitigation or detection method.",
+    "Used the exact classical calculation as a baseline.",
+    "Wrote a limitations statement.",
+  ]);
 
   function clamp(value, minimum, maximum) {
     return Math.min(maximum, Math.max(minimum, value));
@@ -193,17 +204,28 @@
 
   function safeStorageRead(key) {
     try {
-      return localStorage.getItem(key);
+      const stored = localStorage.getItem(key);
+      if (stored !== null) {
+        memoryOnlyKeys.delete(key);
+        delete memoryStorage[key];
+        return stored;
+      }
+      if (!memoryOnlyKeys.has(key)) return null;
     } catch (error) {
-      return null;
+      memoryOnlyKeys.add(key);
     }
+    return Object.hasOwn(memoryStorage, key) ? memoryStorage[key] : null;
   }
 
   function safeStorageWrite(key, value) {
     try {
       localStorage.setItem(key, value);
+      memoryOnlyKeys.delete(key);
+      delete memoryStorage[key];
       return true;
     } catch (error) {
+      memoryOnlyKeys.add(key);
+      memoryStorage[key] = value;
       return false;
     }
   }
@@ -1711,8 +1733,8 @@
       };
     }
     if (circuit === "bell") {
-      // Independent symmetric flips leave a Bell sample even after zero or two flips;
-      // one flip creates either odd string. X⊗X merely swaps 00 and 11 for |Φ+> in Z.
+      // Independent symmetric flips of the recorded Z-basis bits leave a Bell
+      // sample even after zero or two flips; one flip creates an odd string.
       const evenStay =
         (1 - errorRate) * (1 - errorRate) + errorRate * errorRate;
       const odd = errorRate * (1 - errorRate);
@@ -1729,7 +1751,8 @@
     if (circuit === "x") {
       const observedOne = (rawCounts.get("1") || 0) / shots;
       const denominator = 1 - 2 * errorRate;
-      // Invert q_observed = p + (1 - 2p) q_ideal for a known symmetric flip rate.
+      // Invert q_observed = p + (1 - 2p) q_ideal for a known symmetric
+      // classical readout-bit flip rate.
       const correctedOne =
         denominator > 0
           ? clamp((observedOne - errorRate) / denominator, 0, 1)
@@ -1759,6 +1782,176 @@
       }),
       retained: retained,
     };
+  }
+
+  function escapeMarkdownHtml(text) {
+    return (typeof text === "string" ? text : "")
+      .slice(0, 800)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function validateCapstoneReportStudy(study) {
+    if (!study || typeof study !== "object") {
+      throw new Error(
+        "Run the capstone comparison before generating a report.",
+      );
+    }
+    if (study.circuit !== "bell" && study.circuit !== "x") {
+      throw new Error("The report contains an unsupported circuit.");
+    }
+
+    const expectedLabels =
+      study.circuit === "bell" ? ["00", "01", "10", "11"] : ["0", "1"];
+    if (
+      !Array.isArray(study.labels) ||
+      study.labels.length !== expectedLabels.length ||
+      study.labels.some(function (label, index) {
+        return label !== expectedLabels[index];
+      })
+    ) {
+      throw new Error("The report outcome labels are invalid.");
+    }
+
+    ["ideal", "rawProbabilities", "mitigatedProbabilities"].forEach(
+      function (field) {
+        const values = study[field];
+        if (
+          !Array.isArray(values) ||
+          values.length !== expectedLabels.length ||
+          values.some(function (value) {
+            return !Number.isFinite(value) || value < 0 || value > 1;
+          })
+        ) {
+          throw new Error("The report contains invalid probability data.");
+        }
+      },
+    );
+    if (
+      !Array.isArray(study.rawCounts) ||
+      study.rawCounts.length !== expectedLabels.length ||
+      study.rawCounts.some(function (count) {
+        return !Number.isInteger(count) || count < 0;
+      })
+    ) {
+      throw new Error("The report contains invalid sampled counts.");
+    }
+
+    const validRunSettings =
+      Number.isFinite(study.errorRate) &&
+      study.errorRate >= 0 &&
+      study.errorRate <= 0.45 &&
+      Number.isInteger(study.shots) &&
+      study.shots >= 100 &&
+      study.shots <= 10000 &&
+      Number.isInteger(study.seed) &&
+      study.seed >= 1 &&
+      study.seed <= 4294967295 &&
+      Number.isInteger(study.retained) &&
+      study.retained >= 0 &&
+      study.retained <= study.shots &&
+      Number.isFinite(study.rawTvd) &&
+      study.rawTvd >= 0 &&
+      study.rawTvd <= 1 &&
+      Number.isFinite(study.mitigatedTvd) &&
+      study.mitigatedTvd >= 0 &&
+      study.mitigatedTvd <= 1;
+    if (!validRunSettings) {
+      throw new Error("The report contains invalid run settings or metrics.");
+    }
+    if (
+      study.rawCounts.reduce(function (total, count) {
+        return total + count;
+      }, 0) !== study.shots
+    ) {
+      throw new Error("The sampled counts do not match the shot total.");
+    }
+  }
+
+  function formatReportDistribution(labels, values, counts) {
+    return labels
+      .map(function (label, index) {
+        const count = counts ? " (" + counts[index] + ")" : "";
+        return label + ": " + (values[index] * 100).toFixed(1) + "%" + count;
+      })
+      .join(", ");
+  }
+
+  function buildCapstoneReport(study, completedSteps, limitations) {
+    validateCapstoneReportStudy(study);
+    const suppliedSteps =
+      Array.isArray(completedSteps) || completedSteps instanceof Set
+        ? Array.from(completedSteps)
+        : [];
+    const completed = new Set(
+      suppliedSteps.filter(function (step) {
+        return typeof step === "string" && /^step-[1-7]$/.test(step);
+      }),
+    );
+    const limitationText = escapeMarkdownHtml(limitations).trim();
+    const isBell = study.circuit === "bell";
+    const circuitLabel = isBell
+      ? "Bell state: H(0), CX(0,1), then Z-basis measurement"
+      : "X state: X(0), then Z-basis measurement";
+    const mitigation = isBell
+      ? "Even-parity postselection; odd outcomes 01 and 10 are discarded."
+      : "Symmetric readout-matrix inversion using the stated flip rate.";
+    const expectation = isBell
+      ? "The ideal model produces 00 and 11 equally; one recorded-bit flip creates an odd outcome."
+      : "The ideal model produces outcome 1; a symmetric readout flip can produce 0.";
+    const checklist = CAPSTONE_STEP_LABELS.map(function (label, index) {
+      const step = "step-" + (index + 1);
+      return "- [" + (completed.has(step) ? "x" : " ") + "] " + label;
+    });
+
+    return [
+      "# QbitsOnly Phase 3 Capstone Report",
+      "",
+      "> Educational browser simulation; this is not a quantum hardware run.",
+      "",
+      "## Question",
+      "How does the stated symmetric readout model change this circuit's output, and what does the selected mitigation recover or discard?",
+      "",
+      "## Method",
+      "- Circuit: " + circuitLabel,
+      "- Shots: " + study.shots,
+      "- Sampling seed: " + study.seed,
+      "- Noise model: independent symmetric readout-bit flips at " +
+        (study.errorRate * 100).toFixed(1) +
+        "%.",
+      "- Mitigation: " + mitigation,
+      "",
+      "## Prediction and exact baseline",
+      "- Model expectation: " + expectation,
+      "- Ideal exact distribution: " +
+        formatReportDistribution(study.labels, study.ideal),
+      "- Exact classical baseline TVD from ideal: 0.000",
+      "",
+      "## Results",
+      "- Noisy sampled distribution (counts): " +
+        formatReportDistribution(
+          study.labels,
+          study.rawProbabilities,
+          study.rawCounts,
+        ),
+      "- Mitigated distribution: " +
+        formatReportDistribution(study.labels, study.mitigatedProbabilities),
+      "- Raw TVD from ideal: " + study.rawTvd.toFixed(3),
+      "- Mitigated TVD from ideal: " + study.mitigatedTvd.toFixed(3),
+      "- Mitigation samples retained: " + study.retained + " / " + study.shots,
+      "",
+      "## Self-assessment (" + completed.size + " of 7 complete)",
+      ...checklist,
+      "",
+      "## Limitations",
+      limitationText ||
+        "_No learner-authored limitations statement was supplied._",
+      "",
+      "## Reproducibility note",
+      "Generated locally from the latest in-page run. Re-run with the same circuit, rate, shots and seed to reproduce the sampled counts.",
+      "",
+    ].join("\n");
   }
 
   function readCapstoneProgress() {
@@ -1799,6 +1992,55 @@
       return;
     }
 
+    const generateReport = query(root, '[data-action="generate-report"]');
+    const copyReport = query(root, '[data-action="copy-report"]');
+    const downloadReport = query(root, '[data-action="download-report"]');
+    const reportPreview = query(root, '[data-role="report-preview"]');
+    const reportStatus = query(root, '[data-role="report-status"]');
+    let latestStudy = null;
+    let reportText = "";
+
+    function clearGeneratedReport(message) {
+      reportText = "";
+      if (reportPreview) {
+        reportPreview.textContent = "";
+        reportPreview.hidden = true;
+      }
+      if (copyReport) {
+        copyReport.disabled = true;
+      }
+      if (downloadReport) {
+        downloadReport.disabled = true;
+      }
+      if (message) {
+        setText(reportStatus, message);
+      }
+    }
+
+    function invalidateGeneratedReport(message) {
+      if (reportText) {
+        clearGeneratedReport(message);
+      }
+    }
+
+    queryAll(
+      root,
+      '[data-field="circuit"], [data-field="noise"], [data-field="shots"], [data-field="seed"]',
+    ).forEach(function (control) {
+      const eventName = control.tagName === "SELECT" ? "change" : "input";
+      control.addEventListener(eventName, function () {
+        if (latestStudy) {
+          latestStudy = null;
+          if (generateReport) {
+            generateReport.disabled = true;
+          }
+          clearGeneratedReport(
+            "Settings changed. Run the comparison again before generating a report.",
+          );
+        }
+      });
+    });
+
     const stored = readCapstoneProgress();
     queryAll(root, "[data-capstone-step]").forEach(function (checkbox) {
       checkbox.checked = stored.has(checkbox.dataset.capstoneStep);
@@ -1821,6 +2063,9 @@
         setText(
           query(root, '[data-role="capstone-count"]'),
           current.size + " of 7 steps complete",
+        );
+        invalidateGeneratedReport(
+          "Checklist changed. Generate the report again to update its draft.",
         );
       });
     });
@@ -1867,6 +2112,11 @@
           shots,
           errorRate,
         );
+        const rawTvd = totalVariation(model.ideal, rawProbabilities);
+        const mitigatedTvd = totalVariation(
+          model.ideal,
+          mitigated.probabilities,
+        );
         const mitigatedCounts = Object.create(null);
         model.labels.forEach(function (label, index) {
           mitigatedCounts[label] =
@@ -1883,13 +2133,11 @@
           { label: "Classical exact baseline TVD", value: "0.000" },
           {
             label: "Raw TVD from ideal",
-            value: totalVariation(model.ideal, rawProbabilities).toFixed(3),
+            value: rawTvd.toFixed(3),
           },
           {
             label: "Mitigated TVD from ideal",
-            value: totalVariation(model.ideal, mitigated.probabilities).toFixed(
-              3,
-            ),
+            value: mitigatedTvd.toFixed(3),
           },
           {
             label: "Mitigation samples retained",
@@ -1927,14 +2175,147 @@
             "p",
             "p3-lab-note",
             circuit === "bell"
-              ? "Parity postselection detects and discards odd-parity outcomes, so it spends samples. For this |Φ+⟩ state measured in Z, a double X flip swaps 00 and 11 and is benign. More generally, an even-parity check can miss changes to an encoded state and is not full correction."
-              : "Readout inversion assumes an exactly known, symmetric and stable bit-flip rate. Real calibration is imperfect and can amplify sampling noise.",
+              ? "Parity postselection detects and discards odd-parity outcomes, so it spends samples. For this |Φ+⟩ Z-basis histogram, flipping both recorded bits swaps 00 and 11 and is benign. More generally, an even-parity check can miss changes to an encoded state and is not full correction."
+              : "Readout inversion assumes an exactly known, symmetric and stable readout-bit flip rate. Real calibration is imperfect and can amplify sampling noise.",
           ),
         );
+        latestStudy = {
+          circuit: circuit,
+          errorRate: errorRate,
+          shots: shots,
+          seed: seed,
+          labels: model.labels.slice(),
+          ideal: model.ideal.slice(),
+          rawCounts: model.labels.map(function (label) {
+            return rawCounts.get(label) || 0;
+          }),
+          rawProbabilities: rawProbabilities.slice(),
+          mitigatedProbabilities: mitigated.probabilities.slice(),
+          rawTvd: rawTvd,
+          mitigatedTvd: mitigatedTvd,
+          retained: mitigated.retained,
+        };
+        if (generateReport) {
+          generateReport.disabled = false;
+        }
+        clearGeneratedReport(
+          "Latest run is ready. Add or review your limitations, then generate the report preview.",
+        );
       } catch (error) {
+        latestStudy = null;
+        if (generateReport) {
+          generateReport.disabled = true;
+        }
+        clearGeneratedReport(
+          "The run did not complete, so no report can be generated yet.",
+        );
         showError(output, error);
       }
     });
+
+    if (generateReport && reportPreview) {
+      generateReport.addEventListener("click", function () {
+        try {
+          const completedSteps = queryAll(root, "[data-capstone-step]")
+            .filter(function (checkbox) {
+              return checkbox.checked;
+            })
+            .map(function (checkbox) {
+              return checkbox.dataset.capstoneStep;
+            });
+          const statement = query(root, '[data-field="limitations"]');
+          reportText = buildCapstoneReport(
+            latestStudy,
+            completedSteps,
+            statement ? statement.value : "",
+          );
+          reportPreview.textContent = reportText;
+          reportPreview.hidden = false;
+          if (copyReport) {
+            copyReport.disabled = false;
+          }
+          if (downloadReport) {
+            downloadReport.disabled = false;
+          }
+          setText(
+            reportStatus,
+            "Report preview generated from the latest run. Review it before sharing.",
+          );
+          reportPreview.focus();
+        } catch (error) {
+          clearGeneratedReport(
+            error instanceof Error
+              ? error.message
+              : "The report could not be generated.",
+          );
+        }
+      });
+    }
+
+    if (copyReport) {
+      copyReport.addEventListener("click", async function () {
+        if (!reportText) {
+          setText(reportStatus, "Generate a report preview before copying it.");
+          return;
+        }
+        if (
+          typeof navigator === "undefined" ||
+          !navigator.clipboard ||
+          typeof navigator.clipboard.writeText !== "function"
+        ) {
+          setText(
+            reportStatus,
+            "Clipboard access is unavailable here. Select the preview text and copy it manually.",
+          );
+          reportPreview.focus();
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(reportText);
+          setText(reportStatus, "Markdown copied to the clipboard.");
+        } catch (error) {
+          setText(
+            reportStatus,
+            "The browser blocked clipboard access. Select the preview text and copy it manually.",
+          );
+          reportPreview.focus();
+        }
+      });
+    }
+
+    if (downloadReport) {
+      downloadReport.addEventListener("click", function () {
+        if (!reportText) {
+          setText(
+            reportStatus,
+            "Generate a report preview before downloading it.",
+          );
+          return;
+        }
+        try {
+          const blob = new Blob([reportText], {
+            type: "text/markdown;charset=utf-8",
+          });
+          const objectUrl = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = objectUrl;
+          link.download = "qbitsonly-phase3-capstone-report.md";
+          link.hidden = true;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(function () {
+            URL.revokeObjectURL(objectUrl);
+          }, 0);
+          setText(reportStatus, "Markdown report downloaded.");
+        } catch (error) {
+          setText(
+            reportStatus,
+            "The browser could not create the download. Copy the preview instead.",
+          );
+        }
+      });
+    }
 
     const limitation = query(root, '[data-field="limitations"]');
     if (limitation) {
@@ -1959,7 +2340,12 @@
         );
       }
 
-      limitation.addEventListener("input", syncLimitationsProgress);
+      limitation.addEventListener("input", function () {
+        syncLimitationsProgress();
+        invalidateGeneratedReport(
+          "Limitations changed. Generate the report again to update its draft.",
+        );
+      });
       // The statement itself is intentionally not persisted, so its derived checkbox
       // must be reconciled with the text currently present after every page load.
       syncLimitationsProgress();
@@ -1981,6 +2367,7 @@
   }
 
   globalThis.QbitsOnlyPhase3 = Object.freeze({
+    buildCapstoneReport: buildCapstoneReport,
     capstoneDistribution: capstoneDistribution,
     classicalPredict: classicalPredict,
     cutValue: cutValue,

@@ -4,16 +4,20 @@
   "description": "Learn quantum computing from scratch - free interactive quantum education platform",
   "main": "index.html",
   "scripts": {
+    "check:external-links": "node scripts/check-external-links.mjs",
     "start": "python3 -m http.server 8000",
     "validate": "node scripts/validate-site.mjs",
     "lint:css": "stylelint 'css/**/*.css'",
     "format": "prettier --write '**/*.{html,css,js,md,mjs,json}'",
     "format:check": "prettier --check '**/*.{html,css,js,md,mjs,json}'",
     "sync:navigation": "node scripts/sync-navigation.mjs",
+    "test:browser": "node scripts/test-browser-journey.mjs",
+    "test:content": "node scripts/test-learning-content.mjs",
     "test:lesson-models": "node scripts/test-lesson-models.mjs",
+    "test:progress": "node scripts/test-learning-progress.mjs",
     "test:models": "node scripts/test-models.mjs",
     "test:ui": "node scripts/test-simulator-loader.mjs",
-    "test": "npm run validate && npm run test:lesson-models && npm run test:models && npm run test:ui && npm run lint:css"
+    "test": "npm run validate && npm run test:content && npm run test:lesson-models && npm run test:progress && npm run test:models && npm run test:ui && npm run lint:css"
   },
   "repository": {
     "type": "git",

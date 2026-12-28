@@ -46,8 +46,8 @@
           <a href="index.html" aria-current="page">Home</a>
           <a href="index.html#journey">Learning Path</a>
           <a href="index.html#lessons">Lessons</a>
-          <a href="quirk.html">Playground</a>
-          <a href="quantum-nature.html">Quantum in Nature</a>
+          <a href="simulator-guide.html">Simulator</a>
+          <a href="projects.html">Projects</a>
           <a href="myths.html">Myth vs Reality</a>
           <a href="glossary.html">Glossary</a>
           <a href="index.html#about">About</a>
@@ -72,15 +72,17 @@
             </p>
             <div class="hero-cta">
               <a class="btn btn-primary btn-large" href="lessons/phase0-0.html"
-                >Start with Phase 0</a
+                >Start from the beginning</a
               >
-              <a class="btn btn-secondary btn-large" href="quirk.html"
-                >Open the Playground</a
+              <a class="btn btn-secondary btn-large" href="simulator-guide.html"
+                >Build your first circuit</a
               >
             </div>
             <p class="hero-note">
-              The simulations are educational models, not evidence of speedup on
-              quantum hardware.
+              Already know the basics?
+              <a href="projects.html">Choose a guided project</a>. Simulations
+              are educational models, not evidence of speedup on quantum
+              hardware.
             </p>
             <div class="hero-stats" aria-label="Course summary">
               <div class="stat">
@@ -126,6 +128,72 @@
         </div>
       </section>
 
+      <section
+        class="section learning-resume-section"
+        aria-labelledby="resume-title"
+        data-learning-dashboard
+      >
+        <div class="container">
+          <div class="learning-dashboard-card">
+            <div>
+              <p class="eyebrow">Your local learning path</p>
+              <h2 id="resume-title">
+                Start here—or continue where you stopped
+              </h2>
+              <p>
+                Complete lessons, simulator experiments and projects at your own
+                pace. Progress stays in this browser and works without an
+                account.
+              </p>
+              <p class="learning-storage-note" data-storage-note>
+                Progress is stored only in this browser. No account or personal
+                information is used.
+              </p>
+              <noscript>
+                <p class="learning-storage-note">
+                  JavaScript is off, so local progress cannot be saved. Every
+                  lesson and experiment remains available.
+                </p>
+              </noscript>
+            </div>
+            <div class="learning-dashboard-progress">
+              <p data-learning-progress-count>
+                0 of 30 learning experiences complete
+              </p>
+              <div
+                class="learning-progress-track"
+                role="progressbar"
+                aria-label="Overall learning progress"
+                aria-valuemin="0"
+                aria-valuemax="30"
+                aria-valuenow="0"
+                data-learning-progress-bar
+              >
+                <div
+                  class="learning-progress-fill"
+                  data-learning-progress-fill
+                ></div>
+              </div>
+              <div class="learning-dashboard-actions">
+                <a
+                  class="btn btn-primary"
+                  href="lessons/phase0-0.html"
+                  data-resume-learning
+                  >Start the first lesson</a
+                >
+                <button
+                  class="privacy-choice-button"
+                  type="button"
+                  data-reset-learning
+                >
+                  Reset learning progress
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="quantum-title">
         <div class="container">
           <div class="section-heading">
@@ -144,10 +212,10 @@
               <p class="feature-icon" aria-hidden="true">01</p>
               <h3>Superposition is coherent</h3>
               <p>
-                A qubit state such as α|0⟩ + β|1⟩ is a coherent combination of
-                basis states. The amplitudes—including their relative
-                phase—determine how later operations interfere. This is not the
-                same as an unknown classical bit.
+                A qubit can carry two phase-linked amplitudes: numbers that
+                determine later measurement probabilities and interference. In
+                the shorthand α|0⟩ + β|1⟩, α and β are those amplitudes. This is
+                not the same as an unknown classical bit.
               </p>
             </article>
             <article class="feature-card">
@@ -281,6 +349,50 @@
               <a href="phase3-coming-soon.html"
                 >Explore the advanced curriculum →</a
               >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="practice-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">From reading to building</p>
+            <h2 class="section-title" id="practice-title">
+              Practice one idea, then complete a project
+            </h2>
+            <p class="section-subtitle">
+              Use a guided circuit tutorial first, move to a focused browser
+              lab, and then combine the ideas in a small independent build.
+            </p>
+          </div>
+          <div class="features-grid">
+            <article class="feature-card">
+              <p class="feature-icon" aria-hidden="true">01</p>
+              <h3>Learn the simulator</h3>
+              <p>
+                Place gates, follow their order, change measurement basis and
+                compare your prediction with the result.
+              </p>
+              <a href="simulator-guide.html">Start the six experiments →</a>
+            </article>
+            <article class="feature-card">
+              <p class="feature-icon" aria-hidden="true">02</p>
+              <h3>Use focused labs</h3>
+              <p>
+                Explore interference, Bell correlations, Grover amplification,
+                noise and more with first-party browser models.
+              </p>
+              <a href="quirk.html">Browse all interactive labs →</a>
+            </article>
+            <article class="feature-card">
+              <p class="feature-icon" aria-hidden="true">03</p>
+              <h3>Build a small project</h3>
+              <p>
+                Choose an interference, Bell-state, Grover or noise-aware build
+                with a checklist and an independent challenge.
+              </p>
+              <a href="projects.html">Choose a guided project →</a>
             </article>
           </div>
         </div>
@@ -557,13 +669,13 @@
             <div>
               <h3>Want to learn by changing a circuit?</h3>
               <p>
-                Open the drag-and-drop lab, try an H gate, add a phase, and
-                inspect the resulting state. The external simulator loads only
-                after you choose to open it.
+                Follow six guided simulator experiments—from your first H gate
+                to entanglement, Grover search and a clearly stated toy noise
+                model.
               </p>
             </div>
-            <a class="btn btn-primary" href="quirk.html"
-              >Launch the Playground</a
+            <a class="btn btn-primary" href="simulator-guide.html"
+              >Open the simulator guide</a
             >
           </div>
         </div>
@@ -653,13 +765,16 @@
             <ul>
               <li><a href="#journey">Learning path</a></li>
               <li><a href="#lessons">All lessons</a></li>
+              <li><a href="projects.html">Guided projects</a></li>
               <li><a href="getting-started.html">Getting started</a></li>
             </ul>
           </div>
           <div class="footer-section">
             <h2>Explore</h2>
             <ul>
-              <li><a href="quirk.html">Playground</a></li>
+              <li><a href="simulator-guide.html">Simulator guide</a></li>
+              <li><a href="quirk.html">All browser labs</a></li>
+              <li><a href="quantum-nature.html">Quantum in nature</a></li>
               <li><a href="myths.html">Myth vs Reality</a></li>
               <li><a href="glossary.html">Glossary</a></li>
             </ul>
@@ -695,6 +810,7 @@
       </div>
     </footer>
 
+    <script src="js/learning-progress.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>

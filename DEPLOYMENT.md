@@ -9,9 +9,17 @@ Deployment is an external change. Review the diff and run the checks below befor
 ```bash
 npm ci
 npm test
+npm run test:browser
+npm run check:external-links
 git diff --check
 python3 -m http.server 8000
 ```
+
+The optional browser journey requires Chrome or Chromium (set
+`QBITSONLY_CHROME_PATH` when it is not in a standard location). The external
+link check distinguishes a hard 404/410 from publishers that deliberately
+block automated clients; review any restricted or inconclusive result before a
+release.
 
 Then inspect `http://localhost:8000` at desktop and mobile widths. At minimum, verify:
 
@@ -19,6 +27,7 @@ Then inspect `http://localhost:8000` at desktop and mobile widths. At minimum, v
 - every lab’s default state, minimum and maximum controls, error feedback, and reset/repeat behavior;
 - the Quirk embed and its fallback link;
 - Phase 3 progress and capstone checklists without entering sensitive information;
+- homepage resume, experiment/project checklists and confirmed progress reset;
 - `404.html`, `privacy.html`, `sitemap.xml`, and `robots.txt`;
 - reduced motion with the operating-system preference enabled.
 

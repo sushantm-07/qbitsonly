@@ -9,6 +9,8 @@ The site is intentionally a lightweight static project: semantic HTML, CSS, and 
 - Follow Phases 0–3 in order, with clear prerequisites and outcomes.
 - Use the **Predict → Experiment → Explain → Challenge** pattern throughout the lessons.
 - Run local educational simulations for interference, phase, gates, Bell correlations, Grover amplification, noise channels, error correction, VQE, QAOA, quantum kernels, and circuit testing.
+- Learn a visual circuit simulator through six guided experiments, then complete one of four small projects.
+- Save completion and resume locally without creating an account; progress stores no personal information.
 - Compare quantum models with appropriate classical baselines.
 - Read evidence labels that distinguish established results, engineering limits, and active research.
 - Review common misconceptions on the dedicated myth-versus-reality page.
@@ -44,15 +46,25 @@ Run the repository checks before submitting a change:
 
 ```bash
 npm test
+npm run test:browser
+npm run check:external-links
 ```
 
-This checks local links and fragments, page metadata, duplicate IDs, form labels, iframe restrictions, unsafe browser sinks, JavaScript syntax, notebook JSON, accidental credentials, the Phase 3 numerical models, and CSS rules.
+`npm test` checks local links and fragments, page metadata, duplicate IDs, form
+labels, iframe restrictions, unsafe browser sinks, JavaScript syntax, notebook
+JSON, accidental credentials, learning-content contracts, progress-state
+filtering, numerical models, and CSS rules. The optional browser journey needs
+Chrome or Chromium and exercises all pages at mobile, tablet, and desktop
+widths. The external-link check performs a network request and reports
+publisher bot restrictions separately from genuinely broken links.
 
 ## Project structure
 
 ```text
 qbitsonly/
 ├── index.html                 # Home and complete learning path
+├── simulator-guide.html       # Six guided circuit experiments
+├── projects.html              # Four beginner-to-intermediate projects
 ├── myths.html                 # Myth-versus-reality reference
 ├── quantum-nature.html        # Evidence-aware quantum nature lesson
 ├── phase3-coming-soon.html    # Phase 3 overview (legacy URL retained)
@@ -63,6 +75,8 @@ qbitsonly/
 ├── notebooks/                 # Executable dependency-free introduction
 ├── scripts/                   # Repository validation
 ├── privacy.html               # Analytics and local-storage disclosure
+├── UPGRADE_AUDIT.md           # Pre-implementation learning-platform audit
+├── BACKEND_READINESS.md       # Conditions that would justify a future API
 └── EDITORIAL_GUIDE.md         # Scientific and simulation standards
 ```
 
@@ -75,7 +89,7 @@ qbitsonly/
 - Use semantic controls, keyboard-visible focus, reduced-motion support, and text alternatives.
 - Construct dynamic output with safe DOM APIs such as `textContent` and `createElement`; do not evaluate learner input.
 
-See [EDITORIAL_GUIDE.md](EDITORIAL_GUIDE.md) and [CONTRIBUTING.md](CONTRIBUTING.md) before adding a lesson or simulation.
+See [EDITORIAL_GUIDE.md](EDITORIAL_GUIDE.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [BACKEND_READINESS.md](BACKEND_READINESS.md) before adding a lesson, simulation, or server-side feature.
 
 ## Deployment
 

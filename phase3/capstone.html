@@ -25,6 +25,7 @@
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/phase3.css" />
+    <script src="../js/learning-progress.js" defer></script>
     <script src="../js/main.js" defer></script>
     <script src="../js/phase3-labs.js" defer></script>
   </head>
@@ -53,8 +54,8 @@
           <a href="../index.html">Home</a>
           <a href="../index.html#journey">Learning Path</a>
           <a href="../index.html#lessons" aria-current="page">Lessons</a>
-          <a href="../quirk.html">Playground</a>
-          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../simulator-guide.html">Simulator</a>
+          <a href="../projects.html">Projects</a>
           <a href="../myths.html">Myth vs Reality</a>
           <a href="../glossary.html">Glossary</a>
           <a href="../index.html#about">About</a>
@@ -155,8 +156,8 @@
               <h2>Integrated capstone experiment</h2>
               <p>
                 <strong>Predict first:</strong> For the Bell circuit, which odd
-                outcomes can a one-bit flip create? What does an X flip on both
-                qubits do specifically to the |Φ+⟩ Z-basis histogram?
+                outcomes can a flip of one recorded bit create? What does
+                flipping both recorded bits do to the |Φ+⟩ Z-basis histogram?
               </p>
               <div class="p3-lab" id="lab-capstone" data-lab="capstone">
                 <div class="p3-lab-header">
@@ -179,7 +180,7 @@
                   </div>
                   <div class="p3-control">
                     <label for="capstone-noise"
-                      >Independent bit/readout flip rate</label
+                      >Independent readout-bit flip rate</label
                     ><input
                       id="capstone-noise"
                       data-field="noise"
@@ -293,7 +294,7 @@
                     id="capstone-limitations"
                     data-field="limitations"
                     maxlength="800"
-                    placeholder="Example: This two-qubit browser model assumes independent symmetric flips and known rates. It omits coherent, correlated, time-dependent and leakage errors…"
+                    placeholder="Example: This browser model assumes independent symmetric readout flips and known rates. It omits state-preparation, coherent, correlated, time-dependent and leakage errors…"
                   ></textarea>
                   <p class="p3-control-hint" data-role="limitations-count">
                     0 / 800 characters
@@ -302,6 +303,57 @@
                     Your text remains in this page only and is not stored. Fixed
                     checklist progress is stored in your browser.
                   </p>
+                </div>
+                <div
+                  class="p3-report-builder"
+                  aria-labelledby="capstone-report-builder-title"
+                >
+                  <h4 id="capstone-report-builder-title">
+                    Generate your Markdown report
+                  </h4>
+                  <p class="p3-control-hint">
+                    The preview combines the latest completed run, current
+                    checklist and current limitations statement. Report text is
+                    kept only in this page until you copy, download or refresh.
+                  </p>
+                  <div class="p3-lab-actions">
+                    <button
+                      class="p3-button"
+                      type="button"
+                      data-action="generate-report"
+                      disabled
+                    >
+                      Generate report preview</button
+                    ><button
+                      class="p3-button p3-button-secondary"
+                      type="button"
+                      data-action="copy-report"
+                      disabled
+                    >
+                      Copy Markdown</button
+                    ><button
+                      class="p3-button p3-button-secondary"
+                      type="button"
+                      data-action="download-report"
+                      disabled
+                    >
+                      Download .md
+                    </button>
+                  </div>
+                  <p
+                    class="p3-control-hint"
+                    data-role="report-status"
+                    aria-live="polite"
+                  >
+                    Run the complete comparison before generating a report.
+                  </p>
+                  <pre
+                    class="p3-report-preview"
+                    data-role="report-preview"
+                    aria-label="Generated Markdown report preview"
+                    tabindex="0"
+                    hidden
+                  ></pre>
                 </div>
                 <noscript class="p3-noscript"
                   >Enable JavaScript to run the integrated experiment. You can
@@ -317,21 +369,22 @@
                 <div>
                   <h3>X-state: symmetric inversion</h3>
                   <p>
-                    The lab assumes a known symmetric bit/readout flip rate p
-                    and inverts the two-outcome assignment model. If p is wrong
-                    or close to one half, the correction can be unstable and
-                    amplify shot noise.
+                    The lab assumes a known symmetric classical readout-bit flip
+                    rate p and inverts the two-outcome assignment model. It does
+                    not model a physical X channel before measurement. If p is
+                    wrong or close to one half, the correction can be unstable
+                    and amplify shot noise.
                   </p>
                 </div>
                 <div>
                   <h3>Bell state: parity postselection</h3>
                   <p>
                     The lab discards 01 and 10. This detects odd-parity errors
-                    but spends samples. For this |Φ+⟩ state measured in Z, X⊗X
-                    only swaps the equally likely 00 and 11 outcomes, so the
-                    displayed distribution is unchanged. More generally,
-                    even-parity checks can miss harmful logical changes, so
-                    postselection is not full correction.
+                    but spends samples. For this |Φ+⟩ state measured in Z,
+                    flipping both recorded bits only swaps the equally likely 00
+                    and 11 outcomes, so the displayed distribution is unchanged.
+                    More generally, even-parity checks can miss harmful logical
+                    changes, so postselection is not full correction.
                   </p>
                 </div>
               </div>
@@ -346,6 +399,11 @@
 
             <section id="report">
               <h2>Suggested one-page report</h2>
+              <p>
+                Use the generator in the integrated experiment to preview, copy
+                or download a Markdown draft, then revise it in your preferred
+                editor before sharing.
+              </p>
               <ol>
                 <li>
                   <strong>Question:</strong> what observable change are you

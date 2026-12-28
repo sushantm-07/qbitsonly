@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Build four small quantum-computing projects with clear prerequisites, circuit plans, expected results, evidence checklists, and honest limitations."
+    />
+    <meta name="theme-color" content="#090d22" />
+    <meta property="og:title" content="Quantum Project Studio | QbitsOnly" />
+    <meta
+      property="og:description"
+      content="Turn interference, Bell states, Grover search, and noise-aware simulation into four reproducible learning projects."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://qbitsonly.com/projects.html" />
+    <link rel="canonical" href="https://qbitsonly.com/projects.html" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/practice.css" />
+    <title>Quantum Project Studio | QbitsOnly</title>
+  </head>
+  <body class="practice-page" data-analytics-id="G-7J31XJJQLF">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <div class="container">
+        <a class="logo" href="index.html" aria-label="QbitsOnly home"
+          ><span class="qubit-icon" aria-hidden="true"></span
+          ><span>QbitsOnly</span></a
+        >
+        <button
+          class="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="index.html#journey">Learning Path</a>
+          <a href="index.html#lessons">Lessons</a>
+          <a href="simulator-guide.html">Simulator</a>
+          <a href="projects.html" aria-current="page">Projects</a>
+          <a href="myths.html">Myth vs Reality</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="index.html#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container">
+          <p class="eyebrow">Project studio</p>
+          <h1 id="page-title">Build evidence, not just circuits</h1>
+          <p>
+            Choose one small question, make a circuit-level prediction, run a
+            controlled comparison, and write a conclusion that includes the
+            model’s limits. Each project can be completed in the browser.
+          </p>
+          <div class="button-row">
+            <a class="btn btn-primary btn-large" href="#project-interference"
+              >Choose your first project</a
+            >
+            <a class="btn btn-secondary btn-large" href="simulator-guide.html"
+              >Review the simulator guide</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <div class="practice-shell">
+        <section class="practice-intro" aria-labelledby="project-method-title">
+          <p class="eyebrow">A lightweight research habit</p>
+          <h2 id="project-method-title">Plan → build → explain</h2>
+          <p>
+            A finished project is more than a screenshot. Save your prediction,
+            circuit or settings, output, and explanation outside this page if
+            you want a durable portfolio artifact. QbitsOnly does not upload or
+            grade your work.
+          </p>
+
+          <div class="practice-basics-grid">
+            <article class="practice-basic-card">
+              <span class="practice-number" aria-hidden="true">1</span>
+              <h3>Plan one comparison</h3>
+              <p>
+                State the question, expected result, independent variable, and
+                what remains fixed before opening the result.
+              </p>
+            </article>
+            <article class="practice-basic-card">
+              <span class="practice-number" aria-hidden="true">2</span>
+              <h3>Build reproducibly</h3>
+              <p>
+                Record the circuit, initial state, basis, shots, seed, and any
+                modeled error rate needed to repeat the run.
+              </p>
+            </article>
+            <article class="practice-basic-card">
+              <span class="practice-number" aria-hidden="true">3</span>
+              <h3>Explain with limits</h3>
+              <p>
+                Connect the result to amplitudes and measurement, then name the
+                assumptions that prevent a broader claim.
+              </p>
+            </article>
+          </div>
+
+          <aside
+            class="practice-notice"
+            aria-label="Project evidence limitation"
+          >
+            <strong>Learning exercise, not a quantum-advantage claim:</strong>
+            these one- to three-qubit projects are efficiently simulated by a
+            classical browser. They demonstrate circuit logic and experimental
+            reasoning. They do not benchmark a quantum processor, prove useful
+            speedup, or establish commercial readiness.
+          </aside>
+        </section>
+
+        <aside
+          class="learning-dashboard"
+          data-learning-dashboard="projects"
+          aria-labelledby="project-dashboard-title"
+        >
+          <div class="learning-dashboard-header">
+            <div>
+              <h2 id="project-dashboard-title">
+                Four portfolio-ready outlines
+              </h2>
+              <p>
+                Complete one deeply before doing all four. Progress is local to
+                this browser when the shared progress feature is available.
+              </p>
+            </div>
+            <span
+              class="learning-dashboard-status"
+              data-learning-scope-count
+              aria-live="polite"
+              >0 of 4 complete</span
+            >
+          </div>
+          <ol class="learning-dashboard-list">
+            <li><a href="#project-interference">Interference Explorer</a></li>
+            <li><a href="#project-bell">Bell-State Generator</a></li>
+            <li><a href="#project-grover">Two-Qubit Grover Search</a></li>
+            <li><a href="#project-noise">Noise-Aware Circuit</a></li>
+          </ol>
+        </aside>
+
+        <div class="practice-items">
+          <article
+            class="practice-item"
+            id="project-interference"
+            data-learning-item="project:interference"
+          >
+            <header class="practice-item-header">
+              <div>
+                <p class="practice-kicker">Project 1 of 4 · Beginner</p>
+                <h2>Interference Explorer</h2>
+                <p class="practice-item-summary">
+                  Map a controllable phase to the final measurement probability
+                  and explain why the phase is invisible until amplitudes are
+                  recombined.
+                </p>
+              </div>
+              <span class="practice-tool-tag">30–45 minutes</span>
+            </header>
+
+            <section class="practice-block">
+              <h3>Prerequisites</h3>
+              <ul>
+                <li>
+                  <a href="lessons/phase1-2.html">Phase 1.2: Quantum Gates</a>
+                </li>
+                <li>
+                  <a href="simulator-guide.html#experiment-interference"
+                    >Simulator experiment: interference</a
+                  >
+                </li>
+                <li>Comfort reading probabilities as numbers from 0 to 1</li>
+              </ul>
+            </section>
+
+            <section class="practice-block">
+              <h3>Objective</h3>
+              <p>
+                Test the prediction P(0) = cos²(φ/2) for an H–phase(φ)–H
+                interferometer at several phase settings.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Circuit diagram</h3>
+              <figure class="practice-circuit">
+                <figcaption>
+                  Prepare, shift relative phase by φ, recombine, then measure.
+                </figcaption>
+                <div class="circuit-scroll">
+                  <div
+                    class="circuit-board"
+                    role="img"
+                    aria-label="One qubit initialized to zero, Hadamard, variable phase gate phi, Hadamard, then Z measurement"
+                  >
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q0 |0⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate phase">P(φ)</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">P(0)</span>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </section>
+
+            <section class="practice-block">
+              <h3>Steps</h3>
+              <ol>
+                <li>
+                  Create a table with phase settings 0°, 90°, 180°, 270°, and
+                  360°.
+                </li>
+                <li>Predict P(0) for every row before running the model.</li>
+                <li>
+                  Open the
+                  <a href="lessons/phase1-2.html#phase-explorer-lab"
+                    >interactive phase explorer</a
+                  >.
+                </li>
+                <li>
+                  Set each phase, record both output probabilities, and compare
+                  them with your table.
+                </li>
+                <li>
+                  Add one intermediate setting of your choice and explain why it
+                  is informative.
+                </li>
+                <li>
+                  Write a three-sentence conclusion: pattern, mechanism,
+                  limitation.
+                </li>
+              </ol>
+            </section>
+
+            <section class="practice-block">
+              <h3>Expected result</h3>
+              <p>
+                P(0) should be 100% at 0° and 360°, 50% at 90° and 270°, and 0%
+                at 180°. P(1) is the complement. Directly before the final H,
+                the Z-basis probabilities remain 50/50 for every phase.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Explanation</h3>
+              <p>
+                The phase gate changes the relative angle between amplitudes
+                without changing their magnitudes. The final H makes the two
+                paths interfere, converting that relative phase into population
+                differences that a Z measurement can reveal.
+              </p>
+            </section>
+
+            <div class="practice-block-pair">
+              <section class="practice-block">
+                <h3>Common mistakes</h3>
+                <ul>
+                  <li>Reporting degrees as if they were probabilities.</li>
+                  <li>Claiming the phase gate alone changes Z populations.</li>
+                  <li>
+                    Using a result chosen after the run as the prediction.
+                  </li>
+                </ul>
+              </section>
+              <section class="practice-block">
+                <h3>Independent challenge</h3>
+                <p>
+                  Ask a partner to choose an unknown phase from your five-point
+                  grid. Infer it from P(0), then identify any phases that the
+                  same probability cannot distinguish and explain why.
+                </p>
+              </section>
+            </div>
+
+            <div class="practice-progress">
+              <h3>Project progress</h3>
+              <fieldset>
+                <legend>Interference Explorer checklist</legend>
+                <div class="practice-checklist">
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="project:interference:plan"
+                    />I wrote the question and prediction table.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="project:interference:build"
+                    />I recorded all circuit results.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="project:interference:explain"
+                    />I wrote a mechanism and limitation.</label
+                  >
+                </div>
+              </fieldset>
+              <div class="practice-progress-actions">
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  data-progress-toggle="project:interference"
+                >
+                  Mark project complete
+                </button>
+                <p
+                  class="practice-progress-status"
+                  data-progress-status-for="project:interference"
+                  aria-live="polite"
+                >
+                  Not completed
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="practice-item"
+            id="project-bell"
+            data-learning-item="project:bell"
+          >
+            <header class="practice-item-header">
+              <div>
+                <p class="practice-kicker">
+                  Project 2 of 4 · Beginner–intermediate
+                </p>
+                <h2>Bell-State Generator</h2>
+                <p class="practice-item-summary">
+                  Generate |Φ+⟩, compare correlations in more than one basis,
+                  and distinguish joint structure from each qubit’s local
+                  randomness.
+                </p>
+              </div>
+              <span class="practice-tool-tag">40–60 minutes</span>
+            </header>
+
+            <section class="practice-block">
+              <h3>Prerequisites</h3>
+              <ul>
+                <li>
+                  <a href="lessons/phase1-3.html">Phase 1.3: Entanglement</a>
+                </li>
+                <li>
+                  <a href="simulator-guide.html#experiment-entanglement"
+                    >Simulator experiment: Bell state</a
+                  >
+                </li>
+                <li>Know the difference between local and joint outcomes</li>
+              </ul>
+            </section>
+
+            <section class="practice-block">
+              <h3>Objective</h3>
+              <p>
+                Show that |Φ+⟩ has matching ideal outcomes when both qubits are
+                measured in Z or both in X, while each local distribution stays
+                50/50.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Circuit diagram</h3>
+              <figure class="practice-circuit">
+                <figcaption>
+                  H on q0 followed by controlled X creates |Φ+⟩; both bases are
+                  chosen only after preparation.
+                </figcaption>
+                <div class="circuit-scroll">
+                  <div
+                    class="circuit-board"
+                    role="img"
+                    aria-label="Two-qubit Bell-state generator with Hadamard on qubit zero, controlled X to qubit one, optional matched basis changes, and measurements"
+                  >
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q0 |0⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot control-to-next">
+                          <span class="circuit-gate control">control</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate phase">basis</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">Alice</span>
+                    </div>
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q1 |0⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot"></li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate phase">X</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate phase">basis</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">Bob</span>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </section>
+
+            <section class="practice-block">
+              <h3>Steps</h3>
+              <ol>
+                <li>
+                  Predict P(same), P(different), and each local 0/1 marginal for
+                  Z/Z.
+                </li>
+                <li>
+                  Open the
+                  <a href="lessons/phase1-3.html#bell-correlation-lab"
+                    >Bell correlation laboratory</a
+                  >
+                  and select Z for Alice and Bob.
+                </li>
+                <li>
+                  Sample 256 pairs and record joint counts plus the ideal
+                  same/different probabilities.
+                </li>
+                <li>Repeat for X/X, then for Z/X.</li>
+                <li>
+                  Compare the three settings without interpreting finite-sample
+                  differences as signaling.
+                </li>
+                <li>
+                  Write why Z/Z data alone cannot distinguish |Φ+⟩ from a
+                  classical 00/11 mixture.
+                </li>
+              </ol>
+            </section>
+
+            <section class="practice-block">
+              <h3>Expected result</h3>
+              <p>
+                Ideal |Φ+⟩ gives matching outcomes with probability 1 for Z/Z
+                and X/X. For the orthogonal Z/X pairing, same and different are
+                each 1/2. Alice’s and Bob’s local results remain individually
+                balanced in every case.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Explanation</h3>
+              <p>
+                The Bell state contains coherent two-qubit amplitudes. Matching
+                results in multiple bases reveal structure that a classical
+                Z-correlated mixture lacks. Neither party can choose their local
+                random bit, so the correlations do not transmit a message.
+              </p>
+            </section>
+
+            <div class="practice-block-pair">
+              <section class="practice-block">
+                <h3>Common mistakes</h3>
+                <ul>
+                  <li>
+                    Calling Z/Z correlation by itself proof of entanglement.
+                  </li>
+                  <li>Reading local randomness as a broken circuit.</li>
+                  <li>Claiming basis choice changes the distant marginal.</li>
+                </ul>
+              </section>
+              <section class="practice-block">
+                <h3>Independent challenge</h3>
+                <p>
+                  Use the
+                  <a href="lessons/phase1-3.html#chsh-lab">CHSH calculator</a>
+                  to choose four angle settings. Report the CHSH value and state
+                  exactly which idealized assumptions the browser model uses.
+                </p>
+              </section>
+            </div>
+
+            <div class="practice-progress">
+              <h3>Project progress</h3>
+              <fieldset>
+                <legend>Bell-State Generator checklist</legend>
+                <div class="practice-checklist">
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="project:bell:plan"
+                    />I planned three basis comparisons.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="project:bell:build"
+                    />I recorded joint and local results.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="project:bell:explain"
+                    />I explained correlation, coherence, and
+                    no-signaling.</label
+                  >
+                </div>
+              </fieldset>
+              <div class="practice-progress-actions">
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  data-progress-toggle="project:bell"
+                >
+                  Mark project complete
+                </button>
+                <p
+                  class="practice-progress-status"
+                  data-progress-status-for="project:bell"
+                  aria-live="polite"
+                >
+                  Not completed
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="practice-item"
+            id="project-grover"
+            data-learning-item="project:grover"
+          >
+            <header class="practice-item-header">
+              <div>
+                <p class="practice-kicker">Project 3 of 4 · Intermediate</p>
+                <h2>Two-Qubit Grover Search</h2>
+                <p class="practice-item-summary">
+                  Build a phase oracle and diffuser for one marked state, then
+                  demonstrate why the complete iteration succeeds where the
+                  oracle alone does not.
+                </p>
+              </div>
+              <span class="practice-tool-tag">45–75 minutes</span>
+            </header>
+
+            <section class="practice-block">
+              <h3>Prerequisites</h3>
+              <ul>
+                <li>
+                  <a href="lessons/phase2-2.html">Phase 2.2: Grover’s Search</a>
+                </li>
+                <li>
+                  <a href="simulator-guide.html#experiment-grover"
+                    >Simulator experiment: two-qubit Grover</a
+                  >
+                </li>
+                <li>
+                  Comfort with controlled Z and computational-basis labels
+                </li>
+              </ul>
+            </section>
+
+            <section class="practice-block">
+              <h3>Objective</h3>
+              <p>
+                Mark |11⟩ among four basis states and compare the probability
+                distribution after preparation, after the oracle, and after the
+                diffuser.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Circuit diagram</h3>
+              <p>
+                Ket labels use top-to-bottom wire order, |q0 q1⟩. In this
+                convention |01⟩ means q0 = 0 and q1 = 1; check the bit-order
+                convention again if you later reproduce the project in an SDK.
+              </p>
+              <figure class="practice-circuit">
+                <figcaption>
+                  Equal preparation → controlled-Z oracle → H/X/CZ/X/H diffuser
+                  → measurement.
+                </figcaption>
+                <div class="circuit-scroll">
+                  <div
+                    class="circuit-board"
+                    role="img"
+                    aria-label="Two-qubit Grover circuit for marked state eleven, with Hadamard preparation, controlled Z oracle, H X controlled-Z X H diffuser, and measurements"
+                  >
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q0 |0⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot control-to-next">
+                          <span class="circuit-gate control">control</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">X</span>
+                        </li>
+                        <li class="circuit-slot control-to-next">
+                          <span class="circuit-gate control">control</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">X</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">1</span>
+                    </div>
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q1 |0⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate phase">Z</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">X</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate phase">Z</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">X</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">1</span>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </section>
+
+            <section class="practice-block">
+              <h3>Steps</h3>
+              <ol>
+                <li>Draw a four-row table for 00, 01, 10, and 11.</li>
+                <li>Predict each probability after H on both wires.</li>
+                <li>
+                  Build the circuit in
+                  <a
+                    href="https://algassert.com/quirk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    referrerpolicy="no-referrer"
+                    >official Quirk<span class="sr-only">
+                      (opens in a new tab)</span
+                    ></a
+                  >.
+                </li>
+                <li>
+                  Stop after the controlled-Z oracle and record that the visible
+                  probabilities are unchanged.
+                </li>
+                <li>
+                  Add the full diffuser and record the final distribution.
+                </li>
+                <li>
+                  Use the
+                  <a href="lessons/phase2-2.html#grover-amplification-lab"
+                    >amplitude-amplification lab</a
+                  >
+                  to compare the rotation pattern for eight states.
+                </li>
+              </ol>
+            </section>
+
+            <section class="practice-block">
+              <h3>Expected result</h3>
+              <p>
+                Preparation gives 1/4 probability for every state. The oracle
+                preserves those probabilities while changing the sign of the
+                |11⟩ amplitude. One ideal diffuser then raises |11⟩ to
+                probability 1 for this four-item case.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Explanation</h3>
+              <p>
+                The oracle encodes the answer in phase. The diffuser converts
+                that phase difference into magnitude by reflecting amplitudes
+                about their average. Grover’s general quadratic query advantage
+                concerns an oracle model and scaling; this tiny demonstration is
+                not a performance benchmark.
+              </p>
+            </section>
+
+            <div class="practice-block-pair">
+              <section class="practice-block">
+                <h3>Common mistakes</h3>
+                <ul>
+                  <li>Measuring between oracle and diffuser.</li>
+                  <li>Leaving one H or X out of the symmetric diffuser.</li>
+                  <li>
+                    Generalizing exact one-iteration success to every search
+                    size.
+                  </li>
+                </ul>
+              </section>
+              <section class="practice-block">
+                <h3>Independent challenge</h3>
+                <p>
+                  Retarget the oracle to |01⟩ without changing the diffuser.
+                  Annotate which X conjugations change a control condition from
+                  “bit is 1” to “bit is 0.”
+                </p>
+              </section>
+            </div>
+
+            <div class="practice-progress">
+              <h3>Project progress</h3>
+              <fieldset>
+                <legend>Two-Qubit Grover Search checklist</legend>
+                <div class="practice-checklist">
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="project:grover:plan"
+                    />I predicted three circuit stages.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="project:grover:build"
+                    />I built and recorded the full circuit.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="project:grover:explain"
+                    />I separated oracle, diffusion, and scaling claims.</label
+                  >
+                </div>
+              </fieldset>
+              <div class="practice-progress-actions">
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  data-progress-toggle="project:grover"
+                >
+                  Mark project complete
+                </button>
+                <p
+                  class="practice-progress-status"
+                  data-progress-status-for="project:grover"
+                  aria-live="polite"
+                >
+                  Not completed
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="practice-item"
+            id="project-noise"
+            data-learning-item="project:noise"
+          >
+            <header class="practice-item-header">
+              <div>
+                <p class="practice-kicker">Project 4 of 4 · Intermediate</p>
+                <h2>Noise-Aware Quantum Circuit</h2>
+                <p class="practice-item-summary">
+                  Compare ideal, noisy, mitigated, and exact classical baselines
+                  for a Bell circuit under a clearly stated toy readout model.
+                </p>
+              </div>
+              <span class="practice-tool-tag">60–90 minutes</span>
+            </header>
+
+            <section class="practice-block">
+              <h3>Prerequisites</h3>
+              <ul>
+                <li>
+                  <a href="phase3/module-3-0.html">Phase 3.0: Real Hardware</a>
+                </li>
+                <li>
+                  <a href="phase3/module-3-1.html"
+                    >Phase 3.1: Noise and Decoherence</a
+                  >
+                </li>
+                <li>
+                  <a href="simulator-guide.html#experiment-noise"
+                    >Simulator experiment: noise diagnostics</a
+                  >
+                </li>
+              </ul>
+            </section>
+
+            <section class="practice-block">
+              <h3>Objective</h3>
+              <p>
+                Evaluate how an independent symmetric readout-bit flip model
+                changes Bell-state counts, then audit whether the supplied
+                mitigation improves the chosen metric under its own assumptions.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Circuit diagram</h3>
+              <figure class="practice-circuit">
+                <figcaption>
+                  Prepare |Φ+⟩, measure in Z, independently flip each recorded
+                  bit with probability p, and compare with the ideal
+                  distribution.
+                </figcaption>
+                <div class="circuit-scroll">
+                  <div
+                    class="circuit-board"
+                    role="img"
+                    aria-label="Two-qubit Bell circuit with Hadamard and controlled X, followed by Z measurements and independent classical readout-bit flips"
+                  >
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q0 |0⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot control-to-next">
+                          <span class="circuit-gate control">control</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate phase">F(p)</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">bit 0</span>
+                    </div>
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q1 |0⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot"></li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate phase">X</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate phase">F(p)</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">bit 1</span>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </section>
+
+            <section class="practice-block">
+              <h3>Steps</h3>
+              <ol>
+                <li>
+                  Write the ideal Bell distribution and predict which odd-parity
+                  outcomes a flip of one recorded bit can create.
+                </li>
+                <li>
+                  Open the
+                  <a href="phase3/capstone.html#lab-capstone"
+                    >Phase 3 capstone laboratory</a
+                  >
+                  and select the Bell preset.
+                </li>
+                <li>
+                  Run with noise rate 0, 2,000 shots, and a recorded seed.
+                </li>
+                <li>
+                  Repeat at two nonzero rates while keeping circuit, shots, and
+                  seed fixed.
+                </li>
+                <li>
+                  Save the ideal, noisy, mitigated, and exact-baseline
+                  summaries.
+                </li>
+                <li>
+                  Change only the seed, then only the shot count, to separate
+                  sampling variation from the modeled shift.
+                </li>
+                <li>
+                  Write a limitations paragraph naming at least three omitted
+                  hardware effects.
+                </li>
+              </ol>
+            </section>
+
+            <section class="practice-block">
+              <h3>Expected result</h3>
+              <p>
+                At zero noise, only 00 and 11 appear ideally, apart from finite
+                sampling between those two. Independent flips of one recorded
+                bit create odd-parity 01 and 10 outcomes. A symmetric
+                model-based correction can move the estimate toward ideal when
+                its assumed rate is accurate, but need not represent real
+                hardware.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Explanation</h3>
+              <p>
+                A controlled comparison distinguishes the exact circuit
+                distribution, random shot variation, and a chosen error model.
+                Mitigation changes an estimate; it does not physically correct
+                the qubits or guarantee unbiased results when the model is
+                wrong. This project models classical assignment errors after an
+                ideal Z measurement, not a physical X channel in the circuit.
+                Those mechanisms can produce the same Z-basis histogram for
+                these presets but are not generally interchangeable. Real
+                devices add coherent, correlated, leakage, calibration,
+                connectivity, and time-dependent effects omitted here.
+              </p>
+            </section>
+
+            <div class="practice-block-pair">
+              <section class="practice-block">
+                <h3>Common mistakes</h3>
+                <ul>
+                  <li>Hiding the assumed noise rate or sampling seed.</li>
+                  <li>
+                    Calling any post-processing improvement error correction.
+                  </li>
+                  <li>
+                    Comparing two runs while changing several controls at once.
+                  </li>
+                </ul>
+              </section>
+              <section class="practice-block">
+                <h3>Independent challenge</h3>
+                <p>
+                  Deliberately correct the data with the wrong assumed flip
+                  rate. Find a case where mitigation makes your chosen distance
+                  from ideal worse, and explain why that failure is informative.
+                </p>
+              </section>
+            </div>
+
+            <div class="practice-progress">
+              <h3>Project progress</h3>
+              <fieldset>
+                <legend>Noise-Aware Quantum Circuit checklist</legend>
+                <div class="practice-checklist">
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="project:noise:plan"
+                    />I fixed a hypothesis, metric, and controls.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="project:noise:build"
+                    />I recorded reproducible comparison runs.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="project:noise:explain"
+                    />I audited mitigation and model limitations.</label
+                  >
+                </div>
+              </fieldset>
+              <div class="practice-progress-actions">
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  data-progress-toggle="project:noise"
+                >
+                  Mark project complete
+                </button>
+                <p
+                  class="practice-progress-status"
+                  data-progress-status-for="project:noise"
+                  aria-live="polite"
+                >
+                  Not completed
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <section
+          class="practice-sources"
+          aria-labelledby="project-sources-title"
+        >
+          <h2 id="project-sources-title">References for deeper project work</h2>
+          <p>
+            Use primary papers and maintained technical documentation when you
+            extend these learning exercises.
+          </p>
+          <ul>
+            <li>
+              <a
+                href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information"
+                target="_blank"
+                rel="noopener noreferrer"
+                >IBM Quantum Learning — single-system states, phases, and
+                measurements<span class="sr-only">
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Bell, “On the Einstein Podolsky Rosen Paradox”<span
+                  class="sr-only"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://doi.org/10.1145/237814.237866"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Grover, “A fast quantum mechanical algorithm for database
+                search”<span class="sr-only"> (opens in a new tab)</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://quantum.cloud.ibm.com/docs/en/guides/local-simulators"
+                target="_blank"
+                rel="noopener noreferrer"
+                >IBM Quantum documentation — Local simulators<span
+                  class="sr-only"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://quantum.cloud.ibm.com/docs/en/guides/noise-modeling"
+                target="_blank"
+                rel="noopener noreferrer"
+                >IBM Quantum documentation — Noise modeling<span
+                  class="sr-only"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+          </ul>
+        </section>
+
+        <section
+          class="practice-next"
+          aria-labelledby="continue-learning-title"
+        >
+          <div>
+            <h2 id="continue-learning-title">Need a smaller starting point?</h2>
+            <p>
+              Complete the six guided circuits first, then return with one
+              result you want to investigate more carefully.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="simulator-guide.html"
+            >Open the simulator guide</a
+          >
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <p>&copy; 2026 QbitsOnly · Small circuits, careful claims</p>
+          <div class="footer-links">
+            <a href="simulator-guide.html">Simulator guide</a
+            ><a href="index.html#lessons">Lessons</a
+            ><a href="privacy.html">Privacy</a
+            ><button
+              class="privacy-choice-button"
+              type="button"
+              data-open-privacy-choices
+            >
+              Privacy choices
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="js/learning-progress.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/lesson-labs.js" defer></script>
+  </body>
+</html>

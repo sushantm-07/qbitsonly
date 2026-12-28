@@ -13,12 +13,8 @@ const navigationItems = [
     label: "Learning Path",
   },
   { key: "lessons", href: "index.html#lessons", label: "Lessons" },
-  { key: "playground", href: "quirk.html", label: "Playground" },
-  {
-    key: "nature",
-    href: "quantum-nature.html",
-    label: "Quantum in Nature",
-  },
+  { key: "simulator", href: "simulator-guide.html", label: "Simulator" },
+  { key: "projects", href: "projects.html", label: "Projects" },
   { key: "myths", href: "myths.html", label: "Myth vs Reality" },
   { key: "glossary", href: "glossary.html", label: "Glossary" },
   { key: "about", href: "index.html#about", label: "About" },
@@ -35,8 +31,10 @@ function walk(directory) {
 function activeKey(route) {
   if (route === "index.html") return "home";
   if (route === "phase3-coming-soon.html") return "learning-path";
-  if (route === "quirk.html") return "playground";
-  if (route === "quantum-nature.html") return "nature";
+  if (route === "quirk.html" || route === "simulator-guide.html") {
+    return "simulator";
+  }
+  if (route === "projects.html") return "projects";
   if (route === "myths.html") return "myths";
   if (route === "glossary.html") return "glossary";
   if (route.startsWith("lessons/") || route.startsWith("phase3/")) {
@@ -85,17 +83,30 @@ for (const file of walk(root).filter((candidate) =>
         anchor.label === expectedAnchors[index].label &&
         anchor.current === expectedAnchors[index].current,
     );
-  if (alreadySynchronized) continue;
+  let updated = source;
+  if (!alreadySynchronized) {
+    const anchors = navigationItems
+      .map((item) => {
+        const currentAttribute =
+          item.key === current ? ' aria-current="page"' : "";
+        return `  <a href="${prefix}${item.href}"${currentAttribute}>${item.label}</a>`;
+      })
+      .join("\n");
+    const replacement = `${match[1]}\n${anchors}\n</nav>`;
+    updated = updated.replace(primaryNavigationPattern, replacement);
+  }
 
-  const anchors = navigationItems
-    .map((item) => {
-      const currentAttribute =
-        item.key === current ? ' aria-current="page"' : "";
-      return `  <a href="${prefix}${item.href}"${currentAttribute}>${item.label}</a>`;
-    })
-    .join("\n");
-  const replacement = `${match[1]}\n${anchors}\n</nav>`;
-  const updated = source.replace(primaryNavigationPattern, replacement);
+  if (!/\bjs\/learning-progress\.js\b/.test(updated)) {
+    const mainScriptPattern =
+      /<script src="([^"\n]*js\/)main\.js"( defer)?><\/script>/;
+    if (!mainScriptPattern.test(updated)) {
+      throw new Error(`${route} does not load the shared main.js script.`);
+    }
+    updated = updated.replace(
+      mainScriptPattern,
+      '<script src="$1learning-progress.js"$2></script>\n    $&',
+    );
+  }
 
   if (updated !== source) {
     writeFileSync(file, updated);
@@ -104,5 +115,5 @@ for (const file of walk(root).filter((candidate) =>
 }
 
 console.log(
-  `Primary navigation synchronized across ${changed} changed page(s).`,
+  `Shared navigation and progress script synchronized across ${changed} changed page(s).`,
 );

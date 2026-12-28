@@ -202,6 +202,44 @@ assert.throws(
   /supported capstone circuit/i,
 );
 
+// The capstone report is deterministic, filters checklist IDs and keeps authored
+// text inert if the downloaded Markdown is later rendered with HTML enabled.
+const capstoneReportStudy = {
+  circuit: "bell",
+  errorRate: 0.1,
+  shots: 1000,
+  seed: 2039,
+  labels: ["00", "01", "10", "11"],
+  ideal: [0.5, 0, 0, 0.5],
+  rawCounts: [425, 75, 75, 425],
+  rawProbabilities: [0.425, 0.075, 0.075, 0.425],
+  mitigatedProbabilities: [0.5, 0, 0, 0.5],
+  rawTvd: 0.15,
+  mitigatedTvd: 0,
+  retained: 850,
+};
+const capstoneReport = models.buildCapstoneReport(
+  capstoneReportStudy,
+  ["step-1", "step-7", "step-99"],
+  "This omits <script>alert('unsafe')</script> correlated noise.",
+);
+assert.match(capstoneReport, /Educational browser simulation/);
+assert.match(capstoneReport, /Sampling seed: 2039/);
+assert.match(capstoneReport, /Raw TVD from ideal: 0\.150/);
+assert.match(capstoneReport, /850 \/ 1000/);
+assert.match(capstoneReport, /Self-assessment \(2 of 7 complete\)/);
+assert.doesNotMatch(capstoneReport, /<script>/);
+assert.match(capstoneReport, /&lt;script&gt;/);
+assert.throws(
+  () =>
+    models.buildCapstoneReport(
+      { ...capstoneReportStudy, rawCounts: [425, 75, 75, 424] },
+      [],
+      "",
+    ),
+  /shot total/i,
+);
+
 console.log(
-  "Model tests passed: noise, QEC, fault tolerance, VQE, QAOA, QML, circuit simulation, and capstone.",
+  "Model tests passed: noise, QEC, fault tolerance, VQE, QAOA, QML, circuit simulation, capstone, and report generation.",
 );

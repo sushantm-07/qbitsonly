@@ -231,8 +231,8 @@ const expectedPrimaryNavigation = [
   "index.html",
   "index.html#journey",
   "index.html#lessons",
-  "quirk.html",
-  "quantum-nature.html",
+  "simulator-guide.html",
+  "projects.html",
   "myths.html",
   "glossary.html",
   "index.html#about",
@@ -253,8 +253,10 @@ function normalizedNavigationHref(file, href) {
 function expectedActiveNavigation(route) {
   if (route === "index.html") return "index.html";
   if (route === "phase3-coming-soon.html") return "index.html#journey";
-  if (route === "quirk.html") return "quirk.html";
-  if (route === "quantum-nature.html") return "quantum-nature.html";
+  if (route === "quirk.html" || route === "simulator-guide.html") {
+    return "simulator-guide.html";
+  }
+  if (route === "projects.html") return "projects.html";
   if (route === "myths.html") return "myths.html";
   if (route === "glossary.html") return "glossary.html";
   if (route.startsWith("lessons/") || route.startsWith("phase3/")) {
@@ -265,6 +267,9 @@ function expectedActiveNavigation(route) {
 
 for (const file of htmlFiles) {
   const source = readFileSync(file, "utf8");
+  if (!/\bjs\/learning-progress\.js\b/.test(source)) {
+    report(file, "missing shared learning progress script");
+  }
   const navigationMatches = [
     ...source.matchAll(
       /<nav\b(?=[^>]*\baria-label=["']Primary(?: navigation)?["'])[^>]*>([\s\S]*?)<\/nav>/gi,

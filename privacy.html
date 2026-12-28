@@ -41,8 +41,8 @@
           <a href="index.html">Home</a>
           <a href="index.html#journey">Learning Path</a>
           <a href="index.html#lessons">Lessons</a>
-          <a href="quirk.html">Playground</a>
-          <a href="quantum-nature.html">Quantum in Nature</a>
+          <a href="simulator-guide.html">Simulator</a>
+          <a href="projects.html">Projects</a>
           <a href="myths.html">Myth vs Reality</a>
           <a href="glossary.html">Glossary</a>
           <a href="index.html#about">About</a>
@@ -64,7 +64,7 @@
       </section>
 
       <article class="policy-content">
-        <p><strong>Last updated:</strong> 27 December 2026</p>
+        <p><strong>Last updated:</strong> 28 December 2026</p>
 
         <h2>What QbitsOnly collects directly</h2>
         <p>
@@ -163,12 +163,16 @@
         <h2>Cookies and local storage</h2>
         <p>
           QbitsOnly stores the analytics choice under
-          <code>qbitsonly-analytics-choice</code>. Phase 3 can also store
-          completed-module identifiers under
+          <code>qbitsonly-analytics-choice</code>. The learning path can store
+          allowlisted lesson, experiment and project completion identifiers,
+          checklist identifiers, and the last learning item under
+          <code>qbitsonly-learning-progress-v1</code>. Phase 3 also stores
+          allowlisted completed-module identifiers under
           <code>qbitsonly-phase3-progress-v1</code> and fixed capstone checklist
           identifiers under <code>qbitsonly-phase3-capstone-v1</code>. These
-          values contain progress labels only; the capstone limitations text
-          remains in the page and is not stored by QbitsOnly.
+          values contain progress labels only. Quiz answers, account details and
+          personal information are not stored. Capstone report text remains in
+          the page unless you choose to copy or download it to your own device.
         </p>
         <p>
           If you enable analytics, Google Analytics may use browser storage or
@@ -184,8 +188,13 @@
             allow or decline future analytics loading.
           </li>
           <li>
+            Use <strong>Reset learning progress</strong> on the homepage or a
+            lesson to remove lesson, experiment, project, Phase 3 and capstone
+            progress. This does not change your separate analytics choice.
+          </li>
+          <li>
             Clear storage for <code>qbitsonly.com</code> in your browser to
-            remove the saved choice and Phase 3 progress.
+            remove both the saved analytics choice and all learning progress.
           </li>
           <li>
             Use browser tracking protection, content blocking, or private
@@ -231,6 +240,7 @@
         </div>
       </div>
     </footer>
+    <script src="js/learning-progress.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>

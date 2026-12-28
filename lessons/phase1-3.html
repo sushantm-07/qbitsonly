@@ -25,6 +25,7 @@
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/lesson-labs.css" />
+    <script src="../js/learning-progress.js" defer></script>
     <script src="../js/main.js" defer></script>
     <script src="../js/lesson-labs.js" defer></script>
   </head>
@@ -46,8 +47,8 @@
           <a href="../index.html">Home</a>
           <a href="../index.html#journey">Learning Path</a>
           <a href="../index.html#lessons" aria-current="page">Lessons</a>
-          <a href="../quirk.html">Playground</a>
-          <a href="../quantum-nature.html">Quantum in Nature</a>
+          <a href="../simulator-guide.html">Simulator</a>
+          <a href="../projects.html">Projects</a>
           <a href="../myths.html">Myth vs Reality</a>
           <a href="../glossary.html">Glossary</a>
           <a href="../index.html#about">About</a>
@@ -102,6 +103,40 @@
         <article class="lesson-article">
           <section class="lesson-section" aria-labelledby="create-heading">
             <h2 id="create-heading">Create the Bell state |Φ⁺⟩</h2>
+            <p>
+              <strong>CX (controlled-X), also called CNOT,</strong> has a
+              control qubit and a target qubit. On each computational-basis
+              component, it coherently applies X to the target when the control
+              is |1⟩; when the control is |0⟩, the target is unchanged.
+            </p>
+            <div class="compare-grid">
+              <div class="compare-card">
+                <h3>1 · CX alone</h3>
+                <p>
+                  With q0 as control and q1 as target, CX leaves |00⟩ unchanged:
+                  CX|00⟩ = |00⟩.
+                </p>
+              </div>
+              <div class="compare-card">
+                <h3>2 · Put the control in superposition</h3>
+                <p>
+                  H on q0 gives (|00⟩ + |10⟩)/√2 = |+⟩⊗|0⟩. This intermediate
+                  state is still separable.
+                </p>
+              </div>
+              <div class="compare-card">
+                <h3>3 · Apply CX</h3>
+                <p>
+                  CX flips q1 only along the |10⟩ branch, producing (|00⟩ +
+                  |11⟩)/√2, which is entangled.
+                </p>
+              </div>
+            </div>
+            <div class="callout">
+              <strong>CNOT does not always entangle.</strong> It leaves |00⟩
+              unchanged, for example. Entanglement here comes from applying it
+              after H has created a coherent control superposition.
+            </div>
             <div
               class="circuit-line"
               aria-label="Two-qubit circuit: Hadamard on qubit zero followed by controlled X from qubit zero to qubit one"
@@ -457,8 +492,10 @@ print(result.data.meas.get_counts())  # only 00 and 11 ideally</code></pre>
         </article>
         <nav class="lesson-pagination" aria-label="Lesson navigation">
           <a href="phase1-2.html">← Gates and phase</a
-          ><a class="roadmap-link" href="../index.html#lessons"
-            >Course roadmap</a
+          ><a
+            class="roadmap-link"
+            href="../simulator-guide.html#experiment-entanglement"
+            >Try: entanglement</a
           ><a class="next-link" href="phase1-lab.html"
             >Next: Measurement lab →</a
           >

@@ -1,0 +1,1811 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Build six guided quantum circuits, predict their outcomes, test them in a browser simulator, and explain what the model does and does not establish."
+    />
+    <meta name="theme-color" content="#090d22" />
+    <meta
+      property="og:title"
+      content="Your First Quantum Circuit — Learn by Experimenting"
+    />
+    <meta
+      property="og:description"
+      content="A six-experiment beginner guide to qubits, interference, entanglement, measurement bases, Grover search, and noise."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://qbitsonly.com/simulator-guide.html"
+    />
+    <link rel="canonical" href="https://qbitsonly.com/simulator-guide.html" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/practice.css" />
+    <title>Your First Quantum Circuit — Learn by Experimenting</title>
+  </head>
+  <body class="practice-page" data-analytics-id="G-7J31XJJQLF">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <div class="container">
+        <a class="logo" href="index.html" aria-label="QbitsOnly home"
+          ><span class="qubit-icon" aria-hidden="true"></span
+          ><span>QbitsOnly</span></a
+        >
+        <button
+          class="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="index.html#journey">Learning Path</a>
+          <a href="index.html#lessons">Lessons</a>
+          <a href="simulator-guide.html" aria-current="page">Simulator</a>
+          <a href="projects.html">Projects</a>
+          <a href="myths.html">Myth vs Reality</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="index.html#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container">
+          <p class="eyebrow">Guided simulator course</p>
+          <h1 id="page-title">
+            Your First Quantum Circuit — Learn by Experimenting
+          </h1>
+          <p>
+            Make a prediction, build the circuit, inspect the result, and then
+            explain it. Six small experiments take you from one qubit to noise
+            without pretending that a browser model is quantum hardware.
+          </p>
+          <div class="button-row">
+            <a class="btn btn-primary btn-large" href="#experiment-first-qubit"
+              >Start experiment 1</a
+            >
+            <a
+              class="btn btn-secondary btn-large"
+              href="https://algassert.com/quirk"
+              target="_blank"
+              rel="noopener noreferrer"
+              referrerpolicy="no-referrer"
+              >Open official Quirk<span class="sr-only">
+                (opens in a new tab)</span
+              ></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <div class="practice-shell">
+        <section class="practice-intro" aria-labelledby="quirk-basics-title">
+          <p class="eyebrow">Before the first run</p>
+          <h2 id="quirk-basics-title">Read a Quirk circuit in six moves</h2>
+          <p>
+            Quirk is a drag-and-drop simulator for small ideal circuits. Open it
+            in a separate tab so this guide remains beside you. Its displays
+            update as you edit; that is a mathematical simulation, not a job on
+            a remote quantum processor.
+          </p>
+
+          <div class="practice-basics-grid">
+            <article class="practice-basic-card">
+              <span class="practice-number" aria-hidden="true">1</span>
+              <h3>Add, remove, and follow wires</h3>
+              <p>
+                Each horizontal wire represents one qubit. The label at its left
+                is the initial state, usually |0⟩. To add a qubit, place a gate
+                on an unused lower row. Remove every gate from that row when you
+                no longer need the wire; an empty row is inactive.
+              </p>
+            </article>
+            <article class="practice-basic-card">
+              <span class="practice-number" aria-hidden="true">2</span>
+              <h3>Place and remove gates</h3>
+              <p>
+                Drag a gate from the toolbox onto a wire. To remove it, drag it
+                outside the circuit area; Undo is a safe alternative.
+              </p>
+            </article>
+            <article class="practice-basic-card">
+              <span class="practice-number" aria-hidden="true">3</span>
+              <h3>Read left to right</h3>
+              <p>
+                Earlier columns act first. Gates in the same column act as one
+                layer, and controls connect operations across wires.
+              </p>
+            </article>
+            <article class="practice-basic-card">
+              <span class="practice-number" aria-hidden="true">4</span>
+              <h3>Separate probability from outcome</h3>
+              <p>
+                The state display computes ideal probabilities. Quirk uses a
+                deferred-measurement simulation; its live display is not a
+                stream of fresh hardware shots. A physical measurement produces
+                one classical outcome sampled from the distribution.
+              </p>
+            </article>
+            <article class="practice-basic-card">
+              <span class="practice-number" aria-hidden="true">5</span>
+              <h3>Change the initial state</h3>
+              <p>
+                Click the state indicator at the left of a wire to cycle among
+                |0⟩, |1⟩, |+⟩, |−⟩, |i⟩, and |−i⟩.
+              </p>
+            </article>
+            <article class="practice-basic-card">
+              <span class="practice-number" aria-hidden="true">6</span>
+              <h3>Predict before observing</h3>
+              <p>
+                Write down the likely outcomes first. Then compare the model
+                with your prediction and explain any mismatch.
+              </p>
+            </article>
+          </div>
+
+          <aside class="practice-notice" aria-label="Simulator limitations">
+            <strong>Model and privacy boundary:</strong> Quirk is a classical,
+            idealized simulator and is described by its maintainers as a
+            learning toy. It does not establish hardware performance or
+            practical quantum advantage. Opening it contacts
+            <code>algassert.com</code>, which can receive network information
+            such as your IP address. QbitsOnly sends no referrer on the links
+            below. You can read every explanation without opening it. See the
+            <a href="privacy.html">privacy notice</a>.
+          </aside>
+        </section>
+
+        <aside
+          class="learning-dashboard"
+          data-learning-dashboard="experiments"
+          aria-labelledby="experiment-dashboard-title"
+        >
+          <div class="learning-dashboard-header">
+            <div>
+              <h2 id="experiment-dashboard-title">Your six experiments</h2>
+              <p>
+                Work in order on a first visit, or jump to the concept you want
+                to test. Progress is stored only in this browser when the shared
+                progress feature is available.
+              </p>
+            </div>
+            <span
+              class="learning-dashboard-status"
+              data-learning-scope-count
+              aria-live="polite"
+              >0 of 6 complete</span
+            >
+          </div>
+          <ol class="learning-dashboard-list">
+            <li><a href="#experiment-first-qubit">1 · First qubit</a></li>
+            <li><a href="#experiment-interference">2 · Interference</a></li>
+            <li><a href="#experiment-entanglement">3 · Entanglement</a></li>
+            <li><a href="#experiment-basis">4 · Measurement basis</a></li>
+            <li><a href="#experiment-grover">5 · Two-qubit Grover</a></li>
+            <li><a href="#experiment-noise">6 · Noise</a></li>
+          </ol>
+        </aside>
+
+        <div class="practice-items">
+          <article
+            class="practice-item"
+            id="experiment-first-qubit"
+            data-learning-item="experiment:first-qubit"
+          >
+            <header class="practice-item-header">
+              <div>
+                <p class="practice-kicker">Experiment 1 of 6</p>
+                <h2>Prepare and measure your first qubit</h2>
+                <p class="practice-item-summary">
+                  Turn the definite state |0⟩ into an equal superposition and
+                  distinguish an ideal probability distribution from a single
+                  measured bit.
+                </p>
+              </div>
+              <span class="practice-tool-tag">Quirk · about 8 minutes</span>
+            </header>
+
+            <dl class="practice-meta">
+              <div>
+                <dt>Qubits</dt>
+                <dd>1</dd>
+              </div>
+              <div>
+                <dt>New gate</dt>
+                <dd>Hadamard H</dd>
+              </div>
+              <div>
+                <dt>Ideal result</dt>
+                <dd>50% 0 · 50% 1</dd>
+              </div>
+            </dl>
+
+            <section class="practice-block">
+              <h3>Objective</h3>
+              <p>
+                Prepare |+⟩ = (|0⟩ + |1⟩)/√2 from |0⟩ and predict its Z-basis
+                measurement statistics.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Initial circuit</h3>
+              <figure class="practice-circuit">
+                <figcaption>
+                  One |0⟩ qubit passes through H, then a Z-basis measurement.
+                </figcaption>
+                <div class="circuit-scroll">
+                  <div
+                    class="circuit-board"
+                    role="img"
+                    aria-label="Circuit with one qubit initialized to zero, followed by a Hadamard gate and a Z-basis measurement"
+                  >
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q0 |0⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">0 or 1</span>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </section>
+
+            <section
+              class="practice-quiz"
+              data-quiz
+              data-answer="balanced"
+              data-correct="H maps |0⟩ to |+⟩, whose Z-basis probabilities are exactly one half for each outcome."
+              data-incorrect="The qubit begins in |0⟩, but H changes its state before measurement. One run returns one bit; repeated runs approach a 50/50 distribution."
+            >
+              <h3>Prediction question</h3>
+              <p id="first-qubit-question">
+                What ideal distribution should appear after H?
+              </p>
+              <div
+                class="quiz-options"
+                role="radiogroup"
+                aria-labelledby="first-qubit-question"
+              >
+                <label
+                  ><input
+                    type="radio"
+                    name="first-qubit-prediction"
+                    value="zero"
+                  />Always 0</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="first-qubit-prediction"
+                    value="balanced"
+                  />50% 0 and 50% 1</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="first-qubit-prediction"
+                    value="both"
+                  />Each measurement literally returns both 0 and 1</label
+                >
+              </div>
+              <button
+                class="btn btn-secondary"
+                type="button"
+                data-action="check"
+              >
+                Check prediction
+              </button>
+              <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Step-by-step simulator instructions</h3>
+              <ol>
+                <li>
+                  <a
+                    href="https://algassert.com/quirk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    referrerpolicy="no-referrer"
+                    >Open official Quirk<span class="sr-only">
+                      (opens in a new tab)</span
+                    ></a
+                  >
+                  and leave the first wire in |0⟩.
+                </li>
+                <li>Drag an H gate onto the first wire.</li>
+                <li>
+                  Read the probability display on the right: both basis states
+                  should have equal weight.
+                </li>
+                <li>
+                  Add a measurement gate after H. Keep probability and one
+                  sampled outcome conceptually separate.
+                </li>
+              </ol>
+            </section>
+
+            <section class="practice-block">
+              <h3>Expected output</h3>
+              <p>
+                The ideal state display assigns probability 0.5 to |0⟩ and 0.5
+                to |1⟩. A single Z-basis measurement produces either 0 or 1;
+                many independent shots approach the 50/50 distribution but are
+                not required to split exactly evenly.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Physics explanation</h3>
+              <p>
+                H rotates |0⟩ to |+⟩. The two amplitudes have equal magnitude,
+                so the Born rule gives equal Z-basis probabilities. The state is
+                not “half a classical zero and half a classical one”: its
+                relative phase can later affect interference.
+              </p>
+            </section>
+
+            <div class="practice-block-pair">
+              <section class="practice-block">
+                <h3>Modification exercise</h3>
+                <p>
+                  Replace H with X. Predict the result, then verify that X maps
+                  |0⟩ to |1⟩ and gives outcome 1 with ideal probability 1.
+                </p>
+              </section>
+              <section class="practice-block">
+                <h3>Challenge question</h3>
+                <p>
+                  Which two identical gates can you apply so that the final
+                  state returns to |0⟩? Explain the answer as an operation,
+                  rather than by saying that two random results cancel.
+                </p>
+              </section>
+            </div>
+
+            <section class="practice-block">
+              <h3>Common mistakes</h3>
+              <ul>
+                <li>Calling the 50/50 distribution a single measurement.</li>
+                <li>Assuming H is a classical random-bit gate.</li>
+                <li>
+                  Changing a gate after looking at the result and calling the
+                  prediction correct.
+                </li>
+              </ul>
+            </section>
+
+            <div class="practice-progress">
+              <h3>Record your progress</h3>
+              <fieldset>
+                <legend>First-qubit experiment checklist</legend>
+                <div class="practice-checklist">
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:first-qubit:predict"
+                    />I recorded a prediction.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:first-qubit:run"
+                    />I built and ran the circuit.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:first-qubit:explain"
+                    />I can explain the result.</label
+                  >
+                </div>
+              </fieldset>
+              <div class="practice-progress-actions">
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  data-progress-toggle="experiment:first-qubit"
+                >
+                  Mark experiment complete
+                </button>
+                <p
+                  class="practice-progress-status"
+                  data-progress-status-for="experiment:first-qubit"
+                  aria-live="polite"
+                >
+                  Not completed
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="practice-item"
+            id="experiment-interference"
+            data-learning-item="experiment:interference"
+          >
+            <header class="practice-item-header">
+              <div>
+                <p class="practice-kicker">Experiment 2 of 6</p>
+                <h2>Make interference visible</h2>
+                <p class="practice-item-summary">
+                  Recombine amplitude paths with a second H, then insert a phase
+                  flip and watch constructive interference become destructive.
+                </p>
+              </div>
+              <span class="practice-tool-tag">Quirk · about 10 minutes</span>
+            </header>
+
+            <dl class="practice-meta">
+              <div>
+                <dt>Qubits</dt>
+                <dd>1</dd>
+              </div>
+              <div>
+                <dt>Gates</dt>
+                <dd>H · Z · H</dd>
+              </div>
+              <div>
+                <dt>Compare</dt>
+                <dd>H–H with H–Z–H</dd>
+              </div>
+            </dl>
+
+            <section class="practice-block">
+              <h3>Objective</h3>
+              <p>
+                Use a second H to reveal relative phase, first for H–H and then
+                for H–Z–H.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Initial circuit</h3>
+              <figure class="practice-circuit">
+                <figcaption>
+                  Two Hadamard gates recombine the one-qubit amplitudes before
+                  measurement.
+                </figcaption>
+                <div class="circuit-scroll">
+                  <div
+                    class="circuit-board"
+                    role="img"
+                    aria-label="Circuit with one qubit initialized to zero, two consecutive Hadamard gates, and a Z-basis measurement"
+                  >
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q0 |0⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">0</span>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </section>
+
+            <section
+              class="practice-quiz"
+              data-quiz
+              data-answer="zero"
+              data-correct="H applied twice is the identity, so the amplitudes recombine to |0⟩."
+              data-incorrect="The first H creates a coherent superposition, not a completed measurement. The second H reverses the first when no intervening phase change occurs."
+            >
+              <h3>Prediction question</h3>
+              <p id="interference-question">
+                What is the ideal output of H–H on an initial |0⟩ state?
+              </p>
+              <div
+                class="quiz-options"
+                role="radiogroup"
+                aria-labelledby="interference-question"
+              >
+                <label
+                  ><input
+                    type="radio"
+                    name="interference-prediction"
+                    value="zero"
+                  />Always 0</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="interference-prediction"
+                    value="balanced"
+                  />50% 0 and 50% 1</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="interference-prediction"
+                    value="one"
+                  />Always 1</label
+                >
+              </div>
+              <button
+                class="btn btn-secondary"
+                type="button"
+                data-action="check"
+              >
+                Check prediction
+              </button>
+              <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Step-by-step simulator instructions</h3>
+              <ol>
+                <li>
+                  Start from |0⟩ and place two H gates in successive columns.
+                </li>
+                <li>
+                  Confirm that the right-side display returns to 100% |0⟩.
+                </li>
+                <li>Insert a Z gate between the two H gates.</li>
+                <li>Observe that H–Z–H now gives 100% |1⟩ ideally.</li>
+                <li>Remove Z and check that the first result returns.</li>
+              </ol>
+            </section>
+
+            <section class="practice-block">
+              <h3>Expected output</h3>
+              <p>
+                H–H returns |0⟩. H–Z–H returns |1⟩. The Z gate does not change
+                the immediate Z probabilities after the first H, but it changes
+                a relative sign that the final H converts into a different
+                measurement outcome.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Physics explanation</h3>
+              <p>
+                The first H creates two coherent amplitude paths. With no phase
+                flip, the |1⟩ contributions cancel after the second H. Z changes
+                the sign of the |1⟩ amplitude, reversing which output cancels.
+                This is interference of amplitudes, not interference between two
+                already measured classical bits.
+              </p>
+            </section>
+
+            <div class="practice-block-pair">
+              <section class="practice-block">
+                <h3>Modification exercise</h3>
+                <p>
+                  Replace Z with a quarter-turn phase gate such as S. Predict a
+                  result between the two extremes, then inspect the ideal
+                  probabilities.
+                </p>
+              </section>
+              <section class="practice-block">
+                <h3>Challenge question</h3>
+                <p>
+                  Why would inserting a measurement between the two H gates
+                  destroy the deterministic H–H result even if you ignore the
+                  intermediate bit?
+                </p>
+              </section>
+            </div>
+
+            <section class="practice-block">
+              <h3>Common mistakes</h3>
+              <ul>
+                <li>Reading the circuit from right to left.</li>
+                <li>
+                  Treating phase as irrelevant because Z probabilities initially
+                  stay 50/50.
+                </li>
+                <li>
+                  Assuming the first H has already produced a hidden classical
+                  bit.
+                </li>
+              </ul>
+            </section>
+
+            <div class="practice-progress">
+              <h3>Record your progress</h3>
+              <fieldset>
+                <legend>Interference experiment checklist</legend>
+                <div class="practice-checklist">
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:interference:predict"
+                    />I recorded a prediction.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:interference:run"
+                    />I compared both circuits.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:interference:explain"
+                    />I can explain the phase effect.</label
+                  >
+                </div>
+              </fieldset>
+              <div class="practice-progress-actions">
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  data-progress-toggle="experiment:interference"
+                >
+                  Mark experiment complete
+                </button>
+                <p
+                  class="practice-progress-status"
+                  data-progress-status-for="experiment:interference"
+                  aria-live="polite"
+                >
+                  Not completed
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="practice-item"
+            id="experiment-entanglement"
+            data-learning-item="experiment:entanglement"
+          >
+            <header class="practice-item-header">
+              <div>
+                <p class="practice-kicker">Experiment 3 of 6</p>
+                <h2>Generate a Bell state</h2>
+                <p class="practice-item-summary">
+                  Use H and controlled X to create joint outcomes that are
+                  random locally but perfectly correlated in the Z basis.
+                </p>
+              </div>
+              <span class="practice-tool-tag">Quirk · about 12 minutes</span>
+            </header>
+
+            <dl class="practice-meta">
+              <div>
+                <dt>Qubits</dt>
+                <dd>2</dd>
+              </div>
+              <div>
+                <dt>Gates</dt>
+                <dd>H · controlled X</dd>
+              </div>
+              <div>
+                <dt>Ideal result</dt>
+                <dd>00 or 11</dd>
+              </div>
+            </dl>
+
+            <section class="practice-block">
+              <h3>Objective</h3>
+              <p>
+                Prepare |Φ+⟩ = (|00⟩ + |11⟩)/√2 and interpret its joint Z-basis
+                distribution without claiming faster-than-light communication.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Initial circuit</h3>
+              <p>
+                Controlled X (also called CX or CNOT) uses q0 as the
+                <strong>control</strong> and q1 as the <strong>target</strong>:
+                it flips q1 exactly when q0 is 1. Thus CX|00⟩ = |00⟩. CNOT alone
+                does not always entangle; the H before it is what gives this
+                control both coherent branches.
+              </p>
+              <figure class="practice-circuit">
+                <figcaption>
+                  H acts on q0, followed by a controlled X from q0 to q1, then
+                  both qubits are measured in Z.
+                </figcaption>
+                <div class="circuit-scroll">
+                  <div
+                    class="circuit-board"
+                    role="img"
+                    aria-label="Two-qubit Bell-state circuit: Hadamard on qubit zero, controlled X from qubit zero to qubit one, then Z-basis measurements on both qubits"
+                  >
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q0 |0⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot control-to-next">
+                          <span class="circuit-gate control">control</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">bit 0</span>
+                    </div>
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q1 |0⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot"></li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate phase">X</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">bit 1</span>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </section>
+
+            <section
+              class="practice-quiz"
+              data-quiz
+              data-answer="correlated"
+              data-correct="The Bell state has only |00⟩ and |11⟩ components in the Z basis, each with probability one half."
+              data-incorrect="The outcomes are not four equally likely strings and not one fixed string. Each local result is random, while the two Z-basis results match."
+            >
+              <h3>Prediction question</h3>
+              <p id="entanglement-question">
+                Which ideal joint distribution should appear?
+              </p>
+              <div
+                class="quiz-options"
+                role="radiogroup"
+                aria-labelledby="entanglement-question"
+              >
+                <label
+                  ><input
+                    type="radio"
+                    name="entanglement-prediction"
+                    value="all"
+                  />00, 01, 10, and 11 equally</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="entanglement-prediction"
+                    value="correlated"
+                  />00 and 11 equally; 01 and 10 absent</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="entanglement-prediction"
+                    value="eleven"
+                  />Always 11</label
+                >
+              </div>
+              <button
+                class="btn btn-secondary"
+                type="button"
+                data-action="check"
+              >
+                Check prediction
+              </button>
+              <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Step-by-step simulator instructions</h3>
+              <ol>
+                <li>Place H on the top wire.</li>
+                <li>
+                  In the next column, place a control dot on the top wire and X
+                  on the bottom wire. Sharing a column makes controlled X.
+                </li>
+                <li>
+                  Confirm that only the |00⟩ and |11⟩ state weights remain.
+                </li>
+                <li>
+                  Add Z-basis measurements to both wires after the controlled
+                  operation.
+                </li>
+              </ol>
+            </section>
+
+            <section class="practice-block">
+              <h3>Expected output</h3>
+              <p>
+                The ideal joint probabilities are P(00) = 1/2 and P(11) = 1/2,
+                with P(01) = P(10) = 0. Each qubit alone is 50/50 in Z, while
+                the pair always matches.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Physics explanation</h3>
+              <p>
+                H first makes q0 coherent across 0 and 1. Controlled X flips q1
+                only on the q0 = 1 branch, so the two-qubit state cannot be
+                factored into independent single-qubit states. Z-basis
+                correlation alone does not prove entanglement; measurements in
+                other bases distinguish this coherent Bell state from a
+                classical 00/11 mixture. Neither learner can use the state to
+                signal: each local result stays 50/50 regardless of the other
+                learner’s basis choice. The correlations appear only after the
+                two records are compared through ordinary classical
+                communication.
+              </p>
+            </section>
+
+            <div class="practice-block-pair">
+              <section class="practice-block">
+                <h3>Modification exercise</h3>
+                <p>
+                  Add X to the bottom wire after controlled X. Predict which two
+                  joint outcomes remain, then verify that 00/11 becomes 01/10.
+                </p>
+              </section>
+              <section class="practice-block">
+                <h3>Challenge question</h3>
+                <p>
+                  If both parties measure |Φ+⟩ in the X basis, should their
+                  outcomes still match? Describe how an H before each Z
+                  measurement performs this test.
+                </p>
+              </section>
+            </div>
+
+            <section class="practice-block">
+              <h3>Common mistakes</h3>
+              <ul>
+                <li>Putting the control and target in different columns.</li>
+                <li>Describing the pair as two independently random bits.</li>
+                <li>
+                  Inferring controllable faster-than-light messaging from
+                  correlation.
+                </li>
+              </ul>
+            </section>
+
+            <div class="practice-progress">
+              <h3>Record your progress</h3>
+              <fieldset>
+                <legend>Entanglement experiment checklist</legend>
+                <div class="practice-checklist">
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:entanglement:predict"
+                    />I predicted the joint outcomes.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:entanglement:run"
+                    />I built the Bell circuit.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:entanglement:explain"
+                    />I can explain local randomness and correlation.</label
+                  >
+                </div>
+              </fieldset>
+              <div class="practice-progress-actions">
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  data-progress-toggle="experiment:entanglement"
+                >
+                  Mark experiment complete
+                </button>
+                <p
+                  class="practice-progress-status"
+                  data-progress-status-for="experiment:entanglement"
+                  aria-live="polite"
+                >
+                  Not completed
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="practice-item"
+            id="experiment-basis"
+            data-learning-item="experiment:basis"
+          >
+            <header class="practice-item-header">
+              <div>
+                <p class="practice-kicker">Experiment 4 of 6</p>
+                <h2>Change the measurement basis</h2>
+                <p class="practice-item-summary">
+                  Show that probabilities describe a state and a chosen
+                  measurement together—not a basis-independent hidden label.
+                </p>
+              </div>
+              <span class="practice-tool-tag">Quirk · about 10 minutes</span>
+            </header>
+
+            <dl class="practice-meta">
+              <div>
+                <dt>Qubits</dt>
+                <dd>1</dd>
+              </div>
+              <div>
+                <dt>Initial state</dt>
+                <dd>|+⟩</dd>
+              </div>
+              <div>
+                <dt>Compare</dt>
+                <dd>Z basis with X basis</dd>
+              </div>
+            </dl>
+
+            <section class="practice-block">
+              <h3>Objective</h3>
+              <p>
+                Compare measuring |+⟩ directly in Z with measuring it in X,
+                implemented by H followed by a standard Z measurement.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Initial circuit</h3>
+              <figure class="practice-circuit">
+                <figcaption>
+                  The initial state is |+⟩. H rotates the X basis into the Z
+                  basis before the standard measurement.
+                </figcaption>
+                <div class="circuit-scroll">
+                  <div
+                    class="circuit-board"
+                    role="img"
+                    aria-label="One qubit initialized to plus, followed by a Hadamard basis-change gate and a Z measurement, equivalent to measuring the original state in the X basis"
+                  >
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q0 |+⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">+ → 0</span>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </section>
+
+            <section
+              class="practice-quiz"
+              data-quiz
+              data-answer="x-certain"
+              data-correct="|+⟩ is an X-basis eigenstate. H maps it to |0⟩, so the following Z measurement returns 0 with ideal certainty."
+              data-incorrect="Direct Z measurement of |+⟩ is 50/50, but the H before measurement changes the basis: it maps the X-basis states to Z-basis states."
+            >
+              <h3>Prediction question</h3>
+              <p id="basis-question">
+                What happens when |+⟩ passes through H and is then measured in
+                Z?
+              </p>
+              <div
+                class="quiz-options"
+                role="radiogroup"
+                aria-labelledby="basis-question"
+              >
+                <label
+                  ><input
+                    type="radio"
+                    name="basis-prediction"
+                    value="balanced"
+                  />It remains 50/50 because |+⟩ is always random</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="basis-prediction"
+                    value="x-certain"
+                  />It returns 0 with ideal certainty</label
+                >
+                <label
+                  ><input type="radio" name="basis-prediction" value="one" />It
+                  returns 1 with ideal certainty</label
+                >
+              </div>
+              <button
+                class="btn btn-secondary"
+                type="button"
+                data-action="check"
+              >
+                Check prediction
+              </button>
+              <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Step-by-step simulator instructions</h3>
+              <ol>
+                <li>
+                  Click the first wire’s initial-state indicator until it shows
+                  |+⟩.
+                </li>
+                <li>
+                  Inspect |+⟩ directly: its Z-basis probabilities are 50/50.
+                </li>
+                <li>Place H before the measurement position.</li>
+                <li>
+                  Observe that H maps |+⟩ to |0⟩, giving a deterministic Z
+                  readout.
+                </li>
+                <li>Remove H to restore the direct Z-basis comparison.</li>
+              </ol>
+            </section>
+
+            <section class="practice-block">
+              <h3>Expected output</h3>
+              <p>
+                Direct Z measurement of |+⟩ gives 0 and 1 with equal ideal
+                probability. Adding H immediately before Z measurement gives 0
+                with probability 1. That H-plus-Z sequence is an X-basis
+                measurement of the state that existed before H.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Physics explanation</h3>
+              <p>
+                Measurement probabilities depend on the relationship between the
+                state and measurement basis. |+⟩ is uncertain in Z but is a
+                definite +1 eigenstate of X. A basis-change gate lets the same
+                standard computational-basis detector answer a different
+                physical question.
+              </p>
+            </section>
+
+            <div class="practice-block-pair">
+              <section class="practice-block">
+                <h3>Modification exercise</h3>
+                <p>
+                  Change the initial state to |−⟩ and keep H before measurement.
+                  Predict and verify that the ideal readout changes from 0 to 1.
+                </p>
+              </section>
+              <section class="practice-block">
+                <h3>Challenge question</h3>
+                <p>
+                  Set the initial state to |i⟩. Why are both direct Z and
+                  H-then-Z measurements 50/50 even though |i⟩ is a pure,
+                  coherent state?
+                </p>
+              </section>
+            </div>
+
+            <section class="practice-block">
+              <h3>Common mistakes</h3>
+              <ul>
+                <li>Calling a basis change an error-correction step.</li>
+                <li>
+                  Placing H after measurement, where it cannot change the
+                  recorded bit.
+                </li>
+                <li>
+                  Assuming a pure state must be deterministic in every basis.
+                </li>
+              </ul>
+            </section>
+
+            <div class="practice-progress">
+              <h3>Record your progress</h3>
+              <fieldset>
+                <legend>Measurement-basis experiment checklist</legend>
+                <div class="practice-checklist">
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:basis:predict"
+                    />I predicted both basis results.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:basis:run"
+                    />I compared Z and X measurements.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:basis:explain"
+                    />I can explain the basis-change gate.</label
+                  >
+                </div>
+              </fieldset>
+              <div class="practice-progress-actions">
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  data-progress-toggle="experiment:basis"
+                >
+                  Mark experiment complete
+                </button>
+                <p
+                  class="practice-progress-status"
+                  data-progress-status-for="experiment:basis"
+                  aria-live="polite"
+                >
+                  Not completed
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="practice-item"
+            id="experiment-grover"
+            data-learning-item="experiment:grover"
+          >
+            <header class="practice-item-header">
+              <div>
+                <p class="practice-kicker">Experiment 5 of 6</p>
+                <h2>Search four states with one Grover iteration</h2>
+                <p class="practice-item-summary">
+                  Mark |11⟩ by phase, reflect amplitudes about their average,
+                  and see why the oracle alone is not the answer.
+                </p>
+              </div>
+              <span class="practice-tool-tag">Quirk · about 18 minutes</span>
+            </header>
+
+            <dl class="practice-meta">
+              <div>
+                <dt>Qubits</dt>
+                <dd>2</dd>
+              </div>
+              <div>
+                <dt>Search space</dt>
+                <dd>4 basis states</dd>
+              </div>
+              <div>
+                <dt>Marked state</dt>
+                <dd>|11⟩</dd>
+              </div>
+            </dl>
+
+            <section class="practice-block">
+              <h3>Objective</h3>
+              <p>
+                Build a complete two-qubit Grover circuit for one marked item
+                and identify the separate roles of equal preparation, phase
+                oracle, and diffusion.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Initial circuit</h3>
+              <p>
+                This guide writes kets in top-to-bottom wire order, |q0 q1⟩.
+                Therefore |01⟩ means q0 = 0 and q1 = 1. Some software displays
+                classical count strings in a different bit order, so always
+                check that tool’s convention.
+              </p>
+              <figure class="practice-circuit">
+                <figcaption>
+                  H on both qubits; controlled Z marks |11⟩; H–X–controlled
+                  Z–X–H on both wires implements the diffuser; then measure.
+                </figcaption>
+                <div class="circuit-scroll">
+                  <div
+                    class="circuit-board"
+                    role="img"
+                    aria-label="Two-qubit Grover circuit marking eleven: Hadamards on both qubits, controlled Z oracle, then Hadamards, X gates, controlled Z, X gates, Hadamards, and Z measurements"
+                  >
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q0 |0⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot control-to-next">
+                          <span class="circuit-gate control">control</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">X</span>
+                        </li>
+                        <li class="circuit-slot control-to-next">
+                          <span class="circuit-gate control">control</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">X</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">1</span>
+                    </div>
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q1 |0⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate phase">Z</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">X</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate phase">Z</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">X</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">1</span>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </section>
+
+            <section
+              class="practice-quiz"
+              data-quiz
+              data-answer="oracle-phase"
+              data-correct="The controlled-Z oracle changes the sign of the |11⟩ amplitude but not its magnitude. The diffuser converts that phase mark into larger measurement probability."
+              data-incorrect="An oracle phase mark is not yet a probability boost. Grover needs the diffusion reflection after the oracle."
+            >
+              <h3>Prediction question</h3>
+              <p id="grover-question">
+                Immediately after the controlled-Z oracle, before diffusion,
+                what are the four measurement probabilities?
+              </p>
+              <div
+                class="quiz-options"
+                role="radiogroup"
+                aria-labelledby="grover-question"
+              >
+                <label
+                  ><input
+                    type="radio"
+                    name="grover-prediction"
+                    value="target-now"
+                  />|11⟩ already has probability 1</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="grover-prediction"
+                    value="oracle-phase"
+                  />All four remain 1/4; only a phase has changed</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="grover-prediction"
+                    value="target-gone"
+                  />|11⟩ has probability 0</label
+                >
+              </div>
+              <button
+                class="btn btn-secondary"
+                type="button"
+                data-action="check"
+              >
+                Check prediction
+              </button>
+              <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Step-by-step simulator instructions</h3>
+              <ol>
+                <li>Place H on both wires in the first column.</li>
+                <li>
+                  Make the |11⟩ oracle with a control dot on q0 and Z on q1 in
+                  the same column. Confirm that probabilities remain equal.
+                </li>
+                <li>
+                  For the diffuser, add H on both wires, then X on both wires.
+                </li>
+                <li>
+                  Add another controlled Z, then X on both wires, then H on both
+                  wires.
+                </li>
+                <li>
+                  Inspect the final state and add measurements to both wires.
+                </li>
+              </ol>
+            </section>
+
+            <section class="practice-block">
+              <h3>Expected output</h3>
+              <p>
+                In this special four-item, one-target case, one ideal Grover
+                iteration puts all probability on |11⟩. That exact certainty is
+                not universal: larger searches generally require several
+                iterations, and too many iterations reduce success again.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Physics explanation</h3>
+              <p>
+                The oracle multiplies the marked amplitude by −1. The diffuser
+                is a second reflection, about the uniform state. Together the
+                two reflections rotate the state toward the marked direction.
+                Measurement only becomes useful after interference has changed
+                amplitude magnitudes.
+              </p>
+            </section>
+
+            <div class="practice-block-pair">
+              <section class="practice-block">
+                <h3>Modification exercise</h3>
+                <p>
+                  Mark a state containing a 0 by placing X before and after the
+                  oracle on each wire whose target bit is 0. Restore the
+                  original diffuser unchanged.
+                </p>
+              </section>
+              <section class="practice-block">
+                <h3>Challenge question</h3>
+                <p>
+                  Design the oracle for |01⟩ and explain why measuring directly
+                  after that oracle still cannot reveal the marked state.
+                </p>
+              </section>
+            </div>
+
+            <section class="practice-block">
+              <h3>Common mistakes</h3>
+              <ul>
+                <li>
+                  Expecting the oracle alone to increase success probability.
+                </li>
+                <li>
+                  Misaligning the control and Z gates in separate columns.
+                </li>
+                <li>
+                  Calling a four-item demonstration practical quantum advantage.
+                </li>
+              </ul>
+            </section>
+
+            <div class="practice-progress">
+              <h3>Record your progress</h3>
+              <fieldset>
+                <legend>Grover experiment checklist</legend>
+                <div class="practice-checklist">
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:grover:predict"
+                    />I predicted the post-oracle probabilities.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:grover:run"
+                    />I built oracle and diffuser.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:grover:explain"
+                    />I can explain amplitude amplification.</label
+                  >
+                </div>
+              </fieldset>
+              <div class="practice-progress-actions">
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  data-progress-toggle="experiment:grover"
+                >
+                  Mark experiment complete
+                </button>
+                <p
+                  class="practice-progress-status"
+                  data-progress-status-for="experiment:grover"
+                  aria-live="polite"
+                >
+                  Not completed
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="practice-item"
+            id="experiment-noise"
+            data-learning-item="experiment:noise"
+          >
+            <header class="practice-item-header">
+              <div>
+                <p class="practice-kicker">Experiment 6 of 6</p>
+                <h2>Diagnose a toy noise channel</h2>
+                <p class="practice-item-summary">
+                  Choose a state and measurement basis that makes a phase flip
+                  visible, then separate model error from finite-shot variation.
+                </p>
+              </div>
+              <span class="practice-tool-tag"
+                >QbitsOnly lab · about 15 minutes</span
+              >
+            </header>
+
+            <dl class="practice-meta">
+              <div>
+                <dt>Qubits</dt>
+                <dd>1</dd>
+              </div>
+              <div>
+                <dt>Model</dt>
+                <dd>Pauli-style toy channels</dd>
+              </div>
+              <div>
+                <dt>Tool</dt>
+                <dd>First-party browser lab</dd>
+              </div>
+            </dl>
+
+            <section class="practice-block">
+              <h3>Objective</h3>
+              <p>
+                Design a diagnostic experiment in which phase-flip noise changes
+                the observed distribution, while recognizing that the browser
+                channel is not a calibrated hardware model.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Initial circuit</h3>
+              <figure class="practice-circuit">
+                <figcaption>
+                  Prepare |+⟩, apply a simplified phase-flip channel, then use H
+                  before Z measurement to read the X basis.
+                </figcaption>
+                <div class="circuit-scroll">
+                  <div
+                    class="circuit-board"
+                    role="img"
+                    aria-label="One-qubit diagnostic circuit: plus state, toy phase-flip channel, Hadamard basis change, and Z-basis measurement"
+                  >
+                    <div class="circuit-wire-row">
+                      <span class="circuit-state">q0 |+⟩</span>
+                      <ol class="circuit-sequence" aria-hidden="true">
+                        <li class="circuit-slot">
+                          <span class="circuit-gate phase">E<sub>Z</sub></span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate">H</span>
+                        </li>
+                        <li class="circuit-slot">
+                          <span class="circuit-gate measure">MZ</span>
+                        </li>
+                      </ol>
+                      <span class="circuit-output">+ or −</span>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </section>
+
+            <section
+              class="practice-quiz"
+              data-quiz
+              data-answer="plus-x"
+              data-correct="A Z phase flip swaps |+⟩ and |−⟩, so preparing |+⟩ and measuring X exposes it. Z leaves |0⟩ exactly unchanged, so its Z-basis statistics do not reveal this error."
+              data-incorrect="To diagnose an error, choose a state and basis whose statistics that error changes. Phase flips are visible for |+⟩ in the X basis."
+            >
+              <h3>Prediction question</h3>
+              <p id="noise-question">
+                Which setup most clearly exposes phase-flip noise?
+              </p>
+              <div
+                class="quiz-options"
+                role="radiogroup"
+                aria-labelledby="noise-question"
+              >
+                <label
+                  ><input
+                    type="radio"
+                    name="noise-prediction"
+                    value="zero-z"
+                  />Prepare |0⟩ and measure Z</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="noise-prediction"
+                    value="plus-x"
+                  />Prepare |+⟩ and measure X</label
+                >
+                <label
+                  ><input type="radio" name="noise-prediction" value="any" />Any
+                  state and basis reveal every error equally</label
+                >
+              </div>
+              <button
+                class="btn btn-secondary"
+                type="button"
+                data-action="check"
+              >
+                Check prediction
+              </button>
+              <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Step-by-step simulator instructions</h3>
+              <ol>
+                <li>
+                  Open the
+                  <a href="phase3/module-3-1.html#lab-noise"
+                    >single-qubit noise laboratory</a
+                  >.
+                </li>
+                <li>Select prepared state |+⟩ and measurement basis X.</li>
+                <li>Set every noise control to 0 and run a baseline.</li>
+                <li>
+                  Increase only phase-flip probability, keep the shot count
+                  fixed, and run again.
+                </li>
+                <li>
+                  Switch to |0⟩ measured in Z and compare which channel settings
+                  are visible.
+                </li>
+                <li>
+                  Repeat with more shots; note which random fluctuations shrink
+                  and which modeled shift remains.
+                </li>
+              </ol>
+            </section>
+
+            <section class="practice-block">
+              <h3>Expected output</h3>
+              <p>
+                With ideal |+⟩ measured in X, the + outcome has probability 1.
+                Increasing phase-flip probability reduces the + bias. By
+                contrast, an ideal phase flip on |0⟩ does not change its Z-basis
+                distribution. Finite samples fluctuate around the model’s
+                probabilities.
+              </p>
+            </section>
+
+            <section class="practice-block">
+              <h3>Physics explanation</h3>
+              <p>
+                An error is detectable only relative to a preparation and
+                measurement. Z leaves |0⟩ exactly unchanged, but it maps |+⟩ to
+                |−⟩. The lab applies simplified independent channels and sampled
+                readout; real-device noise can be correlated, time-dependent,
+                gate-dependent, and calibration-specific.
+              </p>
+            </section>
+
+            <div class="practice-block-pair">
+              <section class="practice-block">
+                <h3>Modification exercise</h3>
+                <p>
+                  Hold phase noise fixed, vary only the shot count, and compare
+                  100 with 10,000 shots. Record which uncertainty decreases.
+                </p>
+              </section>
+              <section class="practice-block">
+                <h3>Challenge question</h3>
+                <p>
+                  Find a large error setting that is invisible for one chosen
+                  state/basis pair. Why does “invisible here” not mean that no
+                  physical error occurred?
+                </p>
+              </section>
+            </div>
+
+            <section class="practice-block">
+              <h3>Common mistakes</h3>
+              <ul>
+                <li>
+                  Equating a toy probability slider with a real device
+                  calibration.
+                </li>
+                <li>Calling finite-shot variation decoherence.</li>
+                <li>
+                  Concluding that an error is absent because one basis cannot
+                  reveal it.
+                </li>
+              </ul>
+            </section>
+
+            <div class="practice-progress">
+              <h3>Record your progress</h3>
+              <fieldset>
+                <legend>Noise experiment checklist</legend>
+                <div class="practice-checklist">
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:noise:predict"
+                    />I chose a diagnostic state and basis.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:noise:run"
+                    />I compared baseline and noise.</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      data-progress-step="experiment:noise:explain"
+                    />I can separate model and sampling effects.</label
+                  >
+                </div>
+              </fieldset>
+              <div class="practice-progress-actions">
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  data-progress-toggle="experiment:noise"
+                >
+                  Mark experiment complete
+                </button>
+                <p
+                  class="practice-progress-status"
+                  data-progress-status-for="experiment:noise"
+                  aria-live="polite"
+                >
+                  Not completed
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <section class="practice-sources" aria-labelledby="guide-sources-title">
+          <h2 id="guide-sources-title">Authoritative sources and tool notes</h2>
+          <p>
+            These references support the simulator controls, circuit model,
+            algorithm, and noise limitations used in the experiments.
+          </p>
+          <ul>
+            <li>
+              <a
+                href="https://github.com/Strilanc/Quirk/wiki/How-to-use-Quirk"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Quirk maintainers — How to use Quirk<span class="sr-only">
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/Strilanc/Quirk"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Quirk source and stated simulator limitations<span
+                  class="sr-only"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information"
+                target="_blank"
+                rel="noopener noreferrer"
+                >IBM Quantum Learning — Basics of quantum information<span
+                  class="sr-only"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://quantum.cloud.ibm.com/learning/en/modules/computer-science/grovers"
+                target="_blank"
+                rel="noopener noreferrer"
+                >IBM Quantum Learning — Grover’s algorithm<span class="sr-only">
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://quantum.cloud.ibm.com/docs/en/guides/noise-modeling"
+                target="_blank"
+                rel="noopener noreferrer"
+                >IBM Quantum documentation — Noise modeling<span
+                  class="sr-only"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+          </ul>
+        </section>
+
+        <section class="practice-next" aria-labelledby="projects-next-title">
+          <div>
+            <h2 id="projects-next-title">Ready to combine the ideas?</h2>
+            <p>
+              Turn one experiment into a small, evidence-based project with a
+              plan, reproducible circuit, and limitations statement.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="projects.html"
+            >Open the project studio</a
+          >
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 QbitsOnly · Learn by predicting, experimenting and
+            explaining
+          </p>
+          <div class="footer-links">
+            <a href="projects.html">Projects</a
+            ><a href="quirk.html">Playground</a
+            ><a href="privacy.html">Privacy</a
+            ><button
+              class="privacy-choice-button"
+              type="button"
+              data-open-privacy-choices
+            >
+              Privacy choices
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="js/learning-progress.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/lesson-labs.js" defer></script>
+  </body>
+</html>

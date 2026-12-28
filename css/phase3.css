@@ -236,6 +236,17 @@
   color: #ffffff !important;
 }
 
+.p3-button:disabled,
+.p3-page button.p3-button:disabled,
+.p3-button:disabled:hover,
+.p3-page button.p3-button:disabled:hover {
+  border-color: var(--p3-border);
+  background: #252d49;
+  color: var(--p3-muted) !important;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
 .p3-progress-card {
   padding: 1.5rem;
   border: 1px solid var(--p3-border);
@@ -726,6 +737,30 @@
 }
 
 .p3-output:focus {
+  outline: 2px solid var(--p3-cyan);
+  outline-offset: 2px;
+}
+
+.p3-report-builder {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--p3-border);
+  border-radius: 0.7rem;
+  background: rgba(8, 13, 30, 0.72);
+}
+
+.p3-report-builder h4 {
+  margin: 0 0 0.35rem;
+}
+
+.p3-report-preview {
+  max-height: 32rem;
+  margin-bottom: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.p3-report-preview:focus {
   outline: 2px solid var(--p3-cyan);
   outline-offset: 2px;
 }
