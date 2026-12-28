@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Build an accurate intuition for wave-particle duality with an interactive double-slit experiment."
+      content="Understand localized detections, interference, and which-path records with an interactive educational double-slit model."
     />
     <meta
       property="og:title"
@@ -13,7 +13,7 @@
     />
     <meta
       property="og:description"
-      content="Build an accurate intuition for wave-particle duality with an interactive double-slit experiment."
+      content="Understand localized detections, interference, and which-path records with an interactive educational double-slit model."
     />
     <meta property="og:type" content="article" />
     <meta
@@ -77,7 +77,7 @@
             </div>
             <div>
               <dt>Time</dt>
-              <dd>12 minutes</dd>
+              <dd>18 minutes</dd>
             </div>
             <div>
               <dt>Prerequisites</dt>
@@ -85,12 +85,16 @@
             </div>
             <div class="lesson-meta-wide">
               <dt>Objective</dt>
-              <dd>Explain why indistinguishable path amplitudes interfere.</dd>
+              <dd>
+                Explain why a reliable path record suppresses cross-path
+                interference.
+              </dd>
             </div>
             <div class="lesson-meta-wide">
               <dt>Outcome</dt>
               <dd>
-                Predict how slit spacing and path information change a pattern.
+                Compare one-run detections and many-run screen distributions
+                with and without a reliable path record.
               </dd>
             </div>
           </dl>
@@ -110,17 +114,36 @@
               What problem are we trying to understand?
             </h2>
             <p>
-              A classical particle follows one path; a classical wave can pass
-              through both openings and interfere. In quantum experiments,
-              electrons or photons arrive as individual detector clicks, but
-              many clicks build an interference pattern when the alternatives
-              remain coherent.
+              The screen is a detector in both versions of the double-slit
+              experiment. Each prepared electron or photon produces one
+              localized detection—one dot—on that screen. The surprising part
+              appears only after we repeat the same preparation many times and
+              compare where all those dots accumulated.
             </p>
+            <div class="compare-grid">
+              <div class="compare-card">
+                <h3>Both slits open, no reliable path record</h3>
+                <p>
+                  Every run still ends in one screen dot. Across many runs,
+                  bright and dark fringes appear because the two alternatives
+                  remain indistinguishable and their amplitudes interfere.
+                </p>
+              </div>
+              <div class="compare-card">
+                <h3>Both slits open, left/right path recorded</h3>
+                <p>
+                  Every run still ends in one screen dot. Across many runs,
+                  there are no cross-slit fringes: the observed distribution is
+                  the combination of the distinguishable left-path and
+                  right-path distributions.
+                </p>
+              </div>
+            </div>
             <div class="callout">
-              <strong>Established result:</strong> single quantum objects can
-              accumulate an interference pattern. Quantum theory predicts the
-              distribution by adding path <em>amplitudes</em> and then taking
-              the squared magnitude.
+              <strong>Established principle:</strong> the difference is not
+              “dots versus waves.” Both experiments make dots. What changes is
+              the probability distribution that those localized detections build
+              over many runs.
             </div>
             <div class="misconception">
               <strong>Common misconception:</strong> “The particle is secretly a
@@ -128,6 +151,234 @@
               material wave. Each run produces one localized record; the state
               predicts the statistics of many identically prepared runs.
             </div>
+
+            <figure
+              class="concept-figure"
+              aria-labelledby="double-slit-visual-heading"
+            >
+              <h3 id="double-slit-visual-heading">
+                One dot per run, two different many-run patterns
+              </h3>
+              <div class="experiment-triptych">
+                <section class="diagram-card" aria-labelledby="panel-a-title">
+                  <h4 id="panel-a-title">A. No which-path detector</h4>
+                  <svg
+                    class="science-diagram"
+                    viewBox="0 0 320 230"
+                    role="img"
+                    aria-labelledby="panel-a-svg-title panel-a-svg-desc"
+                  >
+                    <title id="panel-a-svg-title">
+                      Double slit without a which-path record
+                    </title>
+                    <desc id="panel-a-svg-desc">
+                      A source faces two open slits and a detecting screen.
+                      Individual dots accumulate in separated bright fringes
+                      with dark gaps between them.
+                    </desc>
+                    <text class="diagram-label" x="18" y="22">source</text>
+                    <circle class="diagram-source" cx="36" cy="112" r="9" />
+                    <path
+                      class="diagram-path"
+                      d="M47 110 L112 76 M47 114 L112 148 M120 76 Q174 78 226 50 M120 76 Q174 95 226 112 M120 148 Q174 130 226 112 M120 148 Q174 158 226 176"
+                    />
+                    <path
+                      class="diagram-barrier"
+                      d="M116 30 V65 M116 87 V137 M116 159 V204"
+                    />
+                    <text class="diagram-label" x="91" y="218">two slits</text>
+                    <line
+                      class="diagram-screen"
+                      x1="232"
+                      y1="28"
+                      x2="232"
+                      y2="204"
+                    />
+                    <text class="diagram-label" x="241" y="22">
+                      screen detector
+                    </text>
+                    <g class="diagram-dots" aria-hidden="true">
+                      <circle cx="249" cy="45" r="3" />
+                      <circle cx="258" cy="48" r="3" />
+                      <circle cx="272" cy="43" r="3" />
+                      <circle cx="247" cy="79" r="3" />
+                      <circle cx="261" cy="83" r="3" />
+                      <circle cx="278" cy="77" r="3" />
+                      <circle cx="252" cy="111" r="3" />
+                      <circle cx="263" cy="116" r="3" />
+                      <circle cx="282" cy="108" r="3" />
+                      <circle cx="248" cy="146" r="3" />
+                      <circle cx="261" cy="143" r="3" />
+                      <circle cx="276" cy="149" r="3" />
+                      <circle cx="251" cy="179" r="3" />
+                      <circle cx="265" cy="176" r="3" />
+                      <circle cx="281" cy="181" r="3" />
+                    </g>
+                    <text class="diagram-label" x="242" y="218">
+                      fringes after many runs
+                    </text>
+                  </svg>
+                  <p>
+                    The gaps between dot clusters mark low-probability regions;
+                    they are not gaps in a single particle’s journey.
+                  </p>
+                </section>
+
+                <section class="diagram-card" aria-labelledby="panel-b-title">
+                  <h4 id="panel-b-title">B. Left/right path recorded</h4>
+                  <svg
+                    class="science-diagram"
+                    viewBox="0 0 320 230"
+                    role="img"
+                    aria-labelledby="panel-b-svg-title panel-b-svg-desc"
+                  >
+                    <title id="panel-b-svg-title">
+                      Double slit with a reliable which-path record
+                    </title>
+                    <desc id="panel-b-svg-desc">
+                      A source faces two open slits. Detectors make a physical
+                      left or right record. The screen still receives separate
+                      dots, but they accumulate without interference fringes.
+                    </desc>
+                    <text class="diagram-label" x="18" y="22">source</text>
+                    <circle class="diagram-source" cx="36" cy="112" r="9" />
+                    <path
+                      class="diagram-path diagram-path-recorded"
+                      d="M47 110 L112 76 M47 114 L112 148 M128 76 Q178 84 226 82 M128 148 Q178 140 226 142"
+                    />
+                    <path
+                      class="diagram-barrier"
+                      d="M116 30 V65 M116 87 V137 M116 159 V204"
+                    />
+                    <rect
+                      class="diagram-detector"
+                      x="105"
+                      y="66"
+                      width="24"
+                      height="20"
+                      rx="3"
+                    />
+                    <rect
+                      class="diagram-detector"
+                      x="105"
+                      y="138"
+                      width="24"
+                      height="20"
+                      rx="3"
+                    />
+                    <text class="diagram-small-label" x="108" y="80">L</text>
+                    <text class="diagram-small-label" x="108" y="152">R</text>
+                    <text class="diagram-label" x="79" y="218">
+                      left/right record
+                    </text>
+                    <line
+                      class="diagram-screen"
+                      x1="232"
+                      y1="28"
+                      x2="232"
+                      y2="204"
+                    />
+                    <text class="diagram-label" x="241" y="22">
+                      screen detector
+                    </text>
+                    <g
+                      class="diagram-dots diagram-dots-spread"
+                      aria-hidden="true"
+                    >
+                      <circle cx="249" cy="58" r="3" />
+                      <circle cx="269" cy="64" r="3" />
+                      <circle cx="255" cy="77" r="3" />
+                      <circle cx="282" cy="83" r="3" />
+                      <circle cx="245" cy="94" r="3" />
+                      <circle cx="265" cy="99" r="3" />
+                      <circle cx="278" cy="108" r="3" />
+                      <circle cx="251" cy="116" r="3" />
+                      <circle cx="287" cy="124" r="3" />
+                      <circle cx="260" cy="130" r="3" />
+                      <circle cx="247" cy="141" r="3" />
+                      <circle cx="276" cy="147" r="3" />
+                      <circle cx="257" cy="159" r="3" />
+                      <circle cx="270" cy="171" r="3" />
+                    </g>
+                    <text class="diagram-label" x="242" y="218">
+                      no cross-slit fringes
+                    </text>
+                  </svg>
+                  <p>
+                    The path record makes the alternatives distinguishable;
+                    human awareness of that record is irrelevant.
+                  </p>
+                </section>
+
+                <section class="diagram-card" aria-labelledby="panel-c-title">
+                  <h4 id="panel-c-title">C. Compare the final distributions</h4>
+                  <svg
+                    class="science-diagram distribution-diagram"
+                    viewBox="0 0 320 230"
+                    role="img"
+                    aria-labelledby="panel-c-svg-title panel-c-svg-desc"
+                  >
+                    <title id="panel-c-svg-title">
+                      Comparison of many-run screen distributions
+                    </title>
+                    <desc id="panel-c-svg-desc">
+                      A solid oscillating curve represents interference fringes
+                      when no path record exists. A dashed smooth curve
+                      represents the combined distinguishable path distributions
+                      when a record exists.
+                    </desc>
+                    <path class="diagram-axis" d="M38 190 H300 M38 190 V28" />
+                    <text class="diagram-label" x="185" y="218">
+                      position across screen
+                    </text>
+                    <text
+                      class="diagram-label diagram-label-vertical"
+                      x="14"
+                      y="120"
+                    >
+                      detections
+                    </text>
+                    <path
+                      class="distribution-curve"
+                      d="M40 188 C53 186 55 148 66 142 S79 186 91 183 S105 108 117 96 S131 184 143 176 S158 54 171 47 S187 181 199 173 S215 104 227 96 S242 183 254 178 S270 145 281 143 S291 186 299 188"
+                    />
+                    <path
+                      class="distribution-curve distribution-curve-recorded"
+                      d="M40 187 C78 181 101 139 130 99 C151 71 174 61 195 72 C223 86 247 137 265 164 C277 181 289 186 299 188"
+                    />
+                    <line class="legend-line" x1="55" y1="26" x2="86" y2="26" />
+                    <text class="diagram-small-label" x="93" y="30">
+                      no path record: fringes
+                    </text>
+                    <line
+                      class="legend-line legend-line-recorded"
+                      x1="55"
+                      y1="47"
+                      x2="86"
+                      y2="47"
+                    />
+                    <text class="diagram-small-label" x="93" y="51">
+                      path recorded: smooth sum
+                    </text>
+                  </svg>
+                  <dl class="diagram-comparison">
+                    <div>
+                      <dt>Same</dt>
+                      <dd>One localized screen detection in every run.</dd>
+                    </div>
+                    <div>
+                      <dt>Changes</dt>
+                      <dd>The distribution built from many repeated runs.</dd>
+                    </div>
+                  </dl>
+                </section>
+              </div>
+              <figcaption>
+                Schematic, not to scale. Dot positions are illustrative. The
+                curves compare normalized many-run probabilities rather than
+                showing hidden particle trajectories.
+              </figcaption>
+            </figure>
           </section>
 
           <section
@@ -172,15 +423,16 @@
               width="820"
               height="320"
               role="img"
-              aria-label="Diagram of a source, two slits and a detection screen whose intensity pattern changes with the controls"
+              aria-label="Educational model of a source, two slits and a screen with a normalized many-run probability curve"
               >Your browser does not support canvas. The explanation below
               states the result.</canvas
             >
             <p class="lab-readout" data-readout aria-live="polite"></p>
             <p class="lab-note">
               Educational, normalized far-field model. It illustrates coherent
-              versus distinguishable paths; it is not a particle tracker or
-              hardware simulation.
+              versus distinguishable paths by drawing a probability curve. It
+              does not generate particle-by-particle dots, track trajectories,
+              or reproduce hardware data.
             </p>
           </section>
 
@@ -189,39 +441,82 @@
               Explain: amplitudes first, probabilities second
             </h2>
             <p>
-              For two indistinguishable alternatives, quantum theory assigns
-              amplitudes <em>A₁</em> and <em>A₂</em>. The probability includes
-              an interference term:
+              Start with an analogy. When water ripples overlap, their heights
+              can reinforce or cancel, making strong and weak regions. Quantum
+              amplitudes also combine with signs and phases, which helps us
+              picture interference. But a quantum particle is
+              <strong>not literally a water wave</strong>: the wave-like
+              calculation predicts the probabilities of localized detections.
+            </p>
+            <ol class="explanation-steps">
+              <li>
+                At one point on the screen, assign a complex amplitude
+                <em>A<sub>L</sub></em> to the left-slit alternative and
+                <em>A<sub>R</sub></em> to the right-slit alternative.
+              </li>
+              <li>
+                If no physical record can reliably distinguish those
+                alternatives, add the amplitudes first. Their relative phase
+                lets them reinforce at some positions and cancel at others.
+              </li>
+              <li>
+                Square the magnitude of that total to obtain the probability for
+                a dot at that position. Repeating the experiment samples this
+                probability distribution.
+              </li>
+            </ol>
+            <p>In symbols, the same rule is:</p>
+            <div
+              class="formula"
+              role="math"
+              aria-label="Probability equals the squared magnitude of the left-path amplitude plus the right-path amplitude"
+            >
+              P = |A<sub>L</sub> + A<sub>R</sub>|² = |A<sub>L</sub>|² +
+              |A<sub>R</sub>|² + 2 Re(A<sub>L</sub>* A<sub>R</sub>)
+            </div>
+            <p>
+              Here <em>P</em> is the probability of a detection at one screen
+              position, and the last part is the cross-path interference term.
+              “Re” means take the real part, and the star marks complex
+              conjugation. You do not need to calculate those operations here;
+              their job is to make the relative phase affect the final
+              probability. We repeat the rule across the screen to predict the
+              full fringe pattern.
+            </p>
+            <h3>What the path detector changes</h3>
+            <p>
+              A working path detector physically interacts with the system. Its
+              state becomes correlated with the alternative: one stable record
+              says “left,” and another says “right.” Because those records are
+              distinguishable, the alternatives no longer contribute one shared
+              amplitude to the screen statistics. Their probabilities combine
+              instead:
             </p>
             <div
               class="formula"
               role="math"
-              aria-label="Probability equals the squared magnitude of amplitude one plus amplitude two"
+              aria-label="Recorded-path probability equals the left-path probability plus the right-path probability"
             >
-              P = |A₁ + A₂|² = |A₁|² + |A₂|² + 2 Re(A₁* A₂)
+              P<sub>recorded</sub> = |A<sub>L</sub>|² + |A<sub>R</sub>|²
             </div>
             <p>
-              If the apparatus records which path, the path alternatives become
-              distinguishable. The interference term is lost in the detected
-              statistics, leaving the sum of the separate path probabilities. No
-              conscious observer is required: the relevant change is a physical
-              interaction that stores path information.
+              There is no cross-path term, so the bright/dark fringes are
+              absent. No person has to read the record. Uncontrolled coupling to
+              the environment can also carry away path information; that is
+              decoherence, related to measurement but not identical to a
+              deliberately designed detector readout.
             </p>
-            <div class="compare-grid">
-              <div class="compare-card">
-                <h3>Coherent alternatives</h3>
-                <p>
-                  Relative phase is preserved, so amplitudes can reinforce or
-                  cancel.
-                </p>
-              </div>
-              <div class="compare-card">
-                <h3>Distinguishable alternatives</h3>
-                <p>
-                  Path information is available, so the observed distribution
-                  lacks cross-path interference.
-                </p>
-              </div>
+            <div class="limit-note">
+              <strong>What “collapse” means here:</strong> in the standard
+              projective-measurement description, once a left or right outcome
+              is recorded, we update the state to the conditional state
+              consistent with that outcome. This operational update—used to
+              predict later results—is often called collapse. Interpretations
+              disagree about what the update means physically; consciousness is
+              not part of the calculation. See
+              <a href="phase0-3.html#update-heading"
+                >Measurement and Probability</a
+              >.
             </div>
           </section>
 
@@ -270,8 +565,26 @@
               </li>
               <li>
                 <a href="https://doi.org/10.1119/1.16104"
-                  >Tonomura et al., “Demonstration of single-electron buildup of
-                  an interference pattern”</a
+                  >Tonomura et al., single-electron buildup in an
+                  electron-biprism interference experiment</a
+                >
+              </li>
+              <li>
+                <a href="https://doi.org/10.1088/1367-2630/15/3/033018"
+                  >Bach et al., controlled double-slit diffraction with single
+                  electrons</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.nist.gov/publications/measurement-induced-decoherence-and-information-double-slit-interference"
+                  >NIST: measurement-induced decoherence and information in
+                  double-slit interference</a
+                >
+              </li>
+              <li>
+                <a href="https://doi.org/10.1103/PhysRevLett.77.2154"
+                  >Englert, fringe visibility and which-way information</a
                 >
               </li>
               <li>

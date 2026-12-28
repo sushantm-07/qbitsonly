@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Explore single-qubit states and gates on an interactive Bloch sphere."
+      content="Read pure single-qubit states, probabilities, phase, and ideal gate rotations on an accessible Bloch-sphere model."
     />
     <meta
       property="og:title"
@@ -13,7 +13,7 @@
     />
     <meta
       property="og:description"
-      content="Explore single-qubit states and gates on an interactive Bloch sphere."
+      content="Read pure single-qubit states, probabilities, phase, and ideal gate rotations on an accessible Bloch-sphere model."
     />
     <meta property="og:type" content="article" />
     <meta
@@ -66,7 +66,8 @@
           <h1>The Bloch sphere is a map of one qubit</h1>
           <p>
             Turn a pair of complex amplitudes into a direction you can reason
-            about, then see quantum gates as rotations of that direction.
+            about, then see how ideal single-qubit gates move that direction on
+            a mathematical map.
           </p>
           <dl class="lesson-meta" aria-label="Lesson details">
             <div>
@@ -87,7 +88,10 @@
             </div>
             <div class="lesson-meta-wide">
               <dt>Outcome</dt>
-              <dd>Predict how common gates rotate a qubit state.</dd>
+              <dd>
+                Predict how common ideal gates move a state vector on the
+                Bloch-sphere representation.
+              </dd>
             </div>
           </dl>
           <ol class="phase-progress" aria-label="Course phases">
@@ -103,8 +107,149 @@
           <section class="lesson-section" aria-labelledby="map-heading">
             <h2 id="map-heading">From amplitudes to angles</h2>
             <p>
-              After ignoring an unobservable global phase, every pure
-              single-qubit state can be written as
+              Think of the Bloch sphere as a globe for a pure single-qubit
+              state. The north and south poles are the two computational-basis
+              states. Longitude and latitude-like angles describe all other pure
+              states. This is a state-space picture—not a tiny physical ball
+              inside the device.
+            </p>
+
+            <figure
+              class="concept-figure bloch-figure"
+              aria-labelledby="bloch-map-heading"
+            >
+              <h3 id="bloch-map-heading">A 3D coordinate map for one qubit</h3>
+              <svg
+                class="science-diagram bloch-diagram"
+                viewBox="0 0 620 460"
+                role="img"
+                aria-labelledby="bloch-svg-title bloch-svg-desc"
+              >
+                <title id="bloch-svg-title">
+                  Bloch sphere with axes, six named states and one state vector
+                </title>
+                <desc id="bloch-svg-desc">
+                  The z axis has zero at the north pole and one at the south
+                  pole. The x axis has plus and minus states. The y axis has
+                  plus i and minus i states. A vector labelled psi points from
+                  the center to the surface, with polar angle theta and
+                  azimuthal angle phi marked.
+                </desc>
+                <defs>
+                  <marker
+                    id="bloch-arrow"
+                    markerWidth="8"
+                    markerHeight="8"
+                    refX="7"
+                    refY="4"
+                    orient="auto"
+                  >
+                    <path d="M0 0 L8 4 L0 8 Z" />
+                  </marker>
+                </defs>
+                <circle class="bloch-surface" cx="310" cy="230" r="160" />
+                <ellipse
+                  class="bloch-guide"
+                  cx="310"
+                  cy="230"
+                  rx="160"
+                  ry="52"
+                />
+                <ellipse
+                  class="bloch-guide bloch-guide-back"
+                  cx="310"
+                  cy="230"
+                  rx="54"
+                  ry="160"
+                />
+                <line
+                  class="bloch-axis"
+                  x1="310"
+                  y1="410"
+                  x2="310"
+                  y2="48"
+                  marker-end="url(#bloch-arrow)"
+                />
+                <line
+                  class="bloch-axis"
+                  x1="128"
+                  y1="230"
+                  x2="492"
+                  y2="230"
+                  marker-end="url(#bloch-arrow)"
+                />
+                <line
+                  class="bloch-axis bloch-axis-y"
+                  x1="188"
+                  y1="326"
+                  x2="442"
+                  y2="126"
+                  marker-end="url(#bloch-arrow)"
+                />
+                <text class="bloch-axis-name" x="322" y="52">z</text>
+                <text class="bloch-axis-name" x="498" y="224">x</text>
+                <text class="bloch-axis-name" x="448" y="120">y</text>
+                <text class="bloch-state-label" x="320" y="31">|0⟩</text>
+                <text class="bloch-state-label" x="320" y="443">|1⟩</text>
+                <text class="bloch-state-label" x="505" y="250">|+⟩</text>
+                <text class="bloch-state-label" x="82" y="250">|−⟩</text>
+                <text class="bloch-state-label" x="450" y="111">|+i⟩</text>
+                <text class="bloch-state-label" x="139" y="354">|−i⟩</text>
+                <line
+                  class="bloch-vector-projection"
+                  x1="385"
+                  y1="126"
+                  x2="385"
+                  y2="254"
+                />
+                <line
+                  class="bloch-vector"
+                  x1="310"
+                  y1="230"
+                  x2="385"
+                  y2="126"
+                  marker-end="url(#bloch-arrow)"
+                />
+                <circle class="bloch-vector-point" cx="385" cy="126" r="7" />
+                <text class="bloch-vector-label" x="397" y="120">|ψ⟩</text>
+                <path class="bloch-angle" d="M310 174 A56 56 0 0 1 343 185" />
+                <text class="bloch-angle-label" x="331" y="166">θ</text>
+                <path class="bloch-angle" d="M359 230 A50 20 0 0 1 379 250" />
+                <text class="bloch-angle-label" x="367" y="224">φ</text>
+              </svg>
+              <figcaption>
+                Opposite ends of each axis are orthogonal states. Labels and
+                line styles carry the meaning; color is only a visual aid.
+              </figcaption>
+            </figure>
+
+            <div class="science-note-grid">
+              <div class="compare-card">
+                <h3>Polar angle θ</h3>
+                <p>
+                  θ is the tilt down from |0⟩. It sets the Z-basis
+                  probabilities: P(0) = cos²(θ/2) and P(1) = sin²(θ/2).
+                </p>
+              </div>
+              <div class="compare-card">
+                <h3>Azimuthal angle φ</h3>
+                <p>
+                  φ is the direction around the equator. It records relative
+                  phase, which Z-basis probabilities alone cannot reveal.
+                </p>
+              </div>
+              <div class="compare-card">
+                <h3>Surface and interior</h3>
+                <p>
+                  A point on the surface represents a pure state up to global
+                  phase. Mixed single-qubit states sit inside the Bloch ball.
+                </p>
+              </div>
+            </div>
+
+            <p>
+              After removing a global phase—which cannot change measurement
+              probabilities—every pure single-qubit state can be written as:
             </p>
             <div
               class="formula"
@@ -114,15 +259,16 @@
               |ψ⟩ = cos(θ/2)|0⟩ + e<sup>iφ</sup> sin(θ/2)|1⟩
             </div>
             <p>
-              The polar angle θ controls the Z-basis probabilities. The azimuth
-              φ is relative phase. North is |0⟩, south is |1⟩, and the equator
-              contains equal-probability states such as |+⟩ and |−⟩.
+              The coefficients are amplitudes. Squaring their magnitudes gives
+              the probabilities shown above. At the equator θ = 90°, so 0 and 1
+              are equally likely in a Z-basis measurement; φ still distinguishes
+              |+⟩, |−⟩, |+i⟩ and |−i⟩.
             </p>
             <div class="limit-note">
-              <strong>Scope:</strong> the sphere maps pure states on its
-              surface. Mixed single-qubit states sit inside the Bloch ball.
-              Multi-qubit states need a much larger state space and cannot be
-              represented by one sphere.
+              <strong>Scope:</strong> the sphere maps pure states on its surface
+              up to global phase. Multi-qubit states need a much larger state
+              space and cannot be represented by one sphere per qubit when the
+              qubits are entangled.
             </div>
           </section>
 
@@ -163,12 +309,19 @@
               width="820"
               height="300"
               role="img"
-              aria-label="Projected Bloch sphere showing the current single-qubit state direction"
+              aria-label="Projected Bloch-sphere state vector for zero, pointing along positive z; use the gate buttons to update it"
               >Your browser does not support canvas. The state and probabilities
               remain available below.</canvas
             >
             <p class="lab-readout" aria-live="polite">
               State: <span data-output="state">1|0⟩ + 0|1⟩</span>
+            </p>
+            <p
+              class="lab-readout"
+              data-output="bloch-angles"
+              aria-live="polite"
+            >
+              Bloch angles: θ = 0°; φ is undefined at the pole.
             </p>
             <div class="probability-bars" aria-live="polite">
               <div class="probability-row">
@@ -197,20 +350,50 @@
               </div>
             </div>
             <p class="lab-note">
-              Ideal pure-state linear-algebra model. It has no device noise,
+              Ideal pure-state linear-algebra model shown as a 2D projection. It
+              is not a picture of a physical sphere and has no device noise,
               timing or hardware connectivity.
             </p>
           </section>
 
           <section class="lesson-section" aria-labelledby="explain-heading">
             <h2 id="explain-heading">
-              Explain: rotations can hide from one measurement
+              Explain: gates move the state on this map
             </h2>
             <p>
-              X rotates by π around the x-axis and swaps |0⟩ with |1⟩. Z rotates
-              around z: it leaves Z-basis probabilities unchanged but changes
-              relative phase. H exchanges the Z and X axes; it maps |0⟩ to |+⟩
-              and |+⟩ back to |0⟩.
+              On the Bloch-sphere representation, an ideal single-qubit unitary
+              gate acts as a rotation. This is a precise mathematical mapping;
+              it does not mean a physical sphere is spinning inside a quantum
+              processor.
+            </p>
+            <figure class="concept-figure" aria-labelledby="x-rotation-heading">
+              <h3 id="x-rotation-heading">Example: X is a half-turn about x</h3>
+              <ol class="process-flow gate-flow">
+                <li>
+                  <span class="process-number">1</span>
+                  <strong>Before</strong>
+                  <span>|0⟩ points to +z.</span>
+                </li>
+                <li>
+                  <span class="process-number">2</span>
+                  <strong>Apply X</strong>
+                  <span>Rotate 180° (π radians) around the x-axis.</span>
+                </li>
+                <li>
+                  <span class="process-number">3</span>
+                  <strong>After</strong>
+                  <span>|1⟩ points to −z.</span>
+                </li>
+              </ol>
+              <figcaption>
+                The gate changes the state from |0⟩ to |1⟩; the before/after
+                arrows refer to coordinates in state space.
+              </figcaption>
+            </figure>
+            <p>
+              Z is a rotation around z: it leaves Z-basis probabilities
+              unchanged but can change relative phase. H exchanges the Z and X
+              axes; it maps |0⟩ to |+⟩ and |+⟩ back to |0⟩.
             </p>
             <div class="misconception">
               <strong>Common misconception:</strong> “If probabilities did not
@@ -233,6 +416,60 @@ print(state.probabilities_dict())  # {'1': 1.0}</code></pre>
               This local statevector calculation is exact and ideal; it is not a
               hardware run.
             </p>
+          </section>
+
+          <section class="lesson-section" aria-labelledby="algorithm-heading">
+            <h2 id="algorithm-heading">
+              From state control to an algorithm result
+            </h2>
+            <p>
+              A Bloch sphere describes one qubit, while useful algorithms may
+              use many qubits and gates. A common high-level pattern is still
+              simple: prepare a known state, transform amplitudes so that
+              interference favors useful outcomes, then measure.
+            </p>
+            <figure
+              class="concept-figure"
+              aria-labelledby="algorithm-flow-heading"
+            >
+              <h3 id="algorithm-flow-heading">
+                Prepare → transform and interfere → measure
+              </h3>
+              <ol class="process-flow algorithm-flow">
+                <li>
+                  <span class="process-number">1</span>
+                  <strong>Prepare</strong>
+                  <span>Start from a known state such as |0…0⟩.</span>
+                </li>
+                <li>
+                  <span class="process-number">2</span>
+                  <strong>Transform and interfere</strong>
+                  <span>
+                    Gates arrange phases and amplitudes so unwanted alternatives
+                    cancel and useful ones become more likely.
+                  </span>
+                </li>
+                <li>
+                  <span class="process-number">3</span>
+                  <strong>Measure</strong>
+                  <span>
+                    One run returns one classical outcome. Repeated runs
+                    estimate the final probability distribution.
+                  </span>
+                </li>
+              </ol>
+              <figcaption>
+                This is an algorithm pattern, not a claim that every quantum
+                algorithm has an advantage.
+              </figcaption>
+            </figure>
+            <div class="misconception">
+              <strong>Common misconception:</strong> measurement does not print
+              every amplitude or reveal every possible answer. Algorithms must
+              use interference before measurement to raise the probability of
+              useful outcomes, and the result still needs a suitable classical
+              interpretation.
+            </div>
           </section>
 
           <section
@@ -275,8 +512,8 @@ print(state.probabilities_dict())  # {'1': 1.0}</code></pre>
             <ol>
               <li>
                 <a
-                  href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information"
-                  >IBM Quantum Learning: Single systems</a
+                  href="https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere"
+                  >IBM Quantum Learning: The Bloch sphere</a
                 >
               </li>
               <li>
@@ -289,6 +526,13 @@ print(state.probabilities_dict())  # {'1': 1.0}</code></pre>
                 <a href="https://doi.org/10.1017/CBO9780511976667"
                   >Nielsen and Chuang, Quantum Computation and Quantum
                   Information, Ch. 1</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/inner-products-and-projections"
+                  >IBM Quantum Learning: Inner products, projections and
+                  projective measurements</a
                 >
               </li>
             </ol>

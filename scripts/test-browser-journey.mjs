@@ -400,6 +400,30 @@ async function run() {
     );
 
     await navigate("lessons/phase0-0.html");
+    const doubleSlitInteraction = await evaluate(`(() => {
+      const model = document.querySelector('[data-lab="double-slit"]');
+      const pathRecord = model.querySelector('[data-control="which-path"]');
+      pathRecord.checked = true;
+      pathRecord.dispatchEvent(new Event('input', { bubbles: true }));
+      return {
+        panels: document.querySelectorAll('.experiment-triptych .diagram-card').length,
+        readout: model.querySelector('[data-readout]').textContent,
+        canvasLabel: model.querySelector('canvas').getAttribute('aria-label')
+      };
+    })()`);
+    assert.equal(
+      doubleSlitInteraction.panels,
+      3,
+      "the double-slit comparison should contain three visual panels",
+    );
+    assert.match(
+      doubleSlitInteraction.readout,
+      /paths distinguishable[\s\S]*probabilities add[\s\S]*one localized screen dot/i,
+    );
+    assert.match(
+      doubleSlitInteraction.canvasLabel,
+      /reliable left or right path record[\s\S]*no interference fringes/i,
+    );
     assert.equal(
       await evaluate(
         'Boolean(document.querySelector("[data-lesson-completion] [data-progress-toggle=\\"lesson:phase0-0\\"]"))',
@@ -418,6 +442,25 @@ async function run() {
       "lesson completion should persist",
     );
 
+    await navigate("lessons/phase1-1.html");
+    const blochInteraction = await evaluate(`(() => {
+      const model = document.querySelector('[data-lab="bloch"]');
+      model.querySelector('[data-gate="H"]').click();
+      return {
+        angles: model.querySelector('[data-output="bloch-angles"]').textContent,
+        p0: model.querySelector('[data-output="p0"]').textContent,
+        p1: model.querySelector('[data-output="p1"]').textContent,
+        canvasLabel: model.querySelector('canvas').getAttribute('aria-label')
+      };
+    })()`);
+    assert.match(blochInteraction.angles, /θ = 90°; φ = 0°/i);
+    assert.equal(blochInteraction.p0, "50.0%");
+    assert.equal(blochInteraction.p1, "50.0%");
+    assert.match(
+      blochInteraction.canvasLabel,
+      /θ = 90°[\s\S]*φ = 0°[\s\S]*probability of zero 50\.0%/i,
+    );
+
     await navigate("index.html");
     assert.match(
       await evaluate(
@@ -427,10 +470,10 @@ async function run() {
     );
     assert.equal(
       await evaluate(
-        'new URL(document.querySelector("[data-resume-learning]").href).pathname.endsWith("/lessons/phase0-0.html")',
+        'new URL(document.querySelector("[data-resume-learning]").href).pathname.endsWith("/lessons/phase1-1.html")',
       ),
       true,
-      "resume learning should use an allowlisted lesson destination",
+      "resume learning should use the most recently visited allowlisted lesson destination",
     );
 
     await navigate("simulator-guide.html#experiment-first-qubit");
@@ -597,7 +640,7 @@ async function run() {
       )}`,
     );
     console.log(
-      `Browser journey passed: ${htmlRoutes.length} pages, mobile/tablet/desktop layout, keyboard navigation, quizzes, persistent progress, reset, storage fallback, and capstone reporting.`,
+      `Browser journey passed: ${htmlRoutes.length} pages, mobile/tablet/desktop layout, keyboard navigation, double-slit/Bloch interactions, quizzes, persistent progress, reset, storage fallback, and capstone reporting.`,
     );
   } finally {
     client?.close();

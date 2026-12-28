@@ -412,6 +412,331 @@
   font-size: 0.95rem;
 }
 
+.concept-figure {
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 3vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--bg-card);
+}
+
+.concept-figure > h3 {
+  margin: 0 0 1rem;
+  color: var(--text-primary);
+}
+
+.concept-figure figcaption {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.experiment-triptych,
+.science-note-grid,
+.process-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.diagram-card {
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: var(--bg-secondary);
+}
+
+.diagram-card h4 {
+  margin: 0 0 0.65rem;
+  color: var(--text-primary);
+  font-size: 0.96rem;
+  line-height: 1.35;
+}
+
+.diagram-card > p {
+  margin: 0.7rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.science-diagram {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: #07111f;
+}
+
+.science-diagram text {
+  font-family: var(--font-sans);
+}
+
+.diagram-label,
+.diagram-small-label {
+  fill: #d7e1ef;
+  font-size: 10px;
+}
+
+.diagram-small-label {
+  font-size: 9px;
+}
+
+.diagram-label-vertical {
+  transform: rotate(-90deg);
+  transform-origin: 14px 120px;
+}
+
+.diagram-source {
+  fill: var(--primary);
+  stroke: #07111f;
+  stroke-width: 2;
+}
+
+.diagram-path {
+  fill: none;
+  stroke: #5ee8f4;
+  stroke-dasharray: 4 4;
+  stroke-width: 1.5;
+}
+
+.diagram-path-recorded {
+  stroke-dasharray: 8 4;
+}
+
+.diagram-barrier,
+.diagram-screen,
+.diagram-axis {
+  fill: none;
+  stroke: #d7e1ef;
+  stroke-width: 5;
+}
+
+.diagram-screen {
+  stroke-width: 3;
+}
+
+.diagram-axis {
+  stroke-width: 1.5;
+}
+
+.diagram-detector {
+  fill: #07111f;
+  stroke: #fbbf24;
+  stroke-width: 2;
+}
+
+.diagram-dots circle {
+  fill: #f5b7ff;
+  stroke: #07111f;
+  stroke-width: 0.8;
+}
+
+.diagram-dots-spread circle {
+  fill: #fbbf24;
+}
+
+.distribution-curve,
+.legend-line {
+  fill: none;
+  stroke: #5ee8f4;
+  stroke-width: 3;
+}
+
+.distribution-curve-recorded,
+.legend-line-recorded {
+  stroke: #fbbf24;
+  stroke-dasharray: 8 5;
+}
+
+.legend-line {
+  stroke-width: 2.5;
+}
+
+.diagram-comparison {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.75rem 0 0;
+}
+
+.diagram-comparison > div {
+  padding: 0.55rem 0.65rem;
+  border-left: 3px solid var(--primary);
+  background: var(--bg-card);
+}
+
+.diagram-comparison dt {
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.diagram-comparison dd {
+  margin: 0.15rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.explanation-steps {
+  display: grid;
+  gap: 0.65rem;
+  padding-left: 1.4rem;
+}
+
+.explanation-steps li::marker {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.bloch-figure {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.bloch-diagram {
+  max-height: 34rem;
+}
+
+.bloch-surface,
+.bloch-guide,
+.bloch-axis,
+.bloch-vector-projection,
+.bloch-angle {
+  fill: none;
+}
+
+.bloch-surface {
+  stroke: #d7e1ef;
+  stroke-width: 2;
+}
+
+.bloch-guide {
+  stroke: #8797aa;
+  stroke-dasharray: 5 5;
+  stroke-width: 1.5;
+}
+
+.bloch-guide-back {
+  stroke-dasharray: 2 5;
+}
+
+.bloch-axis {
+  stroke: #d7e1ef;
+  stroke-width: 2;
+}
+
+.bloch-axis-y {
+  stroke-dasharray: 7 4;
+}
+
+.bloch-diagram marker path {
+  fill: #d7e1ef;
+}
+
+.bloch-state-label,
+.bloch-axis-name,
+.bloch-vector-label,
+.bloch-angle-label {
+  fill: #f8fafc;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.bloch-axis-name,
+.bloch-angle-label {
+  font-size: 16px;
+}
+
+.bloch-vector,
+.bloch-angle {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 4;
+}
+
+.bloch-vector-projection {
+  stroke: #fbbf24;
+  stroke-dasharray: 5 5;
+  stroke-width: 1.5;
+}
+
+.bloch-vector-point {
+  fill: var(--secondary);
+  stroke: #07111f;
+  stroke-width: 2;
+}
+
+.bloch-vector-label,
+.bloch-angle-label {
+  fill: #5ee8f4;
+}
+
+.science-note-grid {
+  margin: 1.25rem 0;
+}
+
+.process-flow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process-flow li {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: 0.65rem;
+  background: var(--bg-secondary);
+}
+
+.process-flow li:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -0.72rem;
+  z-index: 1;
+  padding: 0 0.2rem;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  content: "→";
+  font-size: 1.2rem;
+  font-weight: 800;
+  transform: translateY(-50%);
+}
+
+.process-number {
+  width: 1.65rem;
+  height: 1.65rem;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--primary);
+  border-radius: 50%;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.process-flow strong {
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.process-flow span:last-child {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
 .evidence-label.established {
   border-color: #34d399;
   background: color-mix(in srgb, #34d399 10%, transparent);
@@ -830,8 +1155,18 @@
   .learning-cycle,
   .compare-grid,
   .evidence-grid,
-  .result-grid {
+  .result-grid,
+  .experiment-triptych,
+  .science-note-grid,
+  .process-flow {
     grid-template-columns: 1fr;
+  }
+
+  .process-flow li:not(:last-child)::after {
+    top: auto;
+    right: 50%;
+    bottom: -1rem;
+    transform: translateX(50%) rotate(90deg);
   }
 
   .phase-progress li {
@@ -894,5 +1229,23 @@
   .amplitude-bar {
     forced-color-adjust: none;
     background: Highlight;
+  }
+
+  .science-diagram,
+  .science-diagram * {
+    forced-color-adjust: auto;
+  }
+
+  .diagram-dots circle,
+  .bloch-vector-point {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+
+  .diagram-path-recorded,
+  .distribution-curve-recorded,
+  .legend-line-recorded,
+  .bloch-axis-y {
+    stroke-dasharray: 8 5;
   }
 }

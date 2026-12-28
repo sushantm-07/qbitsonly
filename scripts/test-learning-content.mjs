@@ -9,6 +9,44 @@ const projects = await readFile(
   new URL("../projects.html", import.meta.url),
   "utf8",
 );
+const phaseZeroDoubleSlit = await readFile(
+  new URL("../lessons/phase0-0.html", import.meta.url),
+  "utf8",
+);
+const phaseOneBloch = await readFile(
+  new URL("../lessons/phase1-1.html", import.meta.url),
+  "utf8",
+);
+const lessonLabs = await readFile(
+  new URL("../js/lesson-labs.js", import.meta.url),
+  "utf8",
+);
+const homepage = await readFile(
+  new URL("../index.html", import.meta.url),
+  "utf8",
+);
+const glossary = await readFile(
+  new URL("../glossary.html", import.meta.url),
+  "utf8",
+);
+const myths = await readFile(new URL("../myths.html", import.meta.url), "utf8");
+const measurementLab = await readFile(
+  new URL("../lessons/phase1-lab.html", import.meta.url),
+  "utf8",
+);
+
+function normalizedText(source) {
+  return source
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const phaseZeroText = normalizedText(phaseZeroDoubleSlit);
+const phaseOneText = normalizedText(phaseOneBloch);
+const homepageText = normalizedText(homepage);
+const mythsText = normalizedText(myths);
+const measurementLabText = normalizedText(measurementLab);
 
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -162,6 +200,125 @@ assert.doesNotMatch(
   "the noise project should not conflate physical and readout errors",
 );
 
+assert.match(
+  phaseZeroText,
+  /screen is a detector in both versions[\s\S]{0,260}one localized detection/i,
+  "Phase 0.0 should distinguish one localized event from the many-run distribution",
+);
+assert.match(
+  phaseZeroText,
+  /Both slits open, no reliable path record[\s\S]{0,500}Both slits open, left\/right path recorded/i,
+  "Phase 0.0 should explain both double-slit arrangements",
+);
+assert.match(
+  phaseZeroText,
+  /A\. No which-path detector[\s\S]{0,7000}B\. Left\/right path recorded[\s\S]{0,7000}C\. Compare the final distributions/i,
+  "Phase 0.0 should include the responsive three-panel comparison",
+);
+assert.match(
+  phaseZeroText,
+  /water ripples overlap[\s\S]{0,300}not literally a water wave/i,
+  "the ripple analogy should be followed immediately by its limitation",
+);
+assert.match(
+  phaseZeroText,
+  /physical[\s\S]{0,40}left[\s\S]{0,40}right[\s\S]{0,40}record/i,
+  "Phase 0.0 should describe a physical left or right detector record",
+);
+assert.match(
+  phaseZeroText,
+  /operational update[\s\S]{0,160}called collapse[\s\S]{0,220}Interpretations/i,
+  "Phase 0.0 should distinguish the collapse rule from interpretation",
+);
+assert.match(
+  phaseZeroText,
+  /does not generate particle-by-particle dots[\s\S]{0,100}track trajectories/i,
+  "the double-slit lab should disclose the probability-curve model boundary",
+);
+assert.doesNotMatch(
+  phaseZeroText,
+  /measurement changes reality|forces (?:the particle|nature) to choose|goes through both slits simultaneously/i,
+  "Phase 0.0 should not restore removed metaphysical or trajectory claims",
+);
+assert.match(
+  lessonLabs,
+  /leftPathProbability \+ rightPathProbability/,
+  "the recorded-path model should add distinguishable-path probabilities",
+);
+assert.doesNotMatch(
+  lessonLabs,
+  /particle-like distribution/i,
+  "the lab readout should not use an inaccurate wave-versus-particle binary",
+);
+
+["|0⟩", "|1⟩", "|+⟩", "|−⟩", "|+i⟩", "|−i⟩"].forEach((label) => {
+  assert.ok(
+    phaseOneBloch.includes(label),
+    `the Bloch lesson should label ${label}`,
+  );
+});
+assert.match(
+  phaseOneText,
+  /P\(0\) = cos²\(θ\/2\)[\s\S]{0,100}P\(1\) = sin²\(θ\/2\)/i,
+  "the Bloch lesson should explain Z-basis probabilities from the polar angle",
+);
+assert.match(
+  phaseOneText,
+  /surface represents a pure state up to global[\s\S]{0,120}Mixed single-qubit states sit inside/i,
+  "the Bloch lesson should scope surface and interior states",
+);
+assert.match(
+  phaseOneText,
+  /Example: X is a half-turn about x[\s\S]{0,1300}Before[\s\S]{0,600}Apply X[\s\S]{0,600}After/i,
+  "the Bloch lesson should show an explicit gate before/after rotation",
+);
+assert.match(
+  phaseOneText,
+  /Prepare → transform and interfere → measure[\s\S]{0,2500}One run returns one classical outcome/i,
+  "the Bloch lesson should include the three-stage algorithm diagram",
+);
+assert.match(
+  phaseOneText,
+  /does not print[\s\S]{0,100}every amplitude[\s\S]{0,100}every possible answer/i,
+  "the algorithm explanation should state what measurement cannot reveal",
+);
+assert.doesNotMatch(
+  phaseOneText,
+  /measurement destroys (?:the )?state|every gate is literally a physical spinning sphere/i,
+  "the Bloch lesson should avoid removed measurement and literal-rotation claims",
+);
+
+assert.match(
+  homepageText,
+  /Superposition or Mixture\?[\s\S]{0,160}Coherence versus ordinary uncertainty/i,
+  "the homepage should use the current Phase 0.1 title and summary",
+);
+assert.match(
+  homepageText,
+  /A Qubit Is Not a Faster Bit[\s\S]{0,160}state-space size alone is not a speedup/i,
+  "the homepage should summarize Phase 0.2 accurately",
+);
+assert.match(
+  glossary,
+  /Classical mixture[\s\S]{0,700}phase0-1\.html/i,
+  "the classical-mixture glossary entry should link to Phase 0.1",
+);
+assert.match(
+  glossary,
+  /Interference[\s\S]{0,700}phase0-0\.html/i,
+  "the interference glossary entry should link to Phase 0.0",
+);
+assert.match(
+  mythsText,
+  /designed physical[\s\S]{0,180}Uncontrolled environmental[\s\S]{0,100}decoherence/i,
+  "the myths page should distinguish measurement from environmental decoherence",
+);
+assert.doesNotMatch(
+  measurementLabText,
+  /helps or destroys\s+interference/i,
+  "the mid-circuit lesson outcome should not say measurement simply destroys interference",
+);
+
 console.log(
-  "Learning content tests passed: 6 experiments and 4 projects satisfy their instructional contracts.",
+  "Learning content tests passed: experiments, projects, Phase 0.0, Bloch visuals and site-wide wording satisfy their instructional contracts.",
 );

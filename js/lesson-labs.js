@@ -24,6 +24,33 @@
     );
   }
 
+  function doubleSlitIntensity(
+    normalizedPosition,
+    slitSeparation,
+    hasWhichPathRecord,
+  ) {
+    const position = Number(normalizedPosition);
+    const separation = Number(slitSeparation);
+    if (!Number.isFinite(position) || !Number.isFinite(separation)) {
+      throw new TypeError(
+        "Double-slit position and separation must be finite numbers.",
+      );
+    }
+
+    const envelope = Math.exp(-2.2 * position * position);
+    if (hasWhichPathRecord) {
+      const leftPathProbability = envelope * 0.5;
+      const rightPathProbability = envelope * 0.5;
+      return leftPathProbability + rightPathProbability;
+    }
+
+    const interference = Math.pow(
+      Math.cos(Math.PI * separation * position * 0.75),
+      2,
+    );
+    return envelope * interference;
+  }
+
   function query(root, selector) {
     return root.querySelector(selector);
   }
@@ -206,14 +233,11 @@
         const normalized = (y - middleY) / (height * 0.44);
         // This dimensionless Gaussian envelope and cos^2 fringe term are a
         // qualitative two-path model, not a calibrated diffraction geometry.
-        const envelope = Math.exp(-2.2 * normalized * normalized);
-        const interference = Math.pow(
-          Math.cos(Math.PI * separation * normalized * 0.75),
-          2,
+        const intensity = doubleSlitIntensity(
+          normalized,
+          separation,
+          whichPath,
         );
-        const intensity = whichPath
-          ? envelope * (0.68 + 0.12 * Math.cos(Math.PI * normalized))
-          : envelope * interference;
         const bar = intensity * maxBar;
         context.fillStyle = `rgba(168, 85, 247, ${0.25 + intensity * 0.75})`;
         context.fillRect(screenX + 4, y, bar, 2.3);
@@ -237,9 +261,17 @@
         root,
         "[data-readout]",
         whichPath
-          ? "Which-path information is available: the interference cross-term is removed, leaving a broad particle-like distribution."
-          : "Paths remain coherent: amplitudes add before squaring, producing bright and dark fringes.",
+          ? "A reliable left/right record makes the paths distinguishable: their probabilities add, the cross-path term is absent, and the many-run curve has no fringes. Each run would still make one localized screen dot."
+          : "No reliable path record: path amplitudes add before squaring, so the many-run probability curve has bright and dark fringes. Each run would still make one localized screen dot.",
       );
+      if (canvas) {
+        canvas.setAttribute(
+          "aria-label",
+          whichPath
+            ? "Normalized many-run screen probability curve with a reliable left or right path record; the smooth distinguishable-path sum has no interference fringes"
+            : "Normalized many-run screen probability curve with no reliable path record; bright and dark interference fringes are present",
+        );
+      }
     }
 
     redraw = setupCanvas(canvas, draw);
@@ -361,6 +393,35 @@
     return value.r * value.r + value.i * value.i;
   }
 
+  function blochCoordinatesFromAmplitudes(
+    alphaReal,
+    alphaImaginary,
+    betaReal,
+    betaImaginary,
+  ) {
+    const values = [alphaReal, alphaImaginary, betaReal, betaImaginary].map(
+      Number,
+    );
+    if (!values.every(Number.isFinite)) {
+      throw new TypeError("Bloch amplitudes must be finite numbers.");
+    }
+
+    const [alphaR, alphaI, betaR, betaI] = values;
+    const norm =
+      alphaR * alphaR + alphaI * alphaI + betaR * betaR + betaI * betaI;
+    if (Math.abs(norm - 1) > 1e-9) {
+      throw new RangeError(
+        "Bloch amplitudes must describe a normalized state.",
+      );
+    }
+
+    return {
+      x: 2 * (alphaR * betaR + alphaI * betaI),
+      y: 2 * (alphaR * betaI - alphaI * betaR),
+      z: alphaR * alphaR + alphaI * alphaI - betaR * betaR - betaI * betaI,
+    };
+  }
+
   function formatComplex(value) {
     const real = Math.abs(value.r) < 0.0005 ? 0 : value.r;
     const imaginary = Math.abs(value.i) < 0.0005 ? 0 : value.i;
@@ -421,15 +482,9 @@
     }
 
     function coordinates() {
-      const alphaConjugate = complex(alpha.r, -alpha.i);
-      const cross = multiplyComplex(alphaConjugate, beta);
       // Pure-state amplitudes map to Bloch coordinates
       // (2 Re(alpha* beta), 2 Im(alpha* beta), |alpha|^2 - |beta|^2).
-      return {
-        x: 2 * cross.r,
-        y: 2 * cross.i,
-        z: magnitudeSquared(alpha) - magnitudeSquared(beta),
-      };
+      return blochCoordinatesFromAmplitudes(alpha.r, alpha.i, beta.r, beta.i);
     }
 
     function draw(context, width, height) {
@@ -453,10 +508,12 @@
       context.lineTo(cx, cy + radius + 14);
       context.moveTo(cx - radius - 14, cy);
       context.lineTo(cx + radius + 14, cy);
+      context.moveTo(cx - radius * 0.43, cy + radius * 0.23);
+      context.lineTo(cx + radius * 0.43, cy - radius * 0.23);
       context.stroke();
 
       const endX = cx + radius * (point.x * 0.82 + point.y * 0.34);
-      const endY = cy - radius * (point.z * 0.88 - point.y * 0.18);
+      const endY = cy - radius * (point.z * 0.88 + point.y * 0.18);
       context.strokeStyle = "#00d4ff";
       context.lineWidth = 4;
       context.beginPath();
@@ -472,12 +529,35 @@
       context.font = "12px system-ui, sans-serif";
       context.fillText("|0⟩  +Z", cx + 8, cy - radius - 5);
       context.fillText("|1⟩  −Z", cx + 8, cy + radius + 14);
-      context.fillText("+X", cx + radius + 8, cy + 4);
-      context.fillText("−X", cx - radius - 28, cy + 4);
+      context.fillText("|+⟩  +X", cx + radius + 8, cy + 4);
+      context.fillText("|−⟩  −X", cx - radius - 58, cy + 4);
+      context.fillText(
+        "|+i⟩  +Y",
+        cx + radius * 0.43 + 5,
+        cy - radius * 0.23 - 5,
+      );
+      context.fillText(
+        "|−i⟩  −Y",
+        cx - radius * 0.43 - 55,
+        cy + radius * 0.23 + 13,
+      );
     }
 
     function render() {
       const p0 = magnitudeSquared(alpha);
+      const point = coordinates();
+      const thetaDegrees = (Math.acos(clamp(point.z, -1, 1)) * 180) / Math.PI;
+      const distanceFromPole = Math.hypot(point.x, point.y);
+      const phiDegrees =
+        ((Math.atan2(point.y, point.x) * 180) / Math.PI + 360) % 360;
+      const angleSummary =
+        distanceFromPole < 0.0005
+          ? `Bloch angles: θ = ${Math.round(
+              thetaDegrees,
+            )}°; φ is undefined at the pole.`
+          : `Bloch angles: θ = ${Math.round(thetaDegrees)}°; φ = ${Math.round(
+              phiDegrees,
+            )}°.`;
       setText(
         root,
         '[data-output="state"]',
@@ -485,8 +565,18 @@
       );
       setText(root, '[data-output="p0"]', percent(p0, 1));
       setText(root, '[data-output="p1"]', percent(1 - p0, 1));
+      setText(root, '[data-output="bloch-angles"]', angleSummary);
       setBar(root, '[data-bar="p0"]', p0);
       setBar(root, '[data-bar="p1"]', 1 - p0);
+      if (canvas) {
+        canvas.setAttribute(
+          "aria-label",
+          `Projected Bloch-sphere state vector. ${angleSummary} Probability of zero ${percent(
+            p0,
+            1,
+          )}; probability of one ${percent(1 - p0, 1)}.`,
+        );
+      }
       if (redraw) redraw();
     }
 
@@ -942,7 +1032,9 @@
 
   globalThis.QbitsOnlyLessonModels = Object.freeze({
     bellCorrelation: bellCorrelation,
+    blochCoordinatesFromAmplitudes: blochCoordinatesFromAmplitudes,
     chshValue: chshValue,
+    doubleSlitIntensity: doubleSlitIntensity,
   });
 
   if (typeof document !== "undefined") {
